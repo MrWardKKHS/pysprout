@@ -1,0 +1,1000 @@
+{
+  "basket-total": {
+    "concepts": ["input", "integers", "addition"],
+    "hint": "Read each basket count on its own line, turn both into integers, then add them.",
+    "solution": "first_basket = int(input())\nsecond_basket = int(input())\nprint(first_basket + second_basket)",
+    "tests": [
+      { "visibility": "visible", "input": "3\n5\n", "expectedOutput": "8" },
+      { "visibility": "visible", "input": "12\n7\n", "expectedOutput": "19" },
+      { "visibility": "hidden", "input": "0\n0\n", "expectedOutput": "0" },
+      { "visibility": "hidden", "input": "-4\n9\n", "expectedOutput": "5" },
+      { "visibility": "hidden", "input": "123\n456\n", "expectedOutput": "579" }
+    ]
+  },
+  "robot-steps": {
+    "concepts": ["input", "integers", "multiplication"],
+    "hint": "The return trip is the same length as the outward trip. Double the number you read.",
+    "solution": "steps_out = int(input())\nprint(steps_out * 2)",
+    "tests": [
+      { "visibility": "visible", "input": "7\n", "expectedOutput": "14" },
+      { "visibility": "visible", "input": "3\n", "expectedOutput": "6" },
+      { "visibility": "hidden", "input": "0\n", "expectedOutput": "0" },
+      { "visibility": "hidden", "input": "25\n", "expectedOutput": "50" },
+      { "visibility": "hidden", "input": "999\n", "expectedOutput": "1998" }
+    ]
+  },
+  "fair-tickets": {
+    "concepts": ["input", "integers", "multiplication"],
+    "hint": "Read the number of tickets and the price separately. The total is one multiplied by the other.",
+    "solution": "tickets = int(input())\nprice = int(input())\nprint(tickets * price)",
+    "tests": [
+      { "visibility": "visible", "input": "4\n6\n", "expectedOutput": "24" },
+      { "visibility": "visible", "input": "7\n3\n", "expectedOutput": "21" },
+      { "visibility": "hidden", "input": "1\n50\n", "expectedOutput": "50" },
+      { "visibility": "hidden", "input": "12\n5\n", "expectedOutput": "60" },
+      { "visibility": "hidden", "input": "0\n8\n", "expectedOutput": "0" }
+    ]
+  },
+  "cupcake-boxes": {
+    "concepts": ["input", "integers", "remainder"],
+    "hint": "The remainder operator, %, gives the cupcakes left after making full boxes.",
+    "solution": "cupcakes = int(input())\nprint(cupcakes % 6)",
+    "tests": [
+      { "visibility": "visible", "input": "20\n", "expectedOutput": "2" },
+      { "visibility": "visible", "input": "12\n", "expectedOutput": "0" },
+      { "visibility": "hidden", "input": "0\n", "expectedOutput": "0" },
+      { "visibility": "hidden", "input": "5\n", "expectedOutput": "5" },
+      { "visibility": "hidden", "input": "100\n", "expectedOutput": "4" }
+    ]
+  },
+  "warmest-reading": {
+    "concepts": ["input", "integers", "comparison"],
+    "hint": "Compare the two readings. Python's max function can also choose the larger value.",
+    "solution": "morning = int(input())\nafternoon = int(input())\nprint(max(morning, afternoon))",
+    "tests": [
+      { "visibility": "visible", "input": "8\n14\n", "expectedOutput": "14" },
+      { "visibility": "visible", "input": "-3\n2\n", "expectedOutput": "2" },
+      { "visibility": "hidden", "input": "20\n-5\n", "expectedOutput": "20" },
+      { "visibility": "hidden", "input": "-8\n-3\n", "expectedOutput": "-3" },
+      { "visibility": "hidden", "input": "100\n99\n", "expectedOutput": "100" }
+    ]
+  },
+  "even-door": {
+    "concepts": ["conditionals", "remainder"],
+    "hint": "An even number has a remainder of 0 when divided by 2.",
+    "solution": "number = int(input())\nif number % 2 == 0:\n    print(\"OPEN\")\nelse:\n    print(\"CLOSED\")",
+    "tests": [
+      { "visibility": "visible", "input": "18\n", "expectedOutput": "OPEN" },
+      { "visibility": "visible", "input": "7\n", "expectedOutput": "CLOSED" },
+      { "visibility": "hidden", "input": "0\n", "expectedOutput": "OPEN" },
+      { "visibility": "hidden", "input": "-3\n", "expectedOutput": "CLOSED" },
+      { "visibility": "hidden", "input": "100\n", "expectedOutput": "OPEN" }
+    ]
+  },
+  "ride-entry": {
+    "concepts": ["conditionals", "and", "ranges"],
+    "hint": "All three rules must be true at the same time. Join the comparisons with and.",
+    "solution": "height = int(input())\nage = int(input())\nif height >= 120 and age >= 10:\n    print(\"YES\")\nelse:\n    print(\"NO\")",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "135\n11\n",
+        "expectedOutput": "YES"
+      },
+      { "visibility": "visible", "input": "125\n8\n", "expectedOutput": "NO" },
+      { "visibility": "hidden", "input": "120\n10\n", "expectedOutput": "YES" },
+      { "visibility": "hidden", "input": "119\n20\n", "expectedOutput": "NO" },
+      { "visibility": "hidden", "input": "180\n9\n", "expectedOutput": "NO" }
+    ]
+  },
+  "weather-advice": {
+    "concepts": ["if", "elif", "else", "ranges"],
+    "hint": "Check the coldest range first, then the middle range. The remaining temperatures use the final answer.",
+    "solution": "temperature = int(input())\nif temperature < 10:\n    print(\"COAT\")\nelif temperature < 20:\n    print(\"JACKET\")\nelse:\n    print(\"T-SHIRT\")",
+    "tests": [
+      { "visibility": "visible", "input": "6\n", "expectedOutput": "COAT" },
+      { "visibility": "visible", "input": "15\n", "expectedOutput": "JACKET" },
+      { "visibility": "hidden", "input": "9\n", "expectedOutput": "COAT" },
+      { "visibility": "hidden", "input": "10\n", "expectedOutput": "JACKET" },
+      { "visibility": "hidden", "input": "19\n", "expectedOutput": "JACKET" },
+      { "visibility": "hidden", "input": "20\n", "expectedOutput": "T-SHIRT" },
+      { "visibility": "hidden", "input": "35\n", "expectedOutput": "T-SHIRT" }
+    ]
+  },
+  "rocket-countdown": {
+    "concepts": ["while loops", "counting down"],
+    "hint": "Start at the given number. While it is above 0, print it and subtract 1.",
+    "solution": "count = int(input())\nwhile count > 0:\n    print(count)\n    count -= 1\nprint(\"LIFT OFF\")",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "3\n",
+        "expectedOutput": "3\n2\n1\nLIFT OFF"
+      },
+      {
+        "visibility": "visible",
+        "input": "1\n",
+        "expectedOutput": "1\nLIFT OFF"
+      },
+      {
+        "visibility": "hidden",
+        "input": "5\n",
+        "expectedOutput": "5\n4\n3\n2\n1\nLIFT OFF"
+      },
+      {
+        "visibility": "hidden",
+        "input": "2\n",
+        "expectedOutput": "2\n1\nLIFT OFF"
+      },
+      {
+        "visibility": "hidden",
+        "input": "10\n",
+        "expectedOutput": "10\n9\n8\n7\n6\n5\n4\n3\n2\n1\nLIFT OFF"
+      }
+    ]
+  },
+  "checkpoint-flags": {
+    "concepts": ["for loops", "range"],
+    "hint": "Use range so the loop visits every checkpoint number, including the final one.",
+    "solution": "checkpoints = int(input())\nfor number in range(1, checkpoints + 1):\n    print(number, end=\" \")",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "5\n",
+        "expectedOutput": "1 2 3 4 5"
+      },
+      { "visibility": "visible", "input": "3\n", "expectedOutput": "1 2 3" },
+      { "visibility": "hidden", "input": "1\n", "expectedOutput": "1" },
+      {
+        "visibility": "hidden",
+        "input": "10\n",
+        "expectedOutput": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10"
+      },
+      {
+        "visibility": "hidden",
+        "input": "30\n",
+        "expectedOutput": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30"
+      }
+    ]
+  },
+  "score-total": {
+    "concepts": ["loops", "accumulator"],
+    "hint": "Begin a total at 0. Repeat once for each score, adding each new score to the total.",
+    "solution": "score_count = int(input())\ntotal = 0\nfor repeat in range(score_count):\n    total += int(input())\nprint(total)",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "4\n5\n10\n3\n2\n",
+        "expectedOutput": "20"
+      },
+      {
+        "visibility": "visible",
+        "input": "3\n7\n7\n7\n",
+        "expectedOutput": "21"
+      },
+      { "visibility": "hidden", "input": "1\n99\n", "expectedOutput": "99" },
+      {
+        "visibility": "hidden",
+        "input": "5\n0\n0\n0\n0\n0\n",
+        "expectedOutput": "0"
+      },
+      {
+        "visibility": "hidden",
+        "input": "4\n-2\n5\n-1\n8\n",
+        "expectedOutput": "10"
+      }
+    ]
+  },
+  "cheer-counter": {
+    "concepts": ["strings", "loops", "counting"],
+    "hint": "Visit each character in the message and increase a counter whenever the character is !.",
+    "solution": "message = input()\ncount = 0\nfor character in message:\n    if character == \"!\":\n        count += 1\nprint(count)",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "Go team!!!\n",
+        "expectedOutput": "3"
+      },
+      {
+        "visibility": "visible",
+        "input": "We can do it!\n",
+        "expectedOutput": "1"
+      },
+      { "visibility": "hidden", "input": "Hello\n", "expectedOutput": "0" },
+      { "visibility": "hidden", "input": "!!!\n", "expectedOutput": "3" },
+      {
+        "visibility": "hidden",
+        "input": "Wow! Great!\n",
+        "expectedOutput": "2"
+      }
+    ]
+  },
+  "vowel-counter": {
+    "concepts": ["strings", "membership", "counting"],
+    "hint": "For each letter, check whether it appears in the string ae‌iou, then increase a counter.",
+    "solution": "word = input()\ncount = 0\nfor letter in word:\n    if letter in \"aeiou\":\n        count += 1\nprint(count)",
+    "tests": [
+      { "visibility": "visible", "input": "banana\n", "expectedOutput": "3" },
+      { "visibility": "visible", "input": "sprout\n", "expectedOutput": "2" },
+      { "visibility": "hidden", "input": "rhythm\n", "expectedOutput": "0" },
+      { "visibility": "hidden", "input": "education\n", "expectedOutput": "5" },
+      { "visibility": "hidden", "input": "aeiou\n", "expectedOutput": "5" }
+    ]
+  },
+  "mirror-word": {
+    "concepts": ["strings", "slicing", "comparison"],
+    "hint": "A slice can make a reversed copy: word[::-1]. Compare that with the original word.",
+    "solution": "word = input()\nif word == word[::-1]:\n    print(\"YES\")\nelse:\n    print(\"NO\")",
+    "tests": [
+      { "visibility": "visible", "input": "level\n", "expectedOutput": "YES" },
+      { "visibility": "visible", "input": "python\n", "expectedOutput": "NO" },
+      { "visibility": "hidden", "input": "a\n", "expectedOutput": "YES" },
+      { "visibility": "hidden", "input": "abba\n", "expectedOutput": "YES" },
+      { "visibility": "hidden", "input": "robot\n", "expectedOutput": "NO" }
+    ]
+  },
+  "middle-letter": {
+    "concepts": ["strings", "indexing", "integer division"],
+    "hint": "The middle position is the word's length divided by 2 using whole-number division.",
+    "solution": "word = input()\nmiddle = len(word) // 2\nprint(word[middle])",
+    "tests": [
+      { "visibility": "visible", "input": "robot\n", "expectedOutput": "b" },
+      { "visibility": "visible", "input": "sun\n", "expectedOutput": "u" },
+      { "visibility": "hidden", "input": "a\n", "expectedOutput": "a" },
+      { "visibility": "hidden", "input": "abcdefg\n", "expectedOutput": "d" },
+      { "visibility": "hidden", "input": "codingx\n", "expectedOutput": "i" }
+    ]
+  },
+  "sorted-scores": {
+    "concepts": ["lists", "sorting", "loops"],
+    "hint": "Store each score in a list, sort the list, then print each score in the sorted list.",
+    "solution": "score_count = int(input())\nscores = []\nfor repeat in range(score_count):\n    scores.append(int(input()))\nscores.sort()\nprint(*scores)",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "5\n8\n3\n9\n3\n6\n",
+        "expectedOutput": "3 3 6 8 9"
+      },
+      {
+        "visibility": "visible",
+        "input": "3\n10\n2\n7\n",
+        "expectedOutput": "2 7 10"
+      },
+      { "visibility": "hidden", "input": "1\n5\n", "expectedOutput": "5" },
+      {
+        "visibility": "hidden",
+        "input": "4\n-1\n8\n0\n-1\n",
+        "expectedOutput": "-1\n-1\n0\n8"
+      },
+      {
+        "visibility": "hidden",
+        "input": "6\n9\n8\n7\n6\n5\n4\n",
+        "expectedOutput": "4\n5\n6\n7\n8\n9"
+      }
+    ]
+  },
+  "unique-stickers": {
+    "concepts": ["sets", "uniqueness"],
+    "hint": "Add every sticker name to a set. A set keeps only one copy of each name.",
+    "solution": "sticker_count = int(input())\nstickers = set()\nfor repeat in range(sticker_count):\n    stickers.add(input())\nprint(len(stickers))",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "5\nstar\nmoon\nstar\nsun\nmoon\n",
+        "expectedOutput": "3"
+      },
+      {
+        "visibility": "visible",
+        "input": "4\ncat\ncat\ncat\ncat\n",
+        "expectedOutput": "1"
+      },
+      { "visibility": "hidden", "input": "1\napple\n", "expectedOutput": "1" },
+      {
+        "visibility": "hidden",
+        "input": "6\na\nb\nc\nd\ne\nf\n",
+        "expectedOutput": "6"
+      },
+      {
+        "visibility": "hidden",
+        "input": "5\nx\ny\nx\nz\nz\n",
+        "expectedOutput": "3"
+      }
+    ]
+  },
+  "digit-sum": {
+    "concepts": ["digits", "loops", "arithmetic"],
+    "hint": "Repeatedly add the last digit using % 10, then remove that digit using // 10.",
+    "solution": "number = int(input())\ntotal = 0\nwhile number > 0:\n    total += number % 10\n    number //= 10\nprint(total)",
+    "tests": [
+      { "visibility": "visible", "input": "428\n", "expectedOutput": "14" },
+      { "visibility": "visible", "input": "1005\n", "expectedOutput": "6" },
+      { "visibility": "hidden", "input": "9\n", "expectedOutput": "9" },
+      { "visibility": "hidden", "input": "99999\n", "expectedOutput": "45" },
+      { "visibility": "hidden", "input": "123456789\n", "expectedOutput": "45" }
+    ]
+  },
+  "factor-count": {
+    "concepts": ["factors", "loops", "remainder"],
+    "hint": "Try every whole number from 1 up to the given number. Count the ones that divide it with no remainder.",
+    "solution": "number = int(input())\ncount = 0\nfor possible_factor in range(1, number + 1):\n    if number % possible_factor == 0:\n        count += 1\nprint(count)",
+    "tests": [
+      { "visibility": "visible", "input": "6\n", "expectedOutput": "4" },
+      { "visibility": "visible", "input": "7\n", "expectedOutput": "2" },
+      { "visibility": "hidden", "input": "1\n", "expectedOutput": "1" },
+      { "visibility": "hidden", "input": "12\n", "expectedOutput": "6" },
+      { "visibility": "hidden", "input": "36\n", "expectedOutput": "9" },
+      { "visibility": "hidden", "input": "100\n", "expectedOutput": "9" }
+    ]
+  },
+  "prime-display": {
+    "concepts": ["prime numbers", "loops", "flags"],
+    "hint": "Begin by assuming the number is prime. Test possible divisors from 2 up to one less than the number, and change your answer if any divides evenly.",
+    "solution": "number = int(input())\nis_prime = True\nfor divisor in range(2, number):\n    if number % divisor == 0:\n        is_prime = False\nif is_prime:\n    print(\"PRIME\")\nelse:\n    print(\"NOT PRIME\")",
+    "tests": [
+      { "visibility": "visible", "input": "11\n", "expectedOutput": "PRIME" },
+      {
+        "visibility": "visible",
+        "input": "12\n",
+        "expectedOutput": "NOT PRIME"
+      },
+      { "visibility": "hidden", "input": "2\n", "expectedOutput": "PRIME" },
+      { "visibility": "hidden", "input": "97\n", "expectedOutput": "PRIME" },
+      {
+        "visibility": "hidden",
+        "input": "100\n",
+        "expectedOutput": "NOT PRIME"
+      },
+      { "visibility": "hidden", "input": "49\n", "expectedOutput": "NOT PRIME" }
+    ]
+  },
+  "market-change": {
+    "concepts": ["subtraction"],
+    "hint": "Change is the amount paid minus the price.",
+    "solution": "price = int(input())\npaid = int(input())\nprint(paid - price)",
+    "tests": [
+      { "visibility": "visible", "input": "13\n20\n", "expectedOutput": "7" },
+      { "visibility": "visible", "input": "25\n25\n", "expectedOutput": "0" },
+      { "visibility": "hidden", "input": "1\n100\n", "expectedOutput": "99" },
+      { "visibility": "hidden", "input": "70\n75\n", "expectedOutput": "5" },
+      { "visibility": "hidden", "input": "0\n10\n", "expectedOutput": "10" }
+    ]
+  },
+  "bus-seats": {
+    "concepts": ["integer division", "rounding up"],
+    "hint": "Add 39 before using whole-number division by 40. That makes any partly filled bus count.",
+    "solution": "students = int(input())\nprint((students + 39) // 40)",
+    "tests": [
+      { "visibility": "visible", "input": "80\n", "expectedOutput": "2" },
+      { "visibility": "visible", "input": "81\n", "expectedOutput": "3" },
+      { "visibility": "hidden", "input": "1\n", "expectedOutput": "1" },
+      { "visibility": "hidden", "input": "40\n", "expectedOutput": "1" },
+      { "visibility": "hidden", "input": "1000\n", "expectedOutput": "25" }
+    ]
+  },
+  "clock-minutes": {
+    "concepts": ["multiplication", "addition"],
+    "hint": "Each full hour contributes 60 minutes. Add the extra minutes afterwards.",
+    "solution": "hours = int(input())\nextra_minutes = int(input())\nprint(hours * 60 + extra_minutes)",
+    "tests": [
+      { "visibility": "visible", "input": "2\n15\n", "expectedOutput": "135" },
+      { "visibility": "visible", "input": "0\n45\n", "expectedOutput": "45" },
+      { "visibility": "hidden", "input": "1\n0\n", "expectedOutput": "60" },
+      { "visibility": "hidden", "input": "5\n59\n", "expectedOutput": "359" },
+      { "visibility": "hidden", "input": "24\n30\n", "expectedOutput": "1470" }
+    ]
+  },
+  "pizza-sharing": {
+    "concepts": ["integer division", "remainder"],
+    "hint": "Whole-number division gives each person's share. The remainder gives what is left.",
+    "solution": "slices = int(input())\npeople = int(input())\nprint(slices // people)\nprint(slices % people)",
+    "tests": [
+      { "visibility": "visible", "input": "17\n5\n", "expectedOutput": "3\n2" },
+      { "visibility": "visible", "input": "24\n6\n", "expectedOutput": "4\n0" },
+      { "visibility": "hidden", "input": "3\n5\n", "expectedOutput": "0\n3" },
+      {
+        "visibility": "hidden",
+        "input": "100\n1\n",
+        "expectedOutput": "100\n0"
+      },
+      { "visibility": "hidden", "input": "29\n4\n", "expectedOutput": "7\n1" }
+    ]
+  },
+  "garden-border": {
+    "concepts": ["arithmetic", "perimeter"],
+    "hint": "The border contains two lengths and two widths.",
+    "solution": "length = int(input())\nwidth = int(input())\nprint(2 * length + 2 * width)",
+    "tests": [
+      { "visibility": "visible", "input": "8\n5\n", "expectedOutput": "26" },
+      { "visibility": "visible", "input": "3\n3\n", "expectedOutput": "12" },
+      { "visibility": "hidden", "input": "1\n1\n", "expectedOutput": "4" },
+      { "visibility": "hidden", "input": "20\n7\n", "expectedOutput": "54" },
+      { "visibility": "hidden", "input": "100\n2\n", "expectedOutput": "204" }
+    ]
+  },
+  "average-score": {
+    "concepts": ["addition", "integer division"],
+    "hint": "Add the three scores, then divide the total by three.",
+    "solution": "first = int(input())\nsecond = int(input())\nthird = int(input())\nprint((first + second + third) // 3)",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "10\n20\n30\n",
+        "expectedOutput": "20"
+      },
+      { "visibility": "visible", "input": "7\n7\n10\n", "expectedOutput": "8" },
+      { "visibility": "hidden", "input": "0\n0\n0\n", "expectedOutput": "0" },
+      {
+        "visibility": "hidden",
+        "input": "99\n99\n99\n",
+        "expectedOutput": "99"
+      },
+      { "visibility": "hidden", "input": "2\n8\n5\n", "expectedOutput": "5" }
+    ]
+  },
+  "smallest-parcel": {
+    "concepts": ["minimum", "comparison"],
+    "hint": "Keep the smallest of the three values. Python's min function can do this directly.",
+    "solution": "first = int(input())\nsecond = int(input())\nthird = int(input())\nprint(min(first, second, third))",
+    "tests": [
+      { "visibility": "visible", "input": "8\n3\n6\n", "expectedOutput": "3" },
+      { "visibility": "visible", "input": "4\n4\n9\n", "expectedOutput": "4" },
+      { "visibility": "hidden", "input": "1\n9\n10\n", "expectedOutput": "1" },
+      { "visibility": "hidden", "input": "20\n7\n7\n", "expectedOutput": "7" },
+      { "visibility": "hidden", "input": "100\n50\n2\n", "expectedOutput": "2" }
+    ]
+  },
+  "number-sign": {
+    "concepts": ["if", "elif", "else"],
+    "hint": "Compare the change with zero. There are three possible cases.",
+    "solution": "change = int(input())\nif change > 0:\n    print(\"UP\")\nelif change < 0:\n    print(\"DOWN\")\nelse:\n    print(\"STAY\")",
+    "tests": [
+      { "visibility": "visible", "input": "4\n", "expectedOutput": "UP" },
+      { "visibility": "visible", "input": "0\n", "expectedOutput": "STAY" },
+      { "visibility": "hidden", "input": "-1\n", "expectedOutput": "DOWN" },
+      { "visibility": "hidden", "input": "100\n", "expectedOutput": "UP" },
+      { "visibility": "hidden", "input": "-50\n", "expectedOutput": "DOWN" }
+    ]
+  },
+  "free-delivery": {
+    "concepts": ["conditionals", "boundary"],
+    "hint": "Add six dollars only when the order is below 50 dollars.",
+    "solution": "cost = int(input())\nif cost < 50:\n    cost += 6\nprint(cost)",
+    "tests": [
+      { "visibility": "visible", "input": "42\n", "expectedOutput": "48" },
+      { "visibility": "visible", "input": "50\n", "expectedOutput": "50" },
+      { "visibility": "hidden", "input": "49\n", "expectedOutput": "55" },
+      { "visibility": "hidden", "input": "51\n", "expectedOutput": "51" },
+      { "visibility": "hidden", "input": "0\n", "expectedOutput": "6" }
+    ]
+  },
+  "festival-light": {
+    "concepts": ["and", "divisibility"],
+    "hint": "Use the remainder from division by 3 and by 5. Both remainders must be zero.",
+    "solution": "number = int(input())\nif number % 3 == 0 and number % 5 == 0:\n    print(\"GOLD\")\nelse:\n    print(\"BLUE\")",
+    "tests": [
+      { "visibility": "visible", "input": "30\n", "expectedOutput": "GOLD" },
+      { "visibility": "visible", "input": "18\n", "expectedOutput": "BLUE" },
+      { "visibility": "hidden", "input": "15\n", "expectedOutput": "GOLD" },
+      { "visibility": "hidden", "input": "25\n", "expectedOutput": "BLUE" },
+      { "visibility": "hidden", "input": "3\n", "expectedOutput": "BLUE" },
+      { "visibility": "hidden", "input": "150\n", "expectedOutput": "GOLD" }
+    ]
+  },
+  "triangle-frame": {
+    "concepts": ["conditionals", "triangle inequality"],
+    "hint": "The longest stick must be shorter than the other two added together.",
+    "solution": "first = int(input())\nsecond = int(input())\nthird = int(input())\nlongest = max(first, second, third)\nif first + second + third - longest > longest:\n    print(\"YES\")\nelse:\n    print(\"NO\")",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "4\n5\n6\n",
+        "expectedOutput": "YES"
+      },
+      { "visibility": "visible", "input": "2\n3\n5\n", "expectedOutput": "NO" },
+      { "visibility": "hidden", "input": "1\n1\n1\n", "expectedOutput": "YES" },
+      { "visibility": "hidden", "input": "10\n2\n3\n", "expectedOutput": "NO" },
+      { "visibility": "hidden", "input": "7\n4\n4\n", "expectedOutput": "YES" }
+    ]
+  },
+  "ticket-band": {
+    "concepts": ["if", "elif", "boundaries"],
+    "hint": "Check the child ages first, then the adult ages. Everyone else is a senior.",
+    "solution": "age = int(input())\nif age < 13:\n    print(5)\nelif age < 65:\n    print(8)\nelse:\n    print(6)",
+    "tests": [
+      { "visibility": "visible", "input": "10\n", "expectedOutput": "5" },
+      { "visibility": "visible", "input": "65\n", "expectedOutput": "6" },
+      { "visibility": "hidden", "input": "12\n", "expectedOutput": "5" },
+      { "visibility": "hidden", "input": "13\n", "expectedOutput": "8" },
+      { "visibility": "hidden", "input": "64\n", "expectedOutput": "8" },
+      { "visibility": "hidden", "input": "110\n", "expectedOutput": "6" }
+    ]
+  },
+  "countdown-even": {
+    "concepts": ["for loops", "range", "step"],
+    "hint": "Start at 2 and make the loop move forward by 2 each time.",
+    "solution": "final_light = int(input())\nfor light in range(2, final_light + 1, 2):\n    print(light)",
+    "tests": [
+      { "visibility": "visible", "input": "7\n", "expectedOutput": "2\n4\n6" },
+      { "visibility": "visible", "input": "2\n", "expectedOutput": "2" },
+      { "visibility": "hidden", "input": "3\n", "expectedOutput": "2" },
+      {
+        "visibility": "hidden",
+        "input": "10\n",
+        "expectedOutput": "2\n4\n6\n8\n10"
+      },
+      {
+        "visibility": "hidden",
+        "input": "100\n",
+        "expectedOutput": "2\n4\n6\n8\n10\n12\n14\n16\n18\n20\n22\n24\n26\n28\n30\n32\n34\n36\n38\n40\n42\n44\n46\n48\n50\n52\n54\n56\n58\n60\n62\n64\n66\n68\n70\n72\n74\n76\n78\n80\n82\n84\n86\n88\n90\n92\n94\n96\n98\n100"
+      }
+    ]
+  },
+  "times-table": {
+    "concepts": ["for loops", "multiplication"],
+    "hint": "Repeat with the numbers from 1 through 10 and multiply the chosen number each time.",
+    "solution": "chosen = int(input())\nfor multiplier in range(1, 11):\n    print(chosen * multiplier)",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "3\n",
+        "expectedOutput": "3\n6\n9\n12\n15\n18\n21\n24\n27\n30"
+      },
+      {
+        "visibility": "visible",
+        "input": "1\n",
+        "expectedOutput": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10"
+      },
+      {
+        "visibility": "hidden",
+        "input": "2\n",
+        "expectedOutput": "2\n4\n6\n8\n10\n12\n14\n16\n18\n20"
+      },
+      {
+        "visibility": "hidden",
+        "input": "10\n",
+        "expectedOutput": "10\n20\n30\n40\n50\n60\n70\n80\n90\n100"
+      },
+      {
+        "visibility": "hidden",
+        "input": "20\n",
+        "expectedOutput": "20\n40\n60\n80\n100\n120\n140\n160\n180\n200"
+      }
+    ]
+  },
+  "staircase-stars": {
+    "concepts": ["loops", "string repetition"],
+    "hint": "For each row number, print that many star characters. Strings can be multiplied by an integer.",
+    "solution": "rows = int(input())\nfor row in range(1, rows + 1):\n    print(\"*\" * row)",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "4\n",
+        "expectedOutput": "*\n**\n***\n****"
+      },
+      { "visibility": "visible", "input": "2\n", "expectedOutput": "*\n**" },
+      { "visibility": "hidden", "input": "1\n", "expectedOutput": "*" },
+      {
+        "visibility": "hidden",
+        "input": "5\n",
+        "expectedOutput": "*\n**\n***\n****\n*****"
+      },
+      {
+        "visibility": "hidden",
+        "input": "8\n",
+        "expectedOutput": "*\n**\n***\n****\n*****\n******\n*******\n********"
+      }
+    ]
+  },
+  "passing-scores": {
+    "concepts": ["loops", "conditionals", "counter"],
+    "hint": "Start a counter at zero. Increase it whenever the next score is at least 50.",
+    "solution": "score_count = int(input())\npasses = 0\nfor repeat in range(score_count):\n    score = int(input())\n    if score >= 50:\n        passes += 1\nprint(passes)",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "5\n72\n49\n50\n38\n91\n",
+        "expectedOutput": "3"
+      },
+      {
+        "visibility": "visible",
+        "input": "3\n10\n20\n30\n",
+        "expectedOutput": "0"
+      },
+      { "visibility": "hidden", "input": "1\n50\n", "expectedOutput": "1" },
+      {
+        "visibility": "hidden",
+        "input": "4\n49\n49\n49\n49\n",
+        "expectedOutput": "0"
+      },
+      {
+        "visibility": "hidden",
+        "input": "6\n100\n50\n75\n1\n0\n99\n",
+        "expectedOutput": "4"
+      }
+    ]
+  },
+  "tallest-player": {
+    "concepts": ["loops", "running maximum"],
+    "hint": "Keep the tallest height seen so far and replace it whenever a larger height arrives.",
+    "solution": "height_count = int(input())\ntallest = 0\nfor repeat in range(height_count):\n    height = int(input())\n    if height > tallest:\n        tallest = height\nprint(tallest)",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "4\n151\n168\n160\n155\n",
+        "expectedOutput": "168"
+      },
+      {
+        "visibility": "visible",
+        "input": "3\n142\n142\n139\n",
+        "expectedOutput": "142"
+      },
+      { "visibility": "hidden", "input": "1\n190\n", "expectedOutput": "190" },
+      {
+        "visibility": "hidden",
+        "input": "5\n100\n101\n102\n103\n104\n",
+        "expectedOutput": "104"
+      },
+      {
+        "visibility": "hidden",
+        "input": "4\n200\n180\n170\n160\n",
+        "expectedOutput": "200"
+      }
+    ]
+  },
+  "savings-target": {
+    "concepts": ["while loops", "simulation", "counter"],
+    "hint": "While the savings are below the price, add one week's money and count that week.",
+    "solution": "savings = int(input())\nweekly = int(input())\nprice = int(input())\nweeks = 0\nwhile savings < price:\n    savings += weekly\n    weeks += 1\nprint(weeks)",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "20\n15\n65\n",
+        "expectedOutput": "3"
+      },
+      {
+        "visibility": "visible",
+        "input": "80\n10\n70\n",
+        "expectedOutput": "0"
+      },
+      { "visibility": "hidden", "input": "0\n1\n5\n", "expectedOutput": "5" },
+      {
+        "visibility": "hidden",
+        "input": "49\n10\n50\n",
+        "expectedOutput": "1"
+      },
+      {
+        "visibility": "hidden",
+        "input": "10\n30\n100\n",
+        "expectedOutput": "3"
+      }
+    ]
+  },
+  "reverse-message": {
+    "concepts": ["strings", "slicing"],
+    "hint": "A slice with a step of -1 reads a string from its final character back to its first.",
+    "solution": "message = input()\nprint(message[::-1])",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "hello\n",
+        "expectedOutput": "olleh"
+      },
+      { "visibility": "visible", "input": "Go!\n", "expectedOutput": "!oG" },
+      { "visibility": "hidden", "input": "a\n", "expectedOutput": "a" },
+      {
+        "visibility": "hidden",
+        "input": "race car\n",
+        "expectedOutput": "rac ecar"
+      },
+      { "visibility": "hidden", "input": "12345\n", "expectedOutput": "54321" }
+    ]
+  },
+  "edge-letters": {
+    "concepts": ["strings", "indexing"],
+    "hint": "Index 0 selects the first character. Index -1 selects the last.",
+    "solution": "word = input()\nprint(word[0] + word[-1])",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "Wellington\n",
+        "expectedOutput": "Wn"
+      },
+      { "visibility": "visible", "input": "A\n", "expectedOutput": "AA" },
+      { "visibility": "hidden", "input": "python\n", "expectedOutput": "pn" },
+      { "visibility": "hidden", "input": "xy\n", "expectedOutput": "xy" },
+      { "visibility": "hidden", "input": "Sprout\n", "expectedOutput": "St" }
+    ]
+  },
+  "chosen-letter": {
+    "concepts": ["strings", "loops", "counting"],
+    "hint": "Visit each character in the message and count the ones equal to the chosen character.",
+    "solution": "chosen = input()\nmessage = input()\ncount = 0\nfor character in message:\n    if character == chosen:\n        count += 1\nprint(count)",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "a\nbanana\n",
+        "expectedOutput": "3"
+      },
+      {
+        "visibility": "visible",
+        "input": "!\nWow! Great!\n",
+        "expectedOutput": "2"
+      },
+      { "visibility": "hidden", "input": "z\nhello\n", "expectedOutput": "0" },
+      {
+        "visibility": "hidden",
+        "input": "A\nAbracadabra\n",
+        "expectedOutput": "1"
+      },
+      { "visibility": "hidden", "input": " \na b  c\n", "expectedOutput": "3" }
+    ]
+  },
+  "remove-spaces": {
+    "concepts": ["strings", "loops", "filtering"],
+    "hint": "Build a new message one character at a time, adding only characters that are not spaces.",
+    "solution": "message = input()\ncode = \"\"\nfor character in message:\n    if character != \" \":\n        code += character\nprint(code)",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "meet at noon\n",
+        "expectedOutput": "meetatnoon"
+      },
+      { "visibility": "visible", "input": "a  b\n", "expectedOutput": "ab" },
+      { "visibility": "hidden", "input": "hello\n", "expectedOutput": "hello" },
+      { "visibility": "hidden", "input": "  x  \n", "expectedOutput": "x" },
+      { "visibility": "hidden", "input": "1 2 3 4\n", "expectedOutput": "1234" }
+    ]
+  },
+  "reverse-finishers": {
+    "concepts": ["lists", "reverse traversal"],
+    "hint": "Store the names in a list, then visit that list from its last item back to its first.",
+    "solution": "runner_count = int(input())\nrunners = []\nfor repeat in range(runner_count):\n    runners.append(input())\nfor runner in reversed(runners):\n    print(runner)",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "4\nMia\nLeo\nAri\nZoe\n",
+        "expectedOutput": "Zoe\nAri\nLeo\nMia"
+      },
+      {
+        "visibility": "visible",
+        "input": "2\nSam\nJo\n",
+        "expectedOutput": "Jo\nSam"
+      },
+      {
+        "visibility": "hidden",
+        "input": "1\nAlex\n",
+        "expectedOutput": "Alex"
+      },
+      {
+        "visibility": "hidden",
+        "input": "3\na\nb\nc\n",
+        "expectedOutput": "c\nb\na"
+      },
+      {
+        "visibility": "hidden",
+        "input": "5\none\ntwo\nthree\nfour\nfive\n",
+        "expectedOutput": "five\nfour\nthree\ntwo\none"
+      }
+    ]
+  },
+  "score-present": {
+    "concepts": ["lists", "membership"],
+    "hint": "Store the scores, then use a membership check to see whether the final value is in the collection.",
+    "solution": "score_count = int(input())\nscores = []\nfor repeat in range(score_count):\n    scores.append(int(input()))\ntarget = int(input())\nif target in scores:\n    print(\"FOUND\")\nelse:\n    print(\"MISSING\")",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "5\n12\n18\n9\n18\n20\n18\n",
+        "expectedOutput": "FOUND"
+      },
+      {
+        "visibility": "visible",
+        "input": "3\n4\n7\n10\n6\n",
+        "expectedOutput": "MISSING"
+      },
+      {
+        "visibility": "hidden",
+        "input": "1\n5\n5\n",
+        "expectedOutput": "FOUND"
+      },
+      {
+        "visibility": "hidden",
+        "input": "4\n0\n-1\n2\n9\n3\n",
+        "expectedOutput": "MISSING"
+      },
+      {
+        "visibility": "hidden",
+        "input": "5\n8\n8\n8\n8\n8\n8\n",
+        "expectedOutput": "FOUND"
+      }
+    ]
+  },
+  "duplicate-stickers": {
+    "concepts": ["sets", "duplicate counting"],
+    "hint": "A set keeps one copy of each name. Compare its size with the total number of stickers.",
+    "solution": "sticker_count = int(input())\nkinds = set()\nfor repeat in range(sticker_count):\n    kinds.add(input())\nprint(sticker_count - len(kinds))",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "6\nstar\nmoon\nstar\nsun\nmoon\nstar\n",
+        "expectedOutput": "3"
+      },
+      {
+        "visibility": "visible",
+        "input": "3\ncat\ndog\nfish\n",
+        "expectedOutput": "0"
+      },
+      { "visibility": "hidden", "input": "1\na\n", "expectedOutput": "0" },
+      {
+        "visibility": "hidden",
+        "input": "5\nx\nx\nx\nx\nx\n",
+        "expectedOutput": "4"
+      },
+      {
+        "visibility": "hidden",
+        "input": "6\na\nb\nc\na\nb\nd\n",
+        "expectedOutput": "2"
+      }
+    ]
+  },
+  "pet-votes": {
+    "concepts": ["dictionaries", "frequencies"],
+    "hint": "Use a dictionary to count each animal. Then find the animal whose count is greatest.",
+    "solution": "vote_count = int(input())\nvotes = {}\nfor repeat in range(vote_count):\n    animal = input()\n    votes[animal] = votes.get(animal, 0) + 1\nwinner = \"\"\nbest = 0\nfor animal in votes:\n    if votes[animal] > best:\n        best = votes[animal]\n        winner = animal\nprint(winner)",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "5\ncat\ndog\ncat\nfish\ncat\n",
+        "expectedOutput": "cat"
+      },
+      {
+        "visibility": "visible",
+        "input": "5\nrabbit\nfish\nfish\nrabbit\nfish\n",
+        "expectedOutput": "fish"
+      },
+      {
+        "visibility": "hidden",
+        "input": "1\ngecko\n",
+        "expectedOutput": "gecko"
+      },
+      {
+        "visibility": "hidden",
+        "input": "6\ndog\ncat\ndog\nbird\ndog\ncat\n",
+        "expectedOutput": "dog"
+      },
+      {
+        "visibility": "hidden",
+        "input": "8\na\nb\nc\nc\nb\nb\nc\nc\n",
+        "expectedOutput": "c"
+      }
+    ]
+  },
+  "row-totals": {
+    "concepts": ["2D data", "row totals"],
+    "hint": "Read and add the first three values for the top shelf, then do the same with the next three.",
+    "solution": "top = []\nbottom = []\nfor repeat in range(3):\n    top.append(int(input()))\nfor repeat in range(3):\n    bottom.append(int(input()))\nprint(sum(top))\nprint(sum(bottom))",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "2\n3\n4\n5\n1\n2\n",
+        "expectedOutput": "9\n8"
+      },
+      {
+        "visibility": "visible",
+        "input": "0\n0\n7\n1\n1\n1\n",
+        "expectedOutput": "7\n3"
+      },
+      {
+        "visibility": "hidden",
+        "input": "1\n1\n1\n2\n2\n2\n",
+        "expectedOutput": "3\n6"
+      },
+      {
+        "visibility": "hidden",
+        "input": "100\n0\n50\n25\n25\n25\n",
+        "expectedOutput": "150\n75"
+      },
+      {
+        "visibility": "hidden",
+        "input": "0\n0\n0\n0\n0\n0\n",
+        "expectedOutput": "0\n0"
+      }
+    ]
+  },
+  "forest-trees": {
+    "concepts": ["2D data", "nested traversal"],
+    "hint": "Read each map row and count its T characters. Add the three row counts together.",
+    "solution": "trees = 0\nfor row_number in range(3):\n    row = input()\n    for place in row:\n        if place == \"T\":\n            trees += 1\nprint(trees)",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "T..T.\n.T...\nTT...\n",
+        "expectedOutput": "5"
+      },
+      {
+        "visibility": "visible",
+        "input": ".....\n.....\n....T\n",
+        "expectedOutput": "1"
+      },
+      {
+        "visibility": "hidden",
+        "input": ".....\n.....\n.....\n",
+        "expectedOutput": "0"
+      },
+      {
+        "visibility": "hidden",
+        "input": "TTTTT\nTTTTT\nTTTTT\n",
+        "expectedOutput": "15"
+      },
+      {
+        "visibility": "hidden",
+        "input": "T.T.T\n.T.T.\nT.T.T\n",
+        "expectedOutput": "8"
+      }
+    ]
+  },
+  "treasure-location": {
+    "concepts": ["2D data", "nested loops", "indices"],
+    "hint": "Check every character in every row. When you find X, its positions are one greater than Python's indices.",
+    "solution": "for row_number in range(3):\n    row = input()\n    for column_number in range(3):\n        if row[column_number] == \"X\":\n            print(row_number + 1)\n            print(column_number + 1)",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "...\n.X.\n...\n",
+        "expectedOutput": "2\n2"
+      },
+      {
+        "visibility": "visible",
+        "input": "..X\n...\n...\n",
+        "expectedOutput": "1\n3"
+      },
+      {
+        "visibility": "hidden",
+        "input": "X..\n...\n...\n",
+        "expectedOutput": "1\n1"
+      },
+      {
+        "visibility": "hidden",
+        "input": "...\n...\n..X\n",
+        "expectedOutput": "3\n3"
+      },
+      {
+        "visibility": "hidden",
+        "input": "...\n...\n.X.\n",
+        "expectedOutput": "3\n2"
+      }
+    ]
+  },
+  "city-blocks": {
+    "concepts": ["coordinates", "absolute difference"],
+    "hint": "Find the absolute change in street number and the absolute change in avenue number, then add them.",
+    "solution": "first_street = int(input())\nfirst_avenue = int(input())\nlast_street = int(input())\nlast_avenue = int(input())\nprint(abs(first_street - last_street) + abs(first_avenue - last_avenue))",
+    "tests": [
+      {
+        "visibility": "visible",
+        "input": "2\n3\n5\n7\n",
+        "expectedOutput": "7"
+      },
+      {
+        "visibility": "visible",
+        "input": "8\n4\n3\n4\n",
+        "expectedOutput": "5"
+      },
+      {
+        "visibility": "hidden",
+        "input": "0\n0\n0\n0\n",
+        "expectedOutput": "0"
+      },
+      {
+        "visibility": "hidden",
+        "input": "10\n10\n2\n3\n",
+        "expectedOutput": "15"
+      },
+      {
+        "visibility": "hidden",
+        "input": "1\n9\n8\n2\n",
+        "expectedOutput": "14"
+      }
+    ]
+  }
+}
