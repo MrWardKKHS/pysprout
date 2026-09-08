@@ -1,5 +1,17 @@
 # PySprout Arena
 
+## An experiment in vibecoding
+
+This repo is an attempt to see if vibecoding can meaningfully produce educational resources for the classroom. 
+
+Hours spent so far: 3.15
+Daily token use so far: 101%
+
+Below is all the robot's. 
+
+---
+
+
 ## Start on the local network
 
 Requirements: Node.js 22+ and Python 3.
