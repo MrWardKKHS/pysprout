@@ -8,8 +8,8 @@
   "input": "A parcel code containing at least three characters.",
   "output": "The first three characters.",
   "thingsToKnow": [
-    "A string slice can select a section of text.",
-    "Positions start at zero."
+    "The code contains from 3 to 100 characters.",
+    "Spaces, digits, and punctuation count as characters."
   ],
   "examples": [
     {

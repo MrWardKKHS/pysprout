@@ -8,8 +8,8 @@
   "input": "One line of text.",
   "output": "The number of uppercase letters.",
   "thingsToKnow": [
-    "A for loop can visit each character in a string.",
-    "isupper() is true for an uppercase letter."
+    "The text contains from 1 to 100 characters.",
+    "Digits, spaces, and punctuation are not capital letters."
   ],
   "examples": [
     {

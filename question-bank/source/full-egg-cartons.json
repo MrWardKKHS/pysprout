@@ -8,9 +8,8 @@
   "input": "The whole-number egg count.",
   "output": "The number of completely full cartons.",
   "thingsToKnow": [
-    "Read one value at a time with input().",
-    "Use int() for whole numbers.",
-    "// keeps the whole-number part of a division."
+    "There will be from 0 to 1,000 eggs.",
+    "Eggs outside a completely filled carton are not counted."
   ],
   "examples": [
     {

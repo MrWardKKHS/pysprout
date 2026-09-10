@@ -8,8 +8,7 @@
   "input": "Three whole-number token counts, one per line.",
   "output": "The total number of tokens.",
   "thingsToKnow": [
-    "Read one value at a time with input().",
-    "Use int() for whole numbers."
+    "Each pocket contains from 0 to 1,000 tokens."
   ],
   "examples": [
     {

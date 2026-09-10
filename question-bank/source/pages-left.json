@@ -8,8 +8,8 @@
   "input": "The total pages, then the pages already read, each on its own line.",
   "output": "The number of pages left.",
   "thingsToKnow": [
-    "Read one value at a time with input().",
-    "Use int() for whole numbers."
+    "The book has from 1 to 1,000 pages.",
+    "The number already read will not be greater than the total."
   ],
   "examples": [
     {

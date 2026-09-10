@@ -8,8 +8,8 @@
   "input": "A positive whole number that is a multiple of 3.",
   "output": "The total of the multiples of 3 from 3 through that number.",
   "thingsToKnow": [
-    "range() can increase by 3 each loop.",
-    "A running total starts at zero."
+    "The final award is a multiple of 3 from 3 to 300.",
+    "Both 3 and the final award are included in the total."
   ],
   "examples": [
     {

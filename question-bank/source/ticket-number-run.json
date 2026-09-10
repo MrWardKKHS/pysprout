@@ -8,8 +8,8 @@
   "input": "The first ticket number, then the last ticket number, one per line. The first is not greater than the last.",
   "output": "Each ticket number in order, one per line.",
   "thingsToKnow": [
-    "range() stops before its ending value.",
-    "Add 1 to include the last ticket."
+    "Both ticket numbers are whole numbers from 0 to 10,000.",
+    "The first and last ticket numbers are both printed."
   ],
   "examples": [
     {

@@ -8,9 +8,8 @@
   "input": "The total number of seconds.",
   "output": "The whole minutes on the first line and leftover seconds on the second line.",
   "thingsToKnow": [
-    "Read one value at a time with input().",
-    "Use int() for whole numbers.",
-    "// finds full groups and % finds the remainder."
+    "The duration is from 0 to 100,000 seconds.",
+    "Leftover seconds will always be from 0 to 59."
   ],
   "examples": [
     {

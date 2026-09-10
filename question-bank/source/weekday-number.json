@@ -8,9 +8,8 @@
   "input": "A positive whole-number day count, where 1 means Monday.",
   "output": "The matching weekday number from 1 to 7.",
   "thingsToKnow": [
-    "Read one value at a time with input().",
-    "Use int() for whole numbers.",
-    "Subtract before using %, then add back to create a 1-to-7 cycle."
+    "The day count is a positive whole number.",
+    "After Sunday at 7, the numbering begins again at Monday at 1."
   ],
   "examples": [
     {

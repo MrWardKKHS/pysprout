@@ -8,9 +8,8 @@
   "input": "The number of hours advanced.",
   "output": "The hour shown, using 12 instead of 0.",
   "thingsToKnow": [
-    "Read one value at a time with input().",
-    "Use int() for whole numbers.",
-    "% can wrap a value around a repeating cycle."
+    "The number of hours advanced is a non-negative whole number.",
+    "After 12, the clock begins again at 1."
   ],
   "examples": [
     {

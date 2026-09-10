@@ -196,7 +196,6 @@ export default function Library() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {visible.slice(0, shown).map((problem) => {
               const completed = done.includes(problem.id);
-              const independentBonus = Math.round(problem.xp / 2);
               const support = supportUsed[problem.id];
               const earned =
                 earnedXp[problem.id] ??
@@ -205,11 +204,22 @@ export default function Library() {
                 <Link
                   key={problem.id}
                   href={`/?question=${encodeURIComponent(problem.id)}`}
-                  className="group flex min-h-52 flex-col rounded-[20px] border bg-white p-5 shadow-[0_7px_24px_rgba(25,61,42,.05)] transition hover:-translate-y-1 hover:border-[#aac2af] hover:shadow-[0_12px_28px_rgba(25,61,42,.1)]"
+                  className={`group flex min-h-52 flex-col rounded-[20px] border p-5 shadow-[0_7px_24px_rgba(25,61,42,.05)] transition hover:-translate-y-1 hover:border-[#aac2af] hover:shadow-[0_12px_28px_rgba(25,61,42,.1)] ${completed ? 'border-[#c8dfa7] bg-[#fbfff4]' : 'bg-white'}`}
                 >
                   <div className="mb-5 flex items-center justify-between">
-                    <span className="rounded-full bg-[#edf3ee] px-3 py-1 text-xs font-black uppercase tracking-wider text-[#657b6c]">
-                      {problem.category}
+                    <span className="flex items-center gap-2">
+                      <span
+                        className={`grid size-8 place-items-center rounded-full ${completed ? 'bg-[#dff46c] text-[#173f2b]' : 'bg-[#dfeae2]'}`}
+                      >
+                        {completed ? (
+                          <Check className="size-4" />
+                        ) : (
+                          <Sprout className="size-4" />
+                        )}
+                      </span>
+                      <span className="rounded-full bg-[#edf3ee] px-3 py-1 text-xs font-black uppercase tracking-wider text-[#657b6c]">
+                        {problem.category}
+                      </span>
                     </span>
                     {completed && (
                       <span className="flex items-center gap-1 rounded-full bg-[#eaf8b6] px-2.5 py-1 text-xs font-black uppercase tracking-wider">
@@ -233,7 +243,7 @@ export default function Library() {
                           ? 'Practice only'
                           : support === 'hint'
                             ? `${problem.xp} XP available`
-                            : `${problem.xp} XP + ${independentBonus} bonus`}
+                            : `${problem.xp} XP`}
                     </span>
                     <span className="text-sm font-black text-[#173f2b] group-hover:text-[#6d49c9]">
                       {completed ? 'Open again' : 'Start puzzle'} →

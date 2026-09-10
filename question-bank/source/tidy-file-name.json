@@ -8,8 +8,8 @@
   "input": "One line of text containing zero or more hyphens.",
   "output": "The text with every hyphen replaced by a space.",
   "thingsToKnow": [
-    "Strings have a replace() method.",
-    "replace(old, new) changes every matching part."
+    "The file name contains lowercase letters and hyphens only.",
+    "Every hyphen must become a single space."
   ],
   "examples": [
     {

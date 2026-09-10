@@ -3,7 +3,6 @@ import {
   useEffect,
   useMemo,
   useState,
-  type KeyboardEvent,
   type ReactNode,
 } from 'react';
 import Link from 'next/link';
@@ -29,7 +28,7 @@ import {
 } from 'lucide-react';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { Textarea } from '@/components/ui/textarea';
+import { PythonEditor } from '@/components/python-editor';
 import {
   Dialog,
   DialogContent,
@@ -183,8 +182,8 @@ export default function Home() {
   const p = problems[current];
   const today = dateKey(new Date());
   const recommended = useMemo(
-    () => recommendQuestions(problems, done, completedAt, practiceLog, today),
-    [problems, done, completedAt, practiceLog, today],
+    () => recommendQuestions(problems, done, today),
+    [problems, done, today],
   );
   const recent = useMemo(
     () =>
@@ -304,15 +303,6 @@ export default function Home() {
         help === 'solution' || used[p.id] === 'solution' ? 'solution' : 'hint',
     }));
     void getHelp(help);
-  };
-  const tab = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key !== 'Tab') return;
-    e.preventDefault();
-    const a = e.currentTarget,
-      s = a.selectionStart,
-      n = a.selectionEnd;
-    updateCode(code.slice(0, s) + '    ' + code.slice(n));
-    requestAnimationFrame(() => a.setSelectionRange(s + 4, s + 4));
   };
   const judge = async (next: 'sample' | 'submit') => {
     setVerdict('judging');
@@ -445,9 +435,7 @@ export default function Home() {
               {recommended.length ? (
                 recommended
                   .slice(0, 5)
-                  .map((x) =>
-                    card(x.problem, x.index, done.includes(x.problem.id)),
-                  )
+                  .map((x) => card(x.problem, x.index))
               ) : (
                 <p className="rounded-xl bg-white p-4 text-sm font-bold">
                   No recommendations right now. Browse the library for more.
@@ -566,27 +554,7 @@ export default function Home() {
                     Clear
                   </Button>
                 </div>
-                <div className="relative min-h-64">
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute inset-y-0 left-0 z-10 w-11 border-r border-white/8 bg-black/10 py-5 text-right font-mono text-[14px] leading-7 text-white/25"
-                  >
-                    {code.split('\n').map((_, i) => (
-                      <div key={i} className="pr-3">
-                        {i + 1}
-                      </div>
-                    ))}
-                  </div>
-                  <Textarea
-                    aria-label="Python solution"
-                    placeholder="# Write your Python here"
-                    spellCheck={false}
-                    value={code}
-                    onKeyDown={tab}
-                    onChange={(e) => updateCode(e.target.value)}
-                    className="min-h-64 resize-none rounded-none border-0 bg-transparent py-5 pl-14 pr-5 font-mono text-[14px] leading-7 text-[#e7f7ea] placeholder:text-white/25 shadow-none focus-visible:ring-0"
-                  />
-                </div>
+                <PythonEditor value={code} onChange={updateCode} />
                 <div className="border-t border-white/10 bg-black/15 p-4">
                   <div className="mb-3 flex justify-between">
                     <span className="text-xs font-black uppercase tracking-[.15em] text-white/50">
@@ -909,49 +877,23 @@ const collapseRepeatedRuntimeErrors = (results: Result[]) =>
 function recommendQuestions(
   problems: Problem[],
   done: string[],
-  completedAt: Record<string, string>,
-  practiceLog: PracticeLog,
   today: string,
 ) {
   const indexed = problems.map((problem, index) => ({ problem, index }));
-  const lastPractised = new Map<string, string>();
-  for (const [day, ids] of Object.entries(practiceLog))
-    for (const id of ids)
-      if ((lastPractised.get(id) || '') < day) lastPractised.set(id, day);
-  for (const [id, day] of Object.entries(completedAt))
-    if ((lastPractised.get(id) || '') < day) lastPractised.set(id, day);
-
-  const due = indexed
-    .filter(({ problem }) => {
-      if (!done.includes(problem.id)) return false;
-      const last = lastPractised.get(problem.id);
-      return !!last && daysBetween(last, today) >= 3;
-    })
-    .sort((a, b) =>
-      (lastPractised.get(a.problem.id) || '').localeCompare(
-        lastPractised.get(b.problem.id) || '',
-      ),
-    );
-
   const unseen = seededShuffle(
     indexed.filter(({ problem }) => !done.includes(problem.id)),
     today,
   ).sort((a, b) => a.problem.xp - b.problem.xp);
 
   const result: typeof indexed = [];
-  const pools = [due, unseen];
-  while (result.length < 5 && pools.some((pool) => pool.length)) {
-    for (const pool of pools) {
-      const preferred = pool.findIndex(
-        ({ problem }) =>
-          !result.length ||
-          result[result.length - 1].problem.category !== problem.category,
-      );
-      const next = pool.splice(preferred >= 0 ? preferred : 0, 1)[0];
-      if (next && !result.some((item) => item.problem.id === next.problem.id))
-        result.push(next);
-      if (result.length >= 5) break;
-    }
+  while (result.length < 5 && unseen.length) {
+    const preferred = unseen.findIndex(
+      ({ problem }) =>
+        !result.length ||
+        result[result.length - 1].problem.category !== problem.category,
+    );
+    const next = unseen.splice(preferred >= 0 ? preferred : 0, 1)[0];
+    if (next) result.push(next);
   }
   return result;
 }
@@ -967,12 +909,6 @@ function seededShuffle<T>(items: T[], seed: string) {
     [copy[index], copy[swap]] = [copy[swap], copy[index]];
   }
   return copy;
-}
-
-function daysBetween(earlier: string, later: string) {
-  const start = new Date(`${earlier}T12:00:00`).getTime();
-  const end = new Date(`${later}T12:00:00`).getTime();
-  return Math.floor((end - start) / 86_400_000);
 }
 
 const legacySupport = (penalty: number): Help | undefined =>

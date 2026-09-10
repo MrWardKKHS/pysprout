@@ -8,9 +8,8 @@
   "input": "Three whole numbers, one per line.",
   "output": "The check digit.",
   "thingsToKnow": [
-    "Read one value at a time with input().",
-    "Use int() for whole numbers.",
-    "The remainder after division by 10 keeps only the final digit."
+    "Each printed number is a whole number from 0 to 999.",
+    "The check digit is always one digit from 0 to 9."
   ],
   "examples": [
     {

@@ -8,8 +8,8 @@
   "input": "A positive whole number.",
   "output": "The number of digits.",
   "thingsToKnow": [
-    "Whole-number division by 10 removes the final digit.",
-    "A while loop can repeat until no digits remain."
+    "The code is positive and contains from 1 to 12 digits.",
+    "The code must be treated as a number, not changed into text."
   ],
   "examples": [
     {

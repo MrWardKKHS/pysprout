@@ -8,8 +8,8 @@
   "input": "The number of results, followed by that many whole-number scores, one per line. At least one result is provided.",
   "output": "The number of new records after the first result.",
   "thingsToKnow": [
-    "Keep the highest score seen so far.",
-    "Increase the record count only when a score is strictly higher."
+    "There will be from 1 to 100 scores.",
+    "A score equal to the current record is not a new record."
   ],
   "examples": [
     {

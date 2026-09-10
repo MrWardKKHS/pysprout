@@ -8,9 +8,8 @@
   "input": "The visitor's height in centimetres, then YES or NO for a wristband, one per line.",
   "output": "RIDE if both requirements are met, otherwise WAIT.",
   "thingsToKnow": [
-    "Read one value at a time with input().",
-    "Use int() for whole numbers.",
-    "and is true only when both conditions are true."
+    "A visitor must be at least 140 centimetres tall.",
+    "The wristband answer is exactly YES or NO."
   ],
   "examples": [
     {

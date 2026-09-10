@@ -8,9 +8,8 @@
   "input": "A positive whole number that does not end in zero.",
   "output": "Its digits from right to left, one per line.",
   "thingsToKnow": [
-    "% 10 finds the final digit.",
-    "// 10 removes the final digit.",
-    "A while loop can repeat while the number is above zero."
+    "The code is positive and contains from 1 to 12 digits.",
+    "The code will not end in zero."
   ],
   "examples": [
     {

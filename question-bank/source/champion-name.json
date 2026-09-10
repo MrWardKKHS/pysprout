@@ -8,8 +8,8 @@
   "input": "Three pairs of lines. Each pair contains a player name, then that player's whole-number score.",
   "output": "The name of the player with the highest score.",
   "thingsToKnow": [
-    "Keep both the highest score and its matching name.",
-    "Update both values when a larger score appears."
+    "The three scores are guaranteed to be different.",
+    "Player names must be printed exactly as supplied."
   ],
   "examples": [
     {

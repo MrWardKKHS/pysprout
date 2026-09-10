@@ -8,8 +8,8 @@
   "input": "The target score, then the number of attempts, followed by that many whole-number scores, one per line.",
   "output": "The number of scores equal to the target.",
   "thingsToKnow": [
-    "== checks for an exact match.",
-    "A counter can increase inside a loop."
+    "There will be from 1 to 100 attempts.",
+    "Only scores exactly equal to the target are counted."
   ],
   "examples": [
     {

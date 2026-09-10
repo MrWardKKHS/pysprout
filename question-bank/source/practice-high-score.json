@@ -8,8 +8,8 @@
   "input": "The number of scores, followed by that many whole-number scores, one per line. At least one score is provided.",
   "output": "The highest score.",
   "thingsToKnow": [
-    "A loop can read a known number of values.",
-    "Start the high score with the first real score."
+    "There will be from 1 to 100 scores.",
+    "Scores are whole numbers and may be repeated."
   ],
   "examples": [
     {

@@ -8,8 +8,8 @@
   "input": "The first name, then the last name, one per line.",
   "output": "The first letter of each name joined together in uppercase.",
   "thingsToKnow": [
-    "Position 0 is the first character of a string.",
-    "upper() converts letters to uppercase."
+    "Both names contain at least one letter.",
+    "The two-letter answer must use capital letters."
   ],
   "examples": [
     {

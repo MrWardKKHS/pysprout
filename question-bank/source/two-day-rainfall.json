@@ -8,8 +8,8 @@
   "input": "Two rainfall readings, one per line.",
   "output": "The average rainfall with exactly one decimal place.",
   "thingsToKnow": [
-    "Use float() for numbers that can have a decimal part.",
-    "An f-string can show a fixed number of decimal places."
+    "Rainfall readings may contain a decimal part.",
+    "Print exactly one digit after the decimal point."
   ],
   "examples": [
     {

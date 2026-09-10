@@ -8,9 +8,8 @@
   "input": "The whole-number session number.",
   "output": "RIMU or KAURI.",
   "thingsToKnow": [
-    "Read one value at a time with input().",
-    "Use int() for whole numbers.",
-    "Even numbers have remainder 0 after division by 2."
+    "The session number is a positive whole number.",
+    "Session 1 is led by Rimu."
   ],
   "examples": [
     {

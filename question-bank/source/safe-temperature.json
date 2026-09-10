@@ -8,8 +8,8 @@
   "input": "The temperature as a decimal number.",
   "output": "MOVE if it is outside the safe band, otherwise SAFE.",
   "thingsToKnow": [
-    "Use float() for a decimal reading.",
-    "or can combine the two ways a reading is outside a range."
+    "The reading may contain a decimal part.",
+    "Exactly 2 degrees and exactly 8 degrees are both safe."
   ],
   "examples": [
     {

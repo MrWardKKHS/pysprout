@@ -8,8 +8,8 @@
   "input": "The original ticket price, then the discount percentage, one per line.",
   "output": "The discounted price with exactly two decimal places.",
   "thingsToKnow": [
-    "Use float() for numbers that can have a decimal part.",
-    "An f-string can show a fixed number of decimal places."
+    "The discount is from 0 to 100 percent.",
+    "Print exactly two digits after the decimal point."
   ],
   "examples": [
     {

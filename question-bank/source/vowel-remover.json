@@ -8,8 +8,8 @@
   "input": "One lowercase word.",
   "output": "The word with a, e, i, o, and u removed.",
   "thingsToKnow": [
-    "A for loop can inspect each character.",
-    "not in can reject characters from a group."
+    "The word contains lowercase letters only.",
+    "The vowels are a, e, i, o, and u."
   ],
   "examples": [
     {

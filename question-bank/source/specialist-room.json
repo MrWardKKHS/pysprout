@@ -8,8 +8,8 @@
   "input": "The class name as one lowercase word.",
   "output": "SPECIALIST if the class is art or music, otherwise REGULAR.",
   "thingsToKnow": [
-    "Compare text with ==.",
-    "or accepts either matching choice."
+    "The class name is always supplied in lowercase.",
+    "Only art and music use the specialist room."
   ],
   "examples": [
     {

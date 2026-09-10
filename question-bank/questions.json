@@ -2357,8 +2357,7 @@
     "input": "Three whole-number token counts, one per line.",
     "output": "The total number of tokens.",
     "thingsToKnow": [
-      "Read one value at a time with input().",
-      "Use int() for whole numbers."
+      "Each pocket contains from 0 to 1,000 tokens."
     ],
     "examples": [
       {
@@ -2387,8 +2386,8 @@
     "input": "The total pages, then the pages already read, each on its own line.",
     "output": "The number of pages left.",
     "thingsToKnow": [
-      "Read one value at a time with input().",
-      "Use int() for whole numbers."
+      "The book has from 1 to 1,000 pages.",
+      "The number already read will not be greater than the total."
     ],
     "examples": [
       {
@@ -2417,9 +2416,8 @@
     "input": "The whole-number egg count.",
     "output": "The number of completely full cartons.",
     "thingsToKnow": [
-      "Read one value at a time with input().",
-      "Use int() for whole numbers.",
-      "// keeps the whole-number part of a division."
+      "There will be from 0 to 1,000 eggs.",
+      "Eggs outside a completely filled carton are not counted."
     ],
     "examples": [
       {
@@ -2448,9 +2446,8 @@
     "input": "The price of one smoothie, then the number ordered, one value per line.",
     "output": "The total cost with exactly two decimal places.",
     "thingsToKnow": [
-      "Use float() for numbers that can have a decimal part.",
-      "An f-string can show a fixed number of decimal places.",
-      "Multiply a price by a quantity."
+      "The price may contain a decimal part.",
+      "Print two digits after the decimal point, including trailing zeroes."
     ],
     "examples": [
       {
@@ -2479,8 +2476,8 @@
     "input": "Two rainfall readings, one per line.",
     "output": "The average rainfall with exactly one decimal place.",
     "thingsToKnow": [
-      "Use float() for numbers that can have a decimal part.",
-      "An f-string can show a fixed number of decimal places."
+      "Rainfall readings may contain a decimal part.",
+      "Print exactly one digit after the decimal point."
     ],
     "examples": [
       {
@@ -2509,8 +2506,8 @@
     "input": "The original ticket price, then the discount percentage, one per line.",
     "output": "The discounted price with exactly two decimal places.",
     "thingsToKnow": [
-      "Use float() for numbers that can have a decimal part.",
-      "An f-string can show a fixed number of decimal places."
+      "The discount is from 0 to 100 percent.",
+      "Print exactly two digits after the decimal point."
     ],
     "examples": [
       {
@@ -2539,9 +2536,8 @@
     "input": "The total number of seconds.",
     "output": "The whole minutes on the first line and leftover seconds on the second line.",
     "thingsToKnow": [
-      "Read one value at a time with input().",
-      "Use int() for whole numbers.",
-      "// finds full groups and % finds the remainder."
+      "The duration is from 0 to 100,000 seconds.",
+      "Leftover seconds will always be from 0 to 59."
     ],
     "examples": [
       {
@@ -2599,9 +2595,8 @@
     "input": "Two whole-number locker numbers, one per line.",
     "output": "MATCH if they are equal, otherwise DIFFERENT.",
     "thingsToKnow": [
-      "Read one value at a time with input().",
-      "Use int() for whole numbers.",
-      "== checks whether two values are equal."
+      "Locker numbers are whole numbers from 0 to 1,000.",
+      "Print the result using capital letters."
     ],
     "examples": [
       {
@@ -2630,8 +2625,8 @@
     "input": "Two password strings, one per line.",
     "output": "RETRY if the entries are not equal, otherwise SAVED.",
     "thingsToKnow": [
-      "input() reads a line of text.",
-      "!= checks whether two values are different."
+      "Passwords may contain letters, digits, and spaces.",
+      "Capital and lowercase letters are different."
     ],
     "examples": [
       {
@@ -2660,8 +2655,8 @@
     "input": "The day name, then YES or NO to say whether it is a public holiday, one per line.",
     "output": "FREE if entry is free, otherwise PAY.",
     "thingsToKnow": [
-      "input() reads text.",
-      "or is true when either condition is true."
+      "The day uses its full English name with a capital first letter.",
+      "The holiday answer is exactly YES or NO."
     ],
     "examples": [
       {
@@ -2690,9 +2685,8 @@
     "input": "The visitor's height in centimetres, then YES or NO for a wristband, one per line.",
     "output": "RIDE if both requirements are met, otherwise WAIT.",
     "thingsToKnow": [
-      "Read one value at a time with input().",
-      "Use int() for whole numbers.",
-      "and is true only when both conditions are true."
+      "A visitor must be at least 140 centimetres tall.",
+      "The wristband answer is exactly YES or NO."
     ],
     "examples": [
       {
@@ -2721,8 +2715,8 @@
     "input": "The temperature as a decimal number.",
     "output": "MOVE if it is outside the safe band, otherwise SAFE.",
     "thingsToKnow": [
-      "Use float() for a decimal reading.",
-      "or can combine the two ways a reading is outside a range."
+      "The reading may contain a decimal part.",
+      "Exactly 2 degrees and exactly 8 degrees are both safe."
     ],
     "examples": [
       {
@@ -2751,8 +2745,8 @@
     "input": "One word.",
     "output": "OPEN if the word is exactly LUNCH, otherwise CLOSED.",
     "thingsToKnow": [
-      "Text comparisons are case-sensitive.",
-      "!= means not equal to."
+      "The code is supplied as one word.",
+      "Capital and lowercase letters are different."
     ],
     "examples": [
       {
@@ -2781,9 +2775,8 @@
     "input": "The whole-number ticket score.",
     "output": "BONUS if the score is divisible by both 2 and 3, otherwise NO BONUS.",
     "thingsToKnow": [
-      "Read one value at a time with input().",
-      "Use int() for whole numbers.",
-      "A remainder of zero means a number divides evenly."
+      "The ticket score is a whole number from 0 to 10,000.",
+      "A score must work for both group sizes to receive the bonus."
     ],
     "examples": [
       {
@@ -2812,8 +2805,8 @@
     "input": "The Falcons' score, then the Keas' score, one per line.",
     "output": "FALCONS, KEAS, or DRAW.",
     "thingsToKnow": [
-      "Read one value at a time with input().",
-      "Use int() for whole numbers."
+      "Each score is a whole number from 0 to 1,000.",
+      "Print exactly one of the three capitalised result words."
     ],
     "examples": [
       {
@@ -2842,8 +2835,8 @@
     "input": "One colour: RED, AMBER, or GREEN.",
     "output": "STOP for RED, WAIT for AMBER, or GO for GREEN.",
     "thingsToKnow": [
-      "Compare strings with ==.",
-      "elif lets you choose between several cases."
+      "The colour is always supplied in capital letters.",
+      "Only RED, AMBER, or GREEN will be supplied."
     ],
     "examples": [
       {
@@ -2872,8 +2865,8 @@
     "input": "The class name as one lowercase word.",
     "output": "SPECIALIST if the class is art or music, otherwise REGULAR.",
     "thingsToKnow": [
-      "Compare text with ==.",
-      "or accepts either matching choice."
+      "The class name is always supplied in lowercase.",
+      "Only art and music use the specialist room."
     ],
     "examples": [
       {
@@ -2902,9 +2895,8 @@
     "input": "The whole-number shirt number.",
     "output": "Its final digit.",
     "thingsToKnow": [
-      "Read one value at a time with input().",
-      "Use int() for whole numbers.",
-      "The remainder after division by 10 is the final digit."
+      "The shirt number is a positive whole number.",
+      "The answer is always one digit from 0 to 9."
     ],
     "examples": [
       {
@@ -2933,9 +2925,8 @@
     "input": "The number of hours advanced.",
     "output": "The hour shown, using 12 instead of 0.",
     "thingsToKnow": [
-      "Read one value at a time with input().",
-      "Use int() for whole numbers.",
-      "% can wrap a value around a repeating cycle."
+      "The number of hours advanced is a non-negative whole number.",
+      "After 12, the clock begins again at 1."
     ],
     "examples": [
       {
@@ -2964,9 +2955,8 @@
     "input": "The whole-number session number.",
     "output": "RIMU or KAURI.",
     "thingsToKnow": [
-      "Read one value at a time with input().",
-      "Use int() for whole numbers.",
-      "Even numbers have remainder 0 after division by 2."
+      "The session number is a positive whole number.",
+      "Session 1 is led by Rimu."
     ],
     "examples": [
       {
@@ -2995,9 +2985,8 @@
     "input": "The whole-number item count.",
     "output": "READY if no items are left over, otherwise LOOSE.",
     "thingsToKnow": [
-      "Read one value at a time with input().",
-      "Use int() for whole numbers.",
-      "Use % to find leftovers."
+      "The item count is a whole number from 0 to 10,000.",
+      "A box must contain exactly ten items."
     ],
     "examples": [
       {
@@ -3026,9 +3015,8 @@
     "input": "The whole-number egg count.",
     "output": "The number of eggs set aside.",
     "thingsToKnow": [
-      "Read one value at a time with input().",
-      "Use int() for whole numbers.",
-      "% gives the amount left after making equal groups."
+      "There will be from 0 to 10,000 eggs.",
+      "Only eggs outside a complete tray are set aside."
     ],
     "examples": [
       {
@@ -3057,9 +3045,8 @@
     "input": "A positive whole-number day count, where 1 means Monday.",
     "output": "The matching weekday number from 1 to 7.",
     "thingsToKnow": [
-      "Read one value at a time with input().",
-      "Use int() for whole numbers.",
-      "Subtract before using %, then add back to create a 1-to-7 cycle."
+      "The day count is a positive whole number.",
+      "After Sunday at 7, the numbering begins again at Monday at 1."
     ],
     "examples": [
       {
@@ -3088,9 +3075,8 @@
     "input": "Three whole numbers, one per line.",
     "output": "The check digit.",
     "thingsToKnow": [
-      "Read one value at a time with input().",
-      "Use int() for whole numbers.",
-      "The remainder after division by 10 keeps only the final digit."
+      "Each printed number is a whole number from 0 to 999.",
+      "The check digit is always one digit from 0 to 9."
     ],
     "examples": [
       {
@@ -3119,9 +3105,8 @@
     "input": "Two whole-number house numbers, one per line.",
     "output": "SAME if both are even or both are odd, otherwise OPPOSITE.",
     "thingsToKnow": [
-      "Read one value at a time with input().",
-      "Use int() for whole numbers.",
-      "Numbers have the same parity when their remainders after division by 2 match."
+      "House numbers are positive whole numbers.",
+      "Two even numbers share a side, and two odd numbers share a side."
     ],
     "examples": [
       {
@@ -3150,8 +3135,8 @@
     "input": "The cheer text, then the repeat count, one per line.",
     "output": "The cheer printed the requested number of times, each on its own line.",
     "thingsToKnow": [
-      "range() can repeat a loop a fixed number of times.",
-      "print() adds a new line."
+      "The repeat count is from 1 to 20.",
+      "Spaces and punctuation in the cheer must stay unchanged."
     ],
     "examples": [
       {
@@ -3180,8 +3165,8 @@
     "input": "A non-negative even whole number.",
     "output": "Every value in the countdown, including zero, one per line.",
     "thingsToKnow": [
-      "range() can count down with a negative step.",
-      "The stopping value of range() is not included."
+      "The starting number is even and is from 0 to 100.",
+      "Zero must appear as the final line."
     ],
     "examples": [
       {
@@ -3210,8 +3195,8 @@
     "input": "A positive whole number that is a multiple of 3.",
     "output": "The total of the multiples of 3 from 3 through that number.",
     "thingsToKnow": [
-      "range() can increase by 3 each loop.",
-      "A running total starts at zero."
+      "The final award is a multiple of 3 from 3 to 300.",
+      "Both 3 and the final award are included in the total."
     ],
     "examples": [
       {
@@ -3240,8 +3225,8 @@
     "input": "The first ticket number, then the last ticket number, one per line. The first is not greater than the last.",
     "output": "Each ticket number in order, one per line.",
     "thingsToKnow": [
-      "range() stops before its ending value.",
-      "Add 1 to include the last ticket."
+      "Both ticket numbers are whole numbers from 0 to 10,000.",
+      "The first and last ticket numbers are both printed."
     ],
     "examples": [
       {
@@ -3270,8 +3255,8 @@
     "input": "The whole-number shelf count from 1 to 8.",
     "output": "The product of every whole number from 1 through the shelf count.",
     "thingsToKnow": [
-      "A running product starts at 1.",
-      "Multiply the product by each value in a for loop."
+      "The shelf count is from 1 to 8.",
+      "Every shelf number from 1 through the chosen count is included."
     ],
     "examples": [
       {
@@ -3300,8 +3285,8 @@
     "input": "Several words, one per line, ending with STOP.",
     "output": "Every word before STOP, one per line.",
     "thingsToKnow": [
-      "A while loop can continue until a sentinel value appears.",
-      "Read the next value inside the loop."
+      "The final word is exactly STOP in capital letters.",
+      "The lowercase word stop is an ordinary word and must be printed."
     ],
     "examples": [
       {
@@ -3330,8 +3315,8 @@
     "input": "A positive whole number.",
     "output": "The number of digits.",
     "thingsToKnow": [
-      "Whole-number division by 10 removes the final digit.",
-      "A while loop can repeat until no digits remain."
+      "The code is positive and contains from 1 to 12 digits.",
+      "The code must be treated as a number, not changed into text."
     ],
     "examples": [
       {
@@ -3360,9 +3345,8 @@
     "input": "A positive whole number that does not end in zero.",
     "output": "Its digits from right to left, one per line.",
     "thingsToKnow": [
-      "% 10 finds the final digit.",
-      "// 10 removes the final digit.",
-      "A while loop can repeat while the number is above zero."
+      "The code is positive and contains from 1 to 12 digits.",
+      "The code will not end in zero."
     ],
     "examples": [
       {
@@ -3391,8 +3375,8 @@
     "input": "The number of scores, followed by that many whole-number scores, one per line. At least one score is provided.",
     "output": "The highest score.",
     "thingsToKnow": [
-      "A loop can read a known number of values.",
-      "Start the high score with the first real score."
+      "There will be from 1 to 100 scores.",
+      "Scores are whole numbers and may be repeated."
     ],
     "examples": [
       {
@@ -3421,8 +3405,8 @@
     "input": "Several attempted words, one per line, ending with SPROUT.",
     "output": "The number of wrong attempts.",
     "thingsToKnow": [
-      "A while loop can stop when text equals a target.",
-      "A counter increases after each wrong attempt."
+      "The final attempt is exactly SPROUT in capital letters.",
+      "Capital and lowercase letters are different."
     ],
     "examples": [
       {
@@ -3451,8 +3435,8 @@
     "input": "One line of text.",
     "output": "The number of characters, including spaces.",
     "thingsToKnow": [
-      "input() reads the whole line.",
-      "len() counts characters, including spaces."
+      "The message contains from 1 to 100 characters.",
+      "Every space is included in the character count."
     ],
     "examples": [
       {
@@ -3481,8 +3465,8 @@
     "input": "A parcel code containing at least three characters.",
     "output": "The first three characters.",
     "thingsToKnow": [
-      "A string slice can select a section of text.",
-      "Positions start at zero."
+      "The code contains from 3 to 100 characters.",
+      "Spaces, digits, and punctuation count as characters."
     ],
     "examples": [
       {
@@ -3511,8 +3495,8 @@
     "input": "A tracking code containing at least three characters.",
     "output": "The final three characters.",
     "thingsToKnow": [
-      "Negative string positions count from the end.",
-      "A slice can keep the final part of text."
+      "The code contains from 3 to 100 characters.",
+      "Spaces, digits, and punctuation count as characters."
     ],
     "examples": [
       {
@@ -3541,8 +3525,8 @@
     "input": "One line of text containing zero or more hyphens.",
     "output": "The text with every hyphen replaced by a space.",
     "thingsToKnow": [
-      "Strings have a replace() method.",
-      "replace(old, new) changes every matching part."
+      "The file name contains lowercase letters and hyphens only.",
+      "Every hyphen must become a single space."
     ],
     "examples": [
       {
@@ -3571,8 +3555,8 @@
     "input": "One line of text.",
     "output": "The number of uppercase letters.",
     "thingsToKnow": [
-      "A for loop can visit each character in a string.",
-      "isupper() is true for an uppercase letter."
+      "The text contains from 1 to 100 characters.",
+      "Digits, spaces, and punctuation are not capital letters."
     ],
     "examples": [
       {
@@ -3601,8 +3585,8 @@
     "input": "One line of text.",
     "output": "The text with each character repeated twice.",
     "thingsToKnow": [
-      "A for loop can visit characters in order.",
-      "Strings can be joined by adding them."
+      "The text contains from 1 to 50 characters.",
+      "Spaces and punctuation are repeated too."
     ],
     "examples": [
       {
@@ -3631,8 +3615,8 @@
     "input": "Two lines of text, one answer per line.",
     "output": "SAME if the answers match without considering letter case, otherwise DIFFERENT.",
     "thingsToKnow": [
-      "lower() makes letters lowercase.",
-      "== checks whether the converted strings match."
+      "Answers contain letters only.",
+      "Differences between capital and lowercase letters are ignored."
     ],
     "examples": [
       {
@@ -3661,8 +3645,8 @@
     "input": "One lowercase word.",
     "output": "The word with a, e, i, o, and u removed.",
     "thingsToKnow": [
-      "A for loop can inspect each character.",
-      "not in can reject characters from a group."
+      "The word contains lowercase letters only.",
+      "The vowels are a, e, i, o, and u."
     ],
     "examples": [
       {
@@ -3691,8 +3675,8 @@
     "input": "One line of text.",
     "output": "The number of space characters.",
     "thingsToKnow": [
-      "A for loop can visit every character.",
-      "A space can be compared with the string ' '."
+      "The text contains from 1 to 100 characters.",
+      "Consecutive spaces are counted separately."
     ],
     "examples": [
       {
@@ -3721,8 +3705,8 @@
     "input": "The first name, then the last name, one per line.",
     "output": "The first letter of each name joined together in uppercase.",
     "thingsToKnow": [
-      "Position 0 is the first character of a string.",
-      "upper() converts letters to uppercase."
+      "Both names contain at least one letter.",
+      "The two-letter answer must use capital letters."
     ],
     "examples": [
       {
@@ -3751,8 +3735,8 @@
     "input": "The number of results, followed by that many whole-number scores, one per line. At least one result is provided.",
     "output": "The number of new records after the first result.",
     "thingsToKnow": [
-      "Keep the highest score seen so far.",
-      "Increase the record count only when a score is strictly higher."
+      "There will be from 1 to 100 scores.",
+      "A score equal to the current record is not a new record."
     ],
     "examples": [
       {
@@ -3781,8 +3765,8 @@
     "input": "The home score, then the away score, one per line.",
     "output": "DRAW if equal; otherwise HOME followed by the margin, or AWAY followed by the margin, on one line.",
     "thingsToKnow": [
-      "Read one value at a time with input().",
-      "Use int() for whole numbers."
+      "Both scores are whole numbers from 0 to 10,000.",
+      "The margin is always printed after the winning team name."
     ],
     "examples": [
       {
@@ -3811,8 +3795,8 @@
     "input": "Three pairs of lines. Each pair contains a player name, then that player's whole-number score.",
     "output": "The name of the player with the highest score.",
     "thingsToKnow": [
-      "Keep both the highest score and its matching name.",
-      "Update both values when a larger score appears."
+      "The three scores are guaranteed to be different.",
+      "Player names must be printed exactly as supplied."
     ],
     "examples": [
       {
@@ -3841,8 +3825,8 @@
     "input": "The target score, then the number of attempts, followed by that many whole-number scores, one per line.",
     "output": "The number of scores equal to the target.",
     "thingsToKnow": [
-      "== checks for an exact match.",
-      "A counter can increase inside a loop."
+      "There will be from 1 to 100 attempts.",
+      "Only scores exactly equal to the target are counted."
     ],
     "examples": [
       {

@@ -8,8 +8,8 @@
   "input": "The cheer text, then the repeat count, one per line.",
   "output": "The cheer printed the requested number of times, each on its own line.",
   "thingsToKnow": [
-    "range() can repeat a loop a fixed number of times.",
-    "print() adds a new line."
+    "The repeat count is from 1 to 20.",
+    "Spaces and punctuation in the cheer must stay unchanged."
   ],
   "examples": [
     {

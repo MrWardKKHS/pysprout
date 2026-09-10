@@ -8,8 +8,8 @@
   "input": "One colour: RED, AMBER, or GREEN.",
   "output": "STOP for RED, WAIT for AMBER, or GO for GREEN.",
   "thingsToKnow": [
-    "Compare strings with ==.",
-    "elif lets you choose between several cases."
+    "The colour is always supplied in capital letters.",
+    "Only RED, AMBER, or GREEN will be supplied."
   ],
   "examples": [
     {

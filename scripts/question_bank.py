@@ -52,6 +52,15 @@ def validate_question(question: dict) -> list[str]:
     things = question.get("thingsToKnow")
     if not isinstance(things, list) or not things or not all(isinstance(item, str) and item.strip() for item in things):
         errors.append("add at least one beginner-friendly Things to know item")
+    elif any(
+        re.search(
+            r"(?:\b(?:input|int|float|range|len|lower|upper|replace|isupper)\s*\(|==|!=|//|\b(?:for|while) loop\b|\brunning total\b|\bcounter (?:starts|increases)\b)",
+            item,
+            re.IGNORECASE,
+        )
+        for item in things
+    ):
+        errors.append("Things to know must not reveal Python syntax or the solution strategy")
     concepts = question.get("concepts")
     if not isinstance(concepts, list) or not concepts or not all(isinstance(item, str) and item.strip() for item in concepts):
         errors.append("add at least one private internal concept")

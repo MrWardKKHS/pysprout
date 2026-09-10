@@ -8,8 +8,8 @@
   "input": "The Falcons' score, then the Keas' score, one per line.",
   "output": "FALCONS, KEAS, or DRAW.",
   "thingsToKnow": [
-    "Read one value at a time with input().",
-    "Use int() for whole numbers."
+    "Each score is a whole number from 0 to 1,000.",
+    "Print exactly one of the three capitalised result words."
   ],
   "examples": [
     {

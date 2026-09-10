@@ -8,9 +8,8 @@
   "input": "The price of one smoothie, then the number ordered, one value per line.",
   "output": "The total cost with exactly two decimal places.",
   "thingsToKnow": [
-    "Use float() for numbers that can have a decimal part.",
-    "An f-string can show a fixed number of decimal places.",
-    "Multiply a price by a quantity."
+    "The price may contain a decimal part.",
+    "Print two digits after the decimal point, including trailing zeroes."
   ],
   "examples": [
     {

@@ -8,8 +8,8 @@
   "input": "A non-negative even whole number.",
   "output": "Every value in the countdown, including zero, one per line.",
   "thingsToKnow": [
-    "range() can count down with a negative step.",
-    "The stopping value of range() is not included."
+    "The starting number is even and is from 0 to 100.",
+    "Zero must appear as the final line."
   ],
   "examples": [
     {

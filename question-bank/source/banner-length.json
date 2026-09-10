@@ -8,8 +8,8 @@
   "input": "One line of text.",
   "output": "The number of characters, including spaces.",
   "thingsToKnow": [
-    "input() reads the whole line.",
-    "len() counts characters, including spaces."
+    "The message contains from 1 to 100 characters.",
+    "Every space is included in the character count."
   ],
   "examples": [
     {

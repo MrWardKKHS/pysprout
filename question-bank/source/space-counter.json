@@ -8,8 +8,8 @@
   "input": "One line of text.",
   "output": "The number of space characters.",
   "thingsToKnow": [
-    "A for loop can visit every character.",
-    "A space can be compared with the string ' '."
+    "The text contains from 1 to 100 characters.",
+    "Consecutive spaces are counted separately."
   ],
   "examples": [
     {

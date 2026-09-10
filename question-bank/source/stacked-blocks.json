@@ -8,14 +8,14 @@
   "input": "The whole-number shelf count from 1 to 8.",
   "output": "The product of every whole number from 1 through the shelf count.",
   "thingsToKnow": [
-    "A running product starts at 1.",
-    "Multiply the product by each value in a for loop."
+    "The shelf count is from 1 to 8.",
+    "Every shelf number from 1 through the chosen count is included."
   ],
   "examples": [
     {
       "input": "4\n",
       "output": "24",
-      "explanation": "1 \u00d7 2 \u00d7 3 \u00d7 4 is 24."
+      "explanation": "1 × 2 × 3 × 4 is 24."
     },
     {
       "input": "1\n",

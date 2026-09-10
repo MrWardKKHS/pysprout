@@ -8,8 +8,8 @@
   "input": "One line of text.",
   "output": "The text with each character repeated twice.",
   "thingsToKnow": [
-    "A for loop can visit characters in order.",
-    "Strings can be joined by adding them."
+    "The text contains from 1 to 50 characters.",
+    "Spaces and punctuation are repeated too."
   ],
   "examples": [
     {

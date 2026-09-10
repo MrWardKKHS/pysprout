@@ -8,8 +8,8 @@
   "input": "The day name, then YES or NO to say whether it is a public holiday, one per line.",
   "output": "FREE if entry is free, otherwise PAY.",
   "thingsToKnow": [
-    "input() reads text.",
-    "or is true when either condition is true."
+    "The day uses its full English name with a capital first letter.",
+    "The holiday answer is exactly YES or NO."
   ],
   "examples": [
     {

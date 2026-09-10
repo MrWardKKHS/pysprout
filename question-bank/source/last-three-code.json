@@ -8,8 +8,8 @@
   "input": "A tracking code containing at least three characters.",
   "output": "The final three characters.",
   "thingsToKnow": [
-    "Negative string positions count from the end.",
-    "A slice can keep the final part of text."
+    "The code contains from 3 to 100 characters.",
+    "Spaces, digits, and punctuation count as characters."
   ],
   "examples": [
     {

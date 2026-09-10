@@ -8,8 +8,8 @@
   "input": "Two lines of text, one answer per line.",
   "output": "SAME if the answers match without considering letter case, otherwise DIFFERENT.",
   "thingsToKnow": [
-    "lower() makes letters lowercase.",
-    "== checks whether the converted strings match."
+    "Answers contain letters only.",
+    "Differences between capital and lowercase letters are ignored."
   ],
   "examples": [
     {
