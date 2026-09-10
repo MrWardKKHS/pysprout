@@ -1,0 +1,52 @@
+{
+  "id": "alternating-captain",
+  "version": 1,
+  "order": 101,
+  "title": "Alternating Captain",
+  "category": "Number patterns",
+  "story": "Rimu and Kauri take turns captaining practice sessions. Rimu leads odd-numbered sessions and Kauri leads even-numbered sessions.",
+  "input": "The whole-number session number.",
+  "output": "RIMU or KAURI.",
+  "thingsToKnow": [
+    "Read one value at a time with input().",
+    "Use int() for whole numbers.",
+    "Even numbers have remainder 0 after division by 2."
+  ],
+  "examples": [
+    {
+      "input": "1\n",
+      "output": "RIMU",
+      "explanation": "The first session is odd."
+    },
+    {
+      "input": "8\n",
+      "output": "KAURI",
+      "explanation": "Eight is even."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "modulo",
+    "conditionals"
+  ],
+  "hint": "Check whether the session number is even.",
+  "solution": "session = int(input())\nif session % 2 == 0:\n    print(\"KAURI\")\nelse:\n    print(\"RIMU\")",
+  "hiddenTests": [
+    {
+      "input": "19\n",
+      "output": "RIMU"
+    },
+    {
+      "input": "100\n",
+      "output": "KAURI"
+    },
+    {
+      "input": "43\n",
+      "output": "RIMU"
+    }
+  ]
+}

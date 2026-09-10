@@ -1,0 +1,52 @@
+{
+  "id": "number-label-digit-count",
+  "version": 1,
+  "order": 113,
+  "title": "Digit Counter",
+  "category": "Repetition",
+  "story": "A label machine needs to know how many digits are in a positive whole-number code without turning it into text.",
+  "input": "A positive whole number.",
+  "output": "The number of digits.",
+  "thingsToKnow": [
+    "Whole-number division by 10 removes the final digit.",
+    "A while loop can repeat until no digits remain."
+  ],
+  "examples": [
+    {
+      "input": "4821\n",
+      "output": "4",
+      "explanation": "The code has four digits."
+    },
+    {
+      "input": "7\n",
+      "output": "1",
+      "explanation": "A one-digit code has length 1."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "while loop",
+    "integer division",
+    "counter"
+  ],
+  "hint": "Count one digit each time you replace the number with number // 10.",
+  "solution": "number = int(input())\ndigits = 0\nwhile number > 0:\n    digits = digits + 1\n    number = number // 10\nprint(digits)",
+  "hiddenTests": [
+    {
+      "input": "10\n",
+      "output": "2"
+    },
+    {
+      "input": "999999\n",
+      "output": "6"
+    },
+    {
+      "input": "1000000\n",
+      "output": "7"
+    }
+  ]
+}

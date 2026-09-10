@@ -1,0 +1,51 @@
+{
+  "id": "next-letter",
+  "version": 1,
+  "order": 68,
+  "title": "Alphabet Dial",
+  "category": "Text",
+  "story": "An alphabet dial moves one step forward from the displayed lowercase letter.",
+  "input": "One line gives a lowercase letter from a through y.",
+  "output": "Print the next letter of the alphabet.",
+  "thingsToKnow": [
+    "The input is never z."
+  ],
+  "examples": [
+    {
+      "input": "a",
+      "output": "b",
+      "explanation": "The letter after a is b."
+    },
+    {
+      "input": "m",
+      "output": "n",
+      "explanation": "The dial moves from m to n."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "character codes",
+    "ord",
+    "chr"
+  ],
+  "hint": "Convert the letter to its character number, add one, then convert back to a character.",
+  "solution": "letter = input()\nprint(chr(ord(letter) + 1))",
+  "hiddenTests": [
+    {
+      "input": "b",
+      "output": "c"
+    },
+    {
+      "input": "x",
+      "output": "y"
+    },
+    {
+      "input": "y",
+      "output": "z"
+    }
+  ]
+}

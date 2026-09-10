@@ -1,0 +1,52 @@
+{
+  "id": "card-pair",
+  "version": 1,
+  "order": 78,
+  "title": "Card Pair",
+  "category": "Collections",
+  "story": "A player may choose two different cards from a hand. Check whether any pair makes the target score.",
+  "input": "The first line gives how many card values follow. Each card value is on its own line. The final line gives the target score.",
+  "output": "Print YES if two different cards can make the target. Otherwise, print NO.",
+  "thingsToKnow": [
+    "There will be from 2 to 20 cards.",
+    "Cards in different positions may have the same value."
+  ],
+  "examples": [
+    {
+      "input": "4\n2\n7\n4\n9\n11",
+      "output": "YES",
+      "explanation": "Two and nine make eleven."
+    },
+    {
+      "input": "3\n1\n2\n3\n10",
+      "output": "NO",
+      "explanation": "No two cards total ten."
+    }
+  ],
+  "xp": 150,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "lists",
+    "nested loops",
+    "pair search"
+  ],
+  "hint": "Try each card with every card after it. This avoids pairing a card with itself.",
+  "solution": "count = int(input())\ncards = []\nfor repeat in range(count):\n    cards.append(int(input()))\ntarget = int(input())\nfound = False\nfor first in range(count):\n    for second in range(first + 1, count):\n        if cards[first] + cards[second] == target:\n            found = True\nif found:\n    print(\"YES\")\nelse:\n    print(\"NO\")",
+  "hiddenTests": [
+    {
+      "input": "2\n5\n5\n10",
+      "output": "YES"
+    },
+    {
+      "input": "2\n5\n1\n10",
+      "output": "NO"
+    },
+    {
+      "input": "5\n-2\n0\n3\n8\n10\n6",
+      "output": "YES"
+    }
+  ]
+}

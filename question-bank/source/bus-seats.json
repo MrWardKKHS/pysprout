@@ -1,0 +1,50 @@
+{
+  "id": "bus-seats",
+  "version": 1,
+  "title": "Buses for Camp",
+  "category": "Numbers",
+  "story": "A school is taking students to camp. Every bus has 40 seats, and everyone must have a seat.",
+  "input": "One line gives the number of students travelling.",
+  "output": "Print the smallest number of buses the school needs.",
+  "thingsToKnow": [
+    "There will be from 1 to 1,000 students."
+  ],
+  "examples": [
+    {
+      "input": "80",
+      "output": "2",
+      "explanation": "Eighty students fill two buses exactly."
+    },
+    {
+      "input": "81",
+      "output": "3",
+      "explanation": "The extra student means a third bus is needed."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "order": 22,
+  "concepts": [
+    "integer division",
+    "rounding up"
+  ],
+  "hint": "Add 39 before using whole-number division by 40. That makes any partly filled bus count.",
+  "solution": "students = int(input())\nprint((students + 39) // 40)",
+  "hiddenTests": [
+    {
+      "input": "1\n",
+      "output": "1"
+    },
+    {
+      "input": "40\n",
+      "output": "1"
+    },
+    {
+      "input": "1000\n",
+      "output": "25"
+    }
+  ]
+}

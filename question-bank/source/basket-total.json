@@ -1,0 +1,51 @@
+{
+  "id": "basket-total",
+  "version": 1,
+  "title": "Basket Total",
+  "category": "Numbers",
+  "story": "Mia picked apples into two baskets. She wants to know how many apples she collected altogether.",
+  "input": "The first line is the number of apples in the first basket. The second line is the number in the second basket.",
+  "output": "Print the total number of apples.",
+  "thingsToKnow": [
+    "Each basket contains from 0 to 1,000 apples."
+  ],
+  "examples": [
+    {
+      "input": "3\n5",
+      "output": "8",
+      "explanation": "Three apples and five apples make eight altogether."
+    },
+    {
+      "input": "12\n7",
+      "output": "19",
+      "explanation": "The two baskets contain nineteen apples."
+    }
+  ],
+  "xp": 50,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "order": 1,
+  "concepts": [
+    "input",
+    "integers",
+    "addition"
+  ],
+  "hint": "Read each basket count on its own line, turn both into integers, then add them.",
+  "solution": "first_basket = int(input())\nsecond_basket = int(input())\nprint(first_basket + second_basket)",
+  "hiddenTests": [
+    {
+      "input": "0\n0\n",
+      "output": "0"
+    },
+    {
+      "input": "-4\n9\n",
+      "output": "5"
+    },
+    {
+      "input": "123\n456\n",
+      "output": "579"
+    }
+  ]
+}

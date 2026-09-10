@@ -1,0 +1,52 @@
+{
+  "id": "safe-temperature",
+  "version": 1,
+  "order": 93,
+  "title": "Safe Temperature",
+  "category": "Choices",
+  "story": "A science sample must be moved if its temperature goes outside the safe band from 2 to 8 degrees, including both ends as safe.",
+  "input": "The temperature as a decimal number.",
+  "output": "MOVE if it is outside the safe band, otherwise SAFE.",
+  "thingsToKnow": [
+    "Use float() for a decimal reading.",
+    "or can combine the two ways a reading is outside a range."
+  ],
+  "examples": [
+    {
+      "input": "1.5\n",
+      "output": "MOVE",
+      "explanation": "1.5 is below the safe band."
+    },
+    {
+      "input": "8\n",
+      "output": "SAFE",
+      "explanation": "The upper edge is still safe."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "or",
+    "floats",
+    "conditionals"
+  ],
+  "hint": "A value is outside when it is below 2 or above 8.",
+  "solution": "temperature = float(input())\nif temperature < 2 or temperature > 8:\n    print(\"MOVE\")\nelse:\n    print(\"SAFE\")",
+  "hiddenTests": [
+    {
+      "input": "2\n",
+      "output": "SAFE"
+    },
+    {
+      "input": "5.5\n",
+      "output": "SAFE"
+    },
+    {
+      "input": "9.1\n",
+      "output": "MOVE"
+    }
+  ]
+}

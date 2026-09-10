@@ -1,0 +1,50 @@
+{
+  "id": "reverse-message",
+  "version": 1,
+  "title": "Mirror Screen",
+  "category": "Text",
+  "story": "A novelty screen displays a short message backwards.",
+  "input": "One line contains the message.",
+  "output": "Print the message with its characters in reverse order.",
+  "thingsToKnow": [
+    "Spaces and punctuation should also be reversed."
+  ],
+  "examples": [
+    {
+      "input": "hello",
+      "output": "olleh",
+      "explanation": "The last character is displayed first."
+    },
+    {
+      "input": "Go!",
+      "output": "!oG",
+      "explanation": "The exclamation mark moves to the front."
+    }
+  ],
+  "xp": 50,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "order": 39,
+  "concepts": [
+    "strings",
+    "slicing"
+  ],
+  "hint": "A slice with a step of -1 reads a string from its final character back to its first.",
+  "solution": "message = input()\nprint(message[::-1])",
+  "hiddenTests": [
+    {
+      "input": "a\n",
+      "output": "a"
+    },
+    {
+      "input": "race car\n",
+      "output": "rac ecar"
+    },
+    {
+      "input": "12345\n",
+      "output": "54321"
+    }
+  ]
+}

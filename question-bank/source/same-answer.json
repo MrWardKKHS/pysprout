@@ -1,0 +1,52 @@
+{
+  "id": "same-answer",
+  "version": 1,
+  "order": 123,
+  "title": "Same Answer",
+  "category": "Text",
+  "story": "Two quiz answers should count as matching even if one student used capital letters and the other did not.",
+  "input": "Two lines of text, one answer per line.",
+  "output": "SAME if the answers match without considering letter case, otherwise DIFFERENT.",
+  "thingsToKnow": [
+    "lower() makes letters lowercase.",
+    "== checks whether the converted strings match."
+  ],
+  "examples": [
+    {
+      "input": "Python\nPYTHON\n",
+      "output": "SAME",
+      "explanation": "The letters match when case is ignored."
+    },
+    {
+      "input": "cat\ncats\n",
+      "output": "DIFFERENT",
+      "explanation": "The second answer has an extra letter."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "strings",
+    "case conversion",
+    "equality"
+  ],
+  "hint": "Convert both answers to the same case before comparing them.",
+  "solution": "first = input()\nsecond = input()\nif first.lower() == second.lower():\n    print(\"SAME\")\nelse:\n    print(\"DIFFERENT\")",
+  "hiddenTests": [
+    {
+      "input": "YES\nyes\n",
+      "output": "SAME"
+    },
+    {
+      "input": "New York\nnew york\n",
+      "output": "SAME"
+    },
+    {
+      "input": "blue\nblur\n",
+      "output": "DIFFERENT"
+    }
+  ]
+}

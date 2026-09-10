@@ -1,0 +1,51 @@
+{
+  "id": "ride-entry",
+  "version": 1,
+  "title": "Ready to Ride",
+  "category": "Choices",
+  "story": "A theme-park ride has two safety rules. A rider must be at least 120 centimetres tall and at least 10 years old.",
+  "input": "The first line gives the rider’s height in centimetres. The second line gives the rider’s age in years.",
+  "output": "Print YES if both safety rules are met. Otherwise, print NO.",
+  "thingsToKnow": [
+    "Meeting only one rule is not enough."
+  ],
+  "examples": [
+    {
+      "input": "135\n11",
+      "output": "YES",
+      "explanation": "The rider is tall enough and old enough."
+    },
+    {
+      "input": "125\n8",
+      "output": "NO",
+      "explanation": "The height rule is met, but the age rule is not."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "order": 7,
+  "concepts": [
+    "conditionals",
+    "and",
+    "ranges"
+  ],
+  "hint": "All three rules must be true at the same time. Join the comparisons with and.",
+  "solution": "height = int(input())\nage = int(input())\nif height >= 120 and age >= 10:\n    print(\"YES\")\nelse:\n    print(\"NO\")",
+  "hiddenTests": [
+    {
+      "input": "120\n10\n",
+      "output": "YES"
+    },
+    {
+      "input": "119\n20\n",
+      "output": "NO"
+    },
+    {
+      "input": "180\n9\n",
+      "output": "NO"
+    }
+  ]
+}

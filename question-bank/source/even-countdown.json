@@ -1,0 +1,52 @@
+{
+  "id": "even-countdown",
+  "version": 1,
+  "order": 108,
+  "title": "Even Countdown",
+  "category": "Repetition",
+  "story": "A launch board shows an even-number countdown, dropping by two until it reaches zero.",
+  "input": "A non-negative even whole number.",
+  "output": "Every value in the countdown, including zero, one per line.",
+  "thingsToKnow": [
+    "range() can count down with a negative step.",
+    "The stopping value of range() is not included."
+  ],
+  "examples": [
+    {
+      "input": "6\n",
+      "output": "6\n4\n2\n0",
+      "explanation": "The board drops by two each time."
+    },
+    {
+      "input": "0\n",
+      "output": "0",
+      "explanation": "A countdown starting at zero prints zero."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "for loop",
+    "range",
+    "countdown"
+  ],
+  "hint": "Use a step of -2 and stop just past zero.",
+  "solution": "start = int(input())\nfor value in range(start, -1, -2):\n    print(value)",
+  "hiddenTests": [
+    {
+      "input": "2\n",
+      "output": "2\n0"
+    },
+    {
+      "input": "10\n",
+      "output": "10\n8\n6\n4\n2\n0"
+    },
+    {
+      "input": "4\n",
+      "output": "4\n2\n0"
+    }
+  ]
+}

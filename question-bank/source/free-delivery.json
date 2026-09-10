@@ -1,0 +1,50 @@
+{
+  "id": "free-delivery",
+  "version": 1,
+  "title": "Free Delivery",
+  "category": "Choices",
+  "story": "A bookshop offers free delivery for orders costing at least 50 dollars. Smaller orders pay 6 dollars delivery.",
+  "input": "One line gives the order cost in whole dollars.",
+  "output": "Print the final amount including any delivery charge.",
+  "thingsToKnow": [
+    "An order costing exactly 50 dollars gets free delivery."
+  ],
+  "examples": [
+    {
+      "input": "42",
+      "output": "48",
+      "explanation": "The six-dollar delivery charge is added."
+    },
+    {
+      "input": "50",
+      "output": "50",
+      "explanation": "This order qualifies for free delivery."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "order": 29,
+  "concepts": [
+    "conditionals",
+    "boundary"
+  ],
+  "hint": "Add six dollars only when the order is below 50 dollars.",
+  "solution": "cost = int(input())\nif cost < 50:\n    cost += 6\nprint(cost)",
+  "hiddenTests": [
+    {
+      "input": "49\n",
+      "output": "55"
+    },
+    {
+      "input": "51\n",
+      "output": "51"
+    },
+    {
+      "input": "0\n",
+      "output": "6"
+    }
+  ]
+}

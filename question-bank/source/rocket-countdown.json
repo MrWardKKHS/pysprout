@@ -1,0 +1,50 @@
+{
+  "id": "rocket-countdown",
+  "version": 1,
+  "title": "Rocket Countdown",
+  "category": "Repetition",
+  "story": "A toy rocket displays a countdown before launch.",
+  "input": "One line gives the starting number.",
+  "output": "Print every number from the starting number down to 1, with one number on each line. Then print LIFT OFF.",
+  "thingsToKnow": [
+    "The starting number is from 1 to 30."
+  ],
+  "examples": [
+    {
+      "input": "3",
+      "output": "3\n2\n1\nLIFT OFF",
+      "explanation": "The display counts down from three before launch."
+    },
+    {
+      "input": "1",
+      "output": "1\nLIFT OFF",
+      "explanation": "A countdown can start at one."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "order": 9,
+  "concepts": [
+    "while loops",
+    "counting down"
+  ],
+  "hint": "Start at the given number. While it is above 0, print it and subtract 1.",
+  "solution": "count = int(input())\nwhile count > 0:\n    print(count)\n    count -= 1\nprint(\"LIFT OFF\")",
+  "hiddenTests": [
+    {
+      "input": "5\n",
+      "output": "5\n4\n3\n2\n1\nLIFT OFF"
+    },
+    {
+      "input": "2\n",
+      "output": "2\n1\nLIFT OFF"
+    },
+    {
+      "input": "10\n",
+      "output": "10\n9\n8\n7\n6\n5\n4\n3\n2\n1\nLIFT OFF"
+    }
+  ]
+}

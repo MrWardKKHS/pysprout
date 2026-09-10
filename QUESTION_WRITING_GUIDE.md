@@ -51,10 +51,28 @@ through solving rather than having dedicated theory questions.
    Collections, Grids, or Number patterns.
 9. Starter code is blank.
 10. Use exact, simple output words and make capitalisation explicit.
+11. Keep “Things to know” for constraints, terminology and necessary facts. Do
+    not put the intended Python construct or solution strategy there.
+
+## Practice progression and rewards
+
+- Question order is an internal authoring aid, not a visible course sequence.
+- Build several routine variations of foundational concepts before relying on
+  them in mixed questions. The lower end of the bank should contain the most
+  repetition.
+- Revisit familiar concepts in different stories and combinations so practice
+  can be spaced and interleaved without repeating an identical answer.
+- Use base XP bands of 50, 75, 100, 125, or 150 to reflect expected effort.
+  Do not inflate rewards for incidental story complexity.
+- Students receive an additional independence bonus when they solve without
+  opening help. Failed runs and submissions never reduce a reward.
+- Completion records successful practice; it does not claim that a student has
+  mastered the concept.
 
 ## Hints, solutions, and tests
 
-- Hints give one useful nudge, not a disguised full solution.
+- Hints give one useful conceptual nudge, not syntax to copy or a disguised
+  full solution. The app may separately link to a curated syntax refresher.
 - Solutions should be short, readable beginner Python with descriptive names.
 - Do not use functions merely to demonstrate functions.
 - Each problem needs at least two visible tests and at least three hidden tests.
@@ -67,9 +85,12 @@ through solving rather than having dedicated theory questions.
 
 ## Data locations and checks
 
-- Public wording: `question-bank/questions.json`
-- Private material: `question-bank/private.json`
-- Stable IDs must match across both files.
-- Run the bank validation, every reference solution against every test, and the
-  application build after editing the bank.
-
+- Editable source: one complete file per question in `question-bank/source/`
+- Agent-readable structure: `question-bank/question.schema.json`
+- Generated public feed: `question-bank/questions.json`
+- Generated private judging data: `question-bank/private.json`
+- Never edit either generated file directly.
+- Use the local Question Workshop for normal create, edit, duplicate, and delete
+  work. Agents may create source files directly when they follow this guide.
+- Run `npm run questions:validate`, `npm run questions:build`, every reference
+  solution against every test, and the application build after editing the bank.

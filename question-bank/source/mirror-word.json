@@ -1,0 +1,51 @@
+{
+  "id": "mirror-word",
+  "version": 1,
+  "title": "Mirror Word",
+  "category": "Text",
+  "story": "A mirror word reads the same from left to right and right to left.",
+  "input": "One line contains a lowercase word.",
+  "output": "Print YES if it is a mirror word. Otherwise, print NO.",
+  "thingsToKnow": [
+    "The word contains no spaces."
+  ],
+  "examples": [
+    {
+      "input": "level",
+      "output": "YES",
+      "explanation": "Level is unchanged when read backwards."
+    },
+    {
+      "input": "python",
+      "output": "NO",
+      "explanation": "Python reads differently backwards."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "order": 14,
+  "concepts": [
+    "strings",
+    "slicing",
+    "comparison"
+  ],
+  "hint": "A slice can make a reversed copy: word[::-1]. Compare that with the original word.",
+  "solution": "word = input()\nif word == word[::-1]:\n    print(\"YES\")\nelse:\n    print(\"NO\")",
+  "hiddenTests": [
+    {
+      "input": "a\n",
+      "output": "YES"
+    },
+    {
+      "input": "abba\n",
+      "output": "YES"
+    },
+    {
+      "input": "robot\n",
+      "output": "NO"
+    }
+  ]
+}

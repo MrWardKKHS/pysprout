@@ -1,0 +1,51 @@
+{
+  "id": "digit-counter",
+  "version": 1,
+  "order": 72,
+  "title": "Parcel Code Check",
+  "category": "Text",
+  "story": "A parcel code mixes letters and digits. The sorting machine needs to know how many digits it contains.",
+  "input": "One line contains the parcel code.",
+  "output": "Print the number of digit characters from 0 through 9.",
+  "thingsToKnow": [
+    "The code may contain letters, digits and hyphens."
+  ],
+  "examples": [
+    {
+      "input": "AB12-C3",
+      "output": "3",
+      "explanation": "The code contains the digits one, two and three."
+    },
+    {
+      "input": "HELLO",
+      "output": "0",
+      "explanation": "This code contains no digits."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "strings",
+    "membership",
+    "counting"
+  ],
+  "hint": "Check whether each character appears in the string 0123456789.",
+  "solution": "code = input()\ncount = 0\nfor character in code:\n    if character in \"0123456789\":\n        count += 1\nprint(count)",
+  "hiddenTests": [
+    {
+      "input": "12345",
+      "output": "5"
+    },
+    {
+      "input": "-0-",
+      "output": "1"
+    },
+    {
+      "input": "A9Z8Y7",
+      "output": "3"
+    }
+  ]
+}

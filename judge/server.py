@@ -2,7 +2,7 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import argparse, ctypes, ipaddress, json, os, subprocess, sys, threading, time
+import argparse, ctypes, ipaddress, json, math, os, subprocess, sys, threading, time
 from urllib.parse import parse_qs, urlparse
 import re
 
@@ -12,6 +12,26 @@ OUTPUT_LIMIT = 64 * 1024
 RUNNER = Path(__file__).with_name('runner.py')
 BANK_ROOT = Path(__file__).resolve().parent.parent / 'question-bank'
 SLOTS = threading.BoundedSemaphore(4)
+
+REVIEW_RESOURCES = (
+    ({'modulo', 'remainder', 'integer division', 'division', 'arithmetic', 'integers', 'floats', 'decimals'},
+     {'label': 'Review numbers and operators in Python', 'url': 'https://docs.python.org/3/tutorial/introduction.html#using-python-as-a-calculator'}),
+    ({'strings', 'slicing', 'indexing', 'case conversion', 'formatting', 'replacement'},
+     {'label': 'Review text in Python', 'url': 'https://docs.python.org/3/tutorial/introduction.html#text'}),
+    ({'conditionals', 'if', 'elif', 'else', 'and', 'or', 'not equal', 'equality', 'comparison', 'comparisons', 'boolean logic'},
+     {'label': 'Review choices in Python', 'url': 'https://docs.python.org/3/tutorial/controlflow.html#if-statements'}),
+    ({'for loop', 'for loops', 'while loop', 'while loops', 'loops', 'range', 'counter', 'accumulator', 'sentinel'},
+     {'label': 'Review loops in Python', 'url': 'https://docs.python.org/3/tutorial/controlflow.html'}),
+    ({'lists', 'tuples', 'sets', 'dictionaries', 'sorting'},
+     {'label': 'Review collections in Python', 'url': 'https://docs.python.org/3/tutorial/datastructures.html'}),
+)
+
+def review_resource(concepts):
+    lowered = {str(concept).lower() for concept in concepts}
+    for matches, resource in REVIEW_RESOURCES:
+        if lowered & matches:
+            return resource
+    return None
 
 def load_bank():
     public = json.loads((BANK_ROOT / 'questions.json').read_text(encoding='utf-8'))
@@ -55,7 +75,18 @@ def friendly_message(verdict, stderr):
     lines=[line.strip() for line in stderr.splitlines() if line.strip()]
     last=lines[-1] if lines else 'Python could not run this code.'
     matches=re.findall(r'File "main.py", line (\d+)',stderr)
-    return f'Line {matches[-1]}: {last}' if matches else last
+    beginner_notes = {
+      'NameError': 'Python does not know this name. Check its spelling and whether it has been given a value.',
+      'SyntaxError': 'Python could not understand this line. Check brackets, quotes, colons and indentation nearby.',
+      'IndentationError': 'Python expected the blocks of code to line up differently. Check the spaces at the start of nearby lines.',
+      'ValueError': 'Python could not turn one of the input values into the type your code requested.',
+      'TypeError': 'This operation was used with a kind of value it does not support.',
+      'IndexError': 'Your code tried to use a position outside the available text or list.',
+      'ZeroDivisionError': 'Your code tried to divide by zero.',
+    }
+    kind = next((name for name in beginner_notes if name in last), None)
+    detail = f'{last} {beginner_notes[kind]}' if kind else last
+    return f'Line {matches[-1]}: {detail}' if matches else detail
 
 def run_case(code, stdin):
     with TemporaryDirectory(prefix='pysprout-') as folder:
@@ -64,7 +95,11 @@ def run_case(code, stdin):
       started=time.perf_counter(); peak=0
       with inp.open('rb') as fi,out.open('wb') as fo,err.open('wb') as fe:
         flags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0
-        proc=subprocess.Popen([sys.executable,'-I','-S','-B',str(RUNNER),str(source)],stdin=fi,stdout=fo,stderr=fe,cwd=root,creationflags=flags)
+        proc=subprocess.Popen(
+          [sys.executable, '-I', '-S', '-B', str(RUNNER), str(source),
+           str(MEMORY_LIMIT), str(OUTPUT_LIMIT), str(math.ceil(TIME_LIMIT) + 1)],
+          stdin=fi, stdout=fo, stderr=fe, cwd=root, creationflags=flags,
+        )
         verdict='passed'
         while proc.poll() is None:
           elapsed=time.perf_counter()-started;peak=max(peak,memory_bytes(proc.pid))
@@ -76,7 +111,8 @@ def run_case(code, stdin):
       elapsed_ms=round((time.perf_counter()-started)*1000)
       stdout=out.read_text(encoding='utf-8',errors='replace')[:OUTPUT_LIMIT]
       stderr=err.read_text(encoding='utf-8',errors='replace')[:4000]
-      if verdict=='passed' and proc.returncode!=0: verdict='runtime_error'
+      if verdict=='passed' and proc.returncode!=0:
+        verdict='output_limit' if out.stat().st_size >= OUTPUT_LIMIT else 'runtime_error'
       return {'verdict':verdict,'stdout':stdout,'stderr':stderr,'time_ms':elapsed_ms,'memory_kb':round(peak/1024)}
 
 class Handler(BaseHTTPRequestHandler):
@@ -107,7 +143,12 @@ class Handler(BaseHTTPRequestHandler):
         query=parse_qs(request.query);question=(query.get('question') or [''])[0];kind=(query.get('kind') or [''])[0]
         if question not in PRIVATE_QUESTIONS or kind not in ('hint','solution'):
           self.send_json_headers(404);self.wfile.write(b'{"error":"Help item not found"}');return
-        payload={'question':question,'kind':kind,'content':PRIVATE_QUESTIONS[question][kind]}
+        payload={
+          'question':question,
+          'kind':kind,
+          'content':PRIVATE_QUESTIONS[question][kind],
+          'review':review_resource(PRIVATE_QUESTIONS[question].get('concepts', [])) if kind == 'hint' else None,
+        }
       elif request.path in ('/','/health'):
         payload={'ok':True,'python':sys.version.split()[0],'questions':len(PUBLIC_QUESTIONS)}
       else:

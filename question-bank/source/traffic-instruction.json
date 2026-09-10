@@ -1,0 +1,52 @@
+{
+  "id": "traffic-instruction",
+  "version": 1,
+  "order": 97,
+  "title": "Traffic Instruction",
+  "category": "Choices",
+  "story": "A practice traffic light sends a word to the driver display.",
+  "input": "One colour: RED, AMBER, or GREEN.",
+  "output": "STOP for RED, WAIT for AMBER, or GO for GREEN.",
+  "thingsToKnow": [
+    "Compare strings with ==.",
+    "elif lets you choose between several cases."
+  ],
+  "examples": [
+    {
+      "input": "RED\n",
+      "output": "STOP",
+      "explanation": "Red means stop."
+    },
+    {
+      "input": "AMBER\n",
+      "output": "WAIT",
+      "explanation": "Amber means wait."
+    }
+  ],
+  "xp": 100,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "equality",
+    "strings",
+    "conditionals"
+  ],
+  "hint": "Use one comparison for each colour.",
+  "solution": "colour = input()\nif colour == \"RED\":\n    print(\"STOP\")\nelif colour == \"AMBER\":\n    print(\"WAIT\")\nelse:\n    print(\"GO\")",
+  "hiddenTests": [
+    {
+      "input": "GREEN\n",
+      "output": "GO"
+    },
+    {
+      "input": "RED\n",
+      "output": "STOP"
+    },
+    {
+      "input": "GREEN\n",
+      "output": "GO"
+    }
+  ]
+}

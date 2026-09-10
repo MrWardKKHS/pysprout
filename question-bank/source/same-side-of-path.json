@@ -1,0 +1,53 @@
+{
+  "id": "same-side-of-path",
+  "version": 1,
+  "order": 106,
+  "title": "Same Path Side",
+  "category": "Number patterns",
+  "story": "Houses with even numbers are on one side of a path and odd numbers are on the other. Two friends want to know whether their houses share a side.",
+  "input": "Two whole-number house numbers, one per line.",
+  "output": "SAME if both are even or both are odd, otherwise OPPOSITE.",
+  "thingsToKnow": [
+    "Read one value at a time with input().",
+    "Use int() for whole numbers.",
+    "Numbers have the same parity when their remainders after division by 2 match."
+  ],
+  "examples": [
+    {
+      "input": "12\n28\n",
+      "output": "SAME",
+      "explanation": "Both house numbers are even."
+    },
+    {
+      "input": "7\n20\n",
+      "output": "OPPOSITE",
+      "explanation": "One is odd and one is even."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "modulo",
+    "equality",
+    "conditionals"
+  ],
+  "hint": "Compare the two remainders after division by 2.",
+  "solution": "first = int(input())\nsecond = int(input())\nif first % 2 == second % 2:\n    print(\"SAME\")\nelse:\n    print(\"OPPOSITE\")",
+  "hiddenTests": [
+    {
+      "input": "3\n9\n",
+      "output": "SAME"
+    },
+    {
+      "input": "100\n1\n",
+      "output": "OPPOSITE"
+    },
+    {
+      "input": "44\n46\n",
+      "output": "SAME"
+    }
+  ]
+}

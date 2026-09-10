@@ -1,0 +1,57 @@
+{
+  "id": "leap-calendar",
+  "version": 1,
+  "order": 60,
+  "title": "Leap Calendar",
+  "category": "Choices",
+  "story": "A calendar printer needs to know whether February has an extra day in a given year.",
+  "input": "One line gives the year.",
+  "output": "Print LEAP if February has 29 days. Otherwise, print COMMON.",
+  "thingsToKnow": [
+    "Years divisible by 400 are leap years.",
+    "Other years divisible by 100 are not leap years.",
+    "Other years divisible by 4 are leap years."
+  ],
+  "examples": [
+    {
+      "input": "2024",
+      "output": "LEAP",
+      "explanation": "The year divides evenly by four and is not a century year."
+    },
+    {
+      "input": "1900",
+      "output": "COMMON",
+      "explanation": "Although divisible by four, 1900 is a century not divisible by 400."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "boolean logic",
+    "divisibility",
+    "precedence"
+  ],
+  "hint": "Combine the three calendar rules carefully. The divisible-by-400 rule overrides the century exception.",
+  "solution": "year = int(input())\nif year % 400 == 0 or (year % 4 == 0 and year % 100 != 0):\n    print(\"LEAP\")\nelse:\n    print(\"COMMON\")",
+  "hiddenTests": [
+    {
+      "input": "2000",
+      "output": "LEAP"
+    },
+    {
+      "input": "2023",
+      "output": "COMMON"
+    },
+    {
+      "input": "2100",
+      "output": "COMMON"
+    },
+    {
+      "input": "2400",
+      "output": "LEAP"
+    }
+  ]
+}

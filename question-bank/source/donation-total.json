@@ -1,0 +1,52 @@
+{
+  "id": "donation-total",
+  "version": 1,
+  "order": 63,
+  "title": "Donation Box",
+  "category": "Repetition",
+  "story": "A donation box records amounts one at a time. A zero marks the end of the collection.",
+  "input": "Each line gives one donation amount. The final line is 0.",
+  "output": "Print the total of all donations before the final zero.",
+  "thingsToKnow": [
+    "There is always a final zero.",
+    "Donation amounts before it are positive whole dollars."
+  ],
+  "examples": [
+    {
+      "input": "5\n10\n2\n0",
+      "output": "17",
+      "explanation": "The three donations total seventeen dollars."
+    },
+    {
+      "input": "0",
+      "output": "0",
+      "explanation": "The first zero means the box contains no donations."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "while loop",
+    "sentinel",
+    "accumulator"
+  ],
+  "hint": "Read a value before the loop, then keep adding and reading until that value is zero.",
+  "solution": "donation = int(input())\ntotal = 0\nwhile donation != 0:\n    total += donation\n    donation = int(input())\nprint(total)",
+  "hiddenTests": [
+    {
+      "input": "100\n0",
+      "output": "100"
+    },
+    {
+      "input": "1\n1\n1\n1\n0",
+      "output": "4"
+    },
+    {
+      "input": "20\n30\n50\n0",
+      "output": "100"
+    }
+  ]
+}

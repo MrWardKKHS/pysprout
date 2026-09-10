@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pysprout.local/question.schema.json",
+  "title": "PySprout source question",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "version", "order", "title", "category", "story", "input", "output",
+    "thingsToKnow", "examples", "xp", "limits", "concepts", "hint", "solution",
+    "hiddenTests"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "version": { "type": "integer", "minimum": 1 },
+    "order": { "type": "integer", "minimum": 0 },
+    "title": { "type": "string", "minLength": 1 },
+    "category": {
+      "enum": ["Numbers", "Choices", "Repetition", "Text", "Collections", "Grids", "Number patterns"]
+    },
+    "story": { "type": "string", "minLength": 1 },
+    "input": { "type": "string", "minLength": 1 },
+    "output": { "type": "string", "minLength": 1 },
+    "thingsToKnow": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "examples": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "$ref": "#/$defs/example" }
+    },
+    "xp": { "type": "integer", "minimum": 1 },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["timeSeconds", "memoryMb"],
+      "properties": {
+        "timeSeconds": { "type": "number", "exclusiveMinimum": 0 },
+        "memoryMb": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "hint": { "type": "string", "minLength": 1 },
+    "solution": { "type": "string", "minLength": 1 },
+    "hiddenTests": {
+      "type": "array",
+      "minItems": 3,
+      "items": { "$ref": "#/$defs/test" }
+    }
+  },
+  "$defs": {
+    "test": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input", "output"],
+      "properties": {
+        "input": { "type": "string", "minLength": 1 },
+        "output": { "type": "string", "minLength": 1 }
+      }
+    },
+    "example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input", "output", "explanation"],
+      "properties": {
+        "input": { "type": "string", "minLength": 1 },
+        "output": { "type": "string", "minLength": 1 },
+        "explanation": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

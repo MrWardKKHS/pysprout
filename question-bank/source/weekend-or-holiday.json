@@ -1,0 +1,52 @@
+{
+  "id": "weekend-or-holiday",
+  "version": 1,
+  "order": 91,
+  "title": "Day Off",
+  "category": "Choices",
+  "story": "The recreation centre is free to enter on weekends or public holidays.",
+  "input": "The day name, then YES or NO to say whether it is a public holiday, one per line.",
+  "output": "FREE if entry is free, otherwise PAY.",
+  "thingsToKnow": [
+    "input() reads text.",
+    "or is true when either condition is true."
+  ],
+  "examples": [
+    {
+      "input": "Saturday\nNO\n",
+      "output": "FREE",
+      "explanation": "Saturday is a weekend day."
+    },
+    {
+      "input": "Tuesday\nYES\n",
+      "output": "FREE",
+      "explanation": "A public holiday is free even on Tuesday."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "or",
+    "equality",
+    "conditionals"
+  ],
+  "hint": "Check Saturday, Sunday, or a YES holiday answer.",
+  "solution": "day = input()\nholiday = input()\nif day == \"Saturday\" or day == \"Sunday\" or holiday == \"YES\":\n    print(\"FREE\")\nelse:\n    print(\"PAY\")",
+  "hiddenTests": [
+    {
+      "input": "Monday\nNO\n",
+      "output": "PAY"
+    },
+    {
+      "input": "Sunday\nYES\n",
+      "output": "FREE"
+    },
+    {
+      "input": "Friday\nNO\n",
+      "output": "PAY"
+    }
+  ]
+}

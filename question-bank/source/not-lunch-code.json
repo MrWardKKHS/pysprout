@@ -1,0 +1,52 @@
+{
+  "id": "not-lunch-code",
+  "version": 1,
+  "order": 94,
+  "title": "Not the Lunch Code",
+  "category": "Choices",
+  "story": "The canteen uses the word LUNCH to open its ordering screen. Any other word should be rejected.",
+  "input": "One word.",
+  "output": "OPEN if the word is exactly LUNCH, otherwise CLOSED.",
+  "thingsToKnow": [
+    "Text comparisons are case-sensitive.",
+    "!= means not equal to."
+  ],
+  "examples": [
+    {
+      "input": "LUNCH\n",
+      "output": "OPEN",
+      "explanation": "The exact code opens the screen."
+    },
+    {
+      "input": "lunch\n",
+      "output": "CLOSED",
+      "explanation": "Lowercase text is different."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "not equal",
+    "strings",
+    "conditionals"
+  ],
+  "hint": "Reject the word when it is not equal to LUNCH.",
+  "solution": "word = input()\nif word != \"LUNCH\":\n    print(\"CLOSED\")\nelse:\n    print(\"OPEN\")",
+  "hiddenTests": [
+    {
+      "input": "DINNER\n",
+      "output": "CLOSED"
+    },
+    {
+      "input": "LUNCH!\n",
+      "output": "CLOSED"
+    },
+    {
+      "input": "BREAKFAST\n",
+      "output": "CLOSED"
+    }
+  ]
+}

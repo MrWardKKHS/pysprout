@@ -1,0 +1,51 @@
+{
+  "id": "score-total",
+  "version": 1,
+  "title": "Round Score",
+  "category": "Repetition",
+  "story": "A player earns points several times during a round. Add all the points to find the final score.",
+  "input": "The first line gives how many scores follow. Each remaining line gives one score.",
+  "output": "Print the total score.",
+  "thingsToKnow": [
+    "There will be from 1 to 20 scores.",
+    "Every score is a whole number."
+  ],
+  "examples": [
+    {
+      "input": "4\n5\n10\n3\n2",
+      "output": "20",
+      "explanation": "The four scores add to twenty."
+    },
+    {
+      "input": "3\n7\n7\n7",
+      "output": "21",
+      "explanation": "Three scores of seven make twenty-one."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "order": 11,
+  "concepts": [
+    "loops",
+    "accumulator"
+  ],
+  "hint": "Begin a total at 0. Repeat once for each score, adding each new score to the total.",
+  "solution": "score_count = int(input())\ntotal = 0\nfor repeat in range(score_count):\n    total += int(input())\nprint(total)",
+  "hiddenTests": [
+    {
+      "input": "1\n99\n",
+      "output": "99"
+    },
+    {
+      "input": "5\n0\n0\n0\n0\n0\n",
+      "output": "0"
+    },
+    {
+      "input": "4\n-2\n5\n-1\n8\n",
+      "output": "10"
+    }
+  ]
+}

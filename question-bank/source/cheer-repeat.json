@@ -1,0 +1,52 @@
+{
+  "id": "cheer-repeat",
+  "version": 1,
+  "order": 107,
+  "title": "Cheer Repeat",
+  "category": "Repetition",
+  "story": "A sports display repeats a team cheer a requested number of times, once per line.",
+  "input": "The cheer text, then the repeat count, one per line.",
+  "output": "The cheer printed the requested number of times, each on its own line.",
+  "thingsToKnow": [
+    "range() can repeat a loop a fixed number of times.",
+    "print() adds a new line."
+  ],
+  "examples": [
+    {
+      "input": "GO KEAS\n3\n",
+      "output": "GO KEAS\nGO KEAS\nGO KEAS",
+      "explanation": "The cheer is printed on three lines."
+    },
+    {
+      "input": "YES\n1\n",
+      "output": "YES",
+      "explanation": "A count of one prints once."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "for loop",
+    "strings",
+    "output"
+  ],
+  "hint": "Loop over range(count) and print the cheer inside the loop.",
+  "solution": "cheer = input()\ncount = int(input())\nfor turn in range(count):\n    print(cheer)",
+  "hiddenTests": [
+    {
+      "input": "RUN\n4\n",
+      "output": "RUN\nRUN\nRUN\nRUN"
+    },
+    {
+      "input": "A\n2\n",
+      "output": "A\nA"
+    },
+    {
+      "input": "TEAM\n5\n",
+      "output": "TEAM\nTEAM\nTEAM\nTEAM\nTEAM"
+    }
+  ]
+}

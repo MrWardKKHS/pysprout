@@ -1,0 +1,51 @@
+{
+  "id": "odd-lockers",
+  "version": 1,
+  "order": 61,
+  "title": "Odd Lockers",
+  "category": "Repetition",
+  "story": "A caretaker checks every odd-numbered locker from locker 1 through the final locker.",
+  "input": "One line gives the final locker number.",
+  "output": "Print the locker numbers checked, one per line.",
+  "thingsToKnow": [
+    "The final locker number is from 1 to 100."
+  ],
+  "examples": [
+    {
+      "input": "7",
+      "output": "1\n3\n5\n7",
+      "explanation": "The odd lockers through seven are checked."
+    },
+    {
+      "input": "4",
+      "output": "1\n3",
+      "explanation": "Four is even, so locker three is the final checked locker."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "for loops",
+    "range step",
+    "odd numbers"
+  ],
+  "hint": "Begin at 1 and move forward by 2 until the final locker has been considered.",
+  "solution": "final_locker = int(input())\nfor locker in range(1, final_locker + 1, 2):\n    print(locker)",
+  "hiddenTests": [
+    {
+      "input": "1",
+      "output": "1"
+    },
+    {
+      "input": "2",
+      "output": "1"
+    },
+    {
+      "input": "10",
+      "output": "1\n3\n5\n7\n9"
+    }
+  ]
+}

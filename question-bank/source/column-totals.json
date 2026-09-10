@@ -1,0 +1,51 @@
+{
+  "id": "column-totals",
+  "version": 1,
+  "order": 79,
+  "title": "Display Columns",
+  "category": "Grids",
+  "story": "A three-by-three display stores a number in each square. Find the total for each vertical column.",
+  "input": "Nine lines give the display values row by row, starting at the top-left square.",
+  "output": "Print the left-column total, middle-column total and right-column total, one per line.",
+  "thingsToKnow": [
+    "Every value is a whole number."
+  ],
+  "examples": [
+    {
+      "input": "1\n2\n3\n4\n5\n6\n7\n8\n9",
+      "output": "12\n15\n18",
+      "explanation": "The vertical columns total twelve, fifteen and eighteen."
+    },
+    {
+      "input": "5\n0\n1\n5\n0\n1\n5\n0\n1",
+      "output": "15\n0\n3",
+      "explanation": "Each column is added independently."
+    }
+  ],
+  "xp": 125,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "2D data",
+    "column totals",
+    "nested loops"
+  ],
+  "hint": "Use three running totals. As each row is read, add its first, second and third values to the matching total.",
+  "solution": "columns = [0, 0, 0]\nfor row in range(3):\n    for column in range(3):\n        columns[column] += int(input())\nfor total in columns:\n    print(total)",
+  "hiddenTests": [
+    {
+      "input": "0\n0\n0\n0\n0\n0\n0\n0\n0",
+      "output": "0\n0\n0"
+    },
+    {
+      "input": "9\n8\n7\n6\n5\n4\n3\n2\n1",
+      "output": "18\n15\n12"
+    },
+    {
+      "input": "-1\n2\n3\n4\n-5\n6\n7\n8\n-9",
+      "output": "10\n5\n0"
+    }
+  ]
+}

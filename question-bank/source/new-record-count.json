@@ -1,0 +1,52 @@
+{
+  "id": "new-record-count",
+  "version": 1,
+  "order": 127,
+  "title": "New Record Count",
+  "category": "Repetition",
+  "story": "A runner records practice times as scores where a larger number is better. The first result sets the record. The coach wants to count later results that set a new record.",
+  "input": "The number of results, followed by that many whole-number scores, one per line. At least one result is provided.",
+  "output": "The number of new records after the first result.",
+  "thingsToKnow": [
+    "Keep the highest score seen so far.",
+    "Increase the record count only when a score is strictly higher."
+  ],
+  "examples": [
+    {
+      "input": "5\n10\n12\n12\n15\n14\n",
+      "output": "2",
+      "explanation": "12 and 15 set new records; the tied 12 does not."
+    },
+    {
+      "input": "3\n9\n8\n7\n",
+      "output": "0",
+      "explanation": "No later score beats 9."
+    }
+  ],
+  "xp": 100,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "for loop",
+    "running maximum",
+    "counter"
+  ],
+  "hint": "Start the high score with the first result; ties are not new records.",
+  "solution": "count = int(input())\nhighest = int(input())\nrecords = 0\nfor turn in range(count - 1):\n    score = int(input())\n    if score > highest:\n        highest = score\n        records = records + 1\nprint(records)",
+  "hiddenTests": [
+    {
+      "input": "4\n1\n2\n3\n4\n",
+      "output": "3"
+    },
+    {
+      "input": "1\n50\n",
+      "output": "0"
+    },
+    {
+      "input": "6\n5\n5\n6\n2\n7\n7\n",
+      "output": "2"
+    }
+  ]
+}

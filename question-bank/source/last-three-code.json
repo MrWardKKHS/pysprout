@@ -1,0 +1,51 @@
+{
+  "id": "last-three-code",
+  "version": 1,
+  "order": 119,
+  "title": "Last Three",
+  "category": "Text",
+  "story": "A collection desk calls parcels using the final three characters of each tracking code.",
+  "input": "A tracking code containing at least three characters.",
+  "output": "The final three characters.",
+  "thingsToKnow": [
+    "Negative string positions count from the end.",
+    "A slice can keep the final part of text."
+  ],
+  "examples": [
+    {
+      "input": "BOX742\n",
+      "output": "742",
+      "explanation": "The final three characters are 742."
+    },
+    {
+      "input": "XYZ\n",
+      "output": "XYZ",
+      "explanation": "All three characters are kept."
+    }
+  ],
+  "xp": 50,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "strings",
+    "slicing"
+  ],
+  "hint": "Slice from position -3 to the end.",
+  "solution": "code = input()\nprint(code[-3:])",
+  "hiddenTests": [
+    {
+      "input": "abcdef\n",
+      "output": "def"
+    },
+    {
+      "input": "12-45\n",
+      "output": "-45"
+    },
+    {
+      "input": "TRACK 9\n",
+      "output": "K 9"
+    }
+  ]
+}

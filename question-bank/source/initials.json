@@ -1,0 +1,52 @@
+{
+  "id": "initials",
+  "version": 1,
+  "order": 126,
+  "title": "Two Initials",
+  "category": "Text",
+  "story": "A badge printer makes initials from a student's first and last names.",
+  "input": "The first name, then the last name, one per line.",
+  "output": "The first letter of each name joined together in uppercase.",
+  "thingsToKnow": [
+    "Position 0 is the first character of a string.",
+    "upper() converts letters to uppercase."
+  ],
+  "examples": [
+    {
+      "input": "Mia\nChen\n",
+      "output": "MC",
+      "explanation": "The first letters are M and C."
+    },
+    {
+      "input": "alex\nsmith\n",
+      "output": "AS",
+      "explanation": "The initials are converted to capitals."
+    }
+  ],
+  "xp": 50,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "strings",
+    "indexing",
+    "case conversion"
+  ],
+  "hint": "Take position 0 from each name, join them, then use upper().",
+  "solution": "first = input()\nlast = input()\nprint((first[0] + last[0]).upper())",
+  "hiddenTests": [
+    {
+      "input": "Zoe\nNg\n",
+      "output": "ZN"
+    },
+    {
+      "input": "peter\nOlsen\n",
+      "output": "PO"
+    },
+    {
+      "input": "Ihaia\nWest\n",
+      "output": "IW"
+    }
+  ]
+}

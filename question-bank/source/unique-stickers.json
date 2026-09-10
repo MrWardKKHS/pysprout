@@ -1,0 +1,50 @@
+{
+  "id": "unique-stickers",
+  "version": 1,
+  "title": "Different Stickers",
+  "category": "Collections",
+  "story": "A sticker book may contain duplicate sticker names. Count how many different kinds are present.",
+  "input": "The first line gives how many sticker names follow. Each remaining line contains one lowercase name.",
+  "output": "Print the number of different sticker names.",
+  "thingsToKnow": [
+    "There will be from 1 to 30 stickers."
+  ],
+  "examples": [
+    {
+      "input": "5\nstar\nmoon\nstar\nsun\nmoon",
+      "output": "3",
+      "explanation": "The different names are star, moon and sun."
+    },
+    {
+      "input": "4\ncat\ncat\ncat\ncat",
+      "output": "1",
+      "explanation": "Every sticker has the same name."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "order": 17,
+  "concepts": [
+    "sets",
+    "uniqueness"
+  ],
+  "hint": "Add every sticker name to a set. A set keeps only one copy of each name.",
+  "solution": "sticker_count = int(input())\nstickers = set()\nfor repeat in range(sticker_count):\n    stickers.add(input())\nprint(len(stickers))",
+  "hiddenTests": [
+    {
+      "input": "1\napple\n",
+      "output": "1"
+    },
+    {
+      "input": "6\na\nb\nc\nd\ne\nf\n",
+      "output": "6"
+    },
+    {
+      "input": "5\nx\ny\nx\nz\nz\n",
+      "output": "3"
+    }
+  ]
+}

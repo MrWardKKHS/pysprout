@@ -1,0 +1,51 @@
+{
+  "id": "edge-letters",
+  "version": 1,
+  "title": "Envelope Mark",
+  "category": "Text",
+  "story": "A sorting machine marks an envelope using the first and last letters of its destination word.",
+  "input": "One line contains a word.",
+  "output": "Print the first and last letters together with no space.",
+  "thingsToKnow": [
+    "The word contains at least one letter.",
+    "A one-letter word uses that letter twice."
+  ],
+  "examples": [
+    {
+      "input": "Wellington",
+      "output": "Wn",
+      "explanation": "W is first and n is last."
+    },
+    {
+      "input": "A",
+      "output": "AA",
+      "explanation": "The same letter is both first and last."
+    }
+  ],
+  "xp": 50,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "order": 40,
+  "concepts": [
+    "strings",
+    "indexing"
+  ],
+  "hint": "Index 0 selects the first character. Index -1 selects the last.",
+  "solution": "word = input()\nprint(word[0] + word[-1])",
+  "hiddenTests": [
+    {
+      "input": "python\n",
+      "output": "pn"
+    },
+    {
+      "input": "xy\n",
+      "output": "xy"
+    },
+    {
+      "input": "Sprout\n",
+      "output": "St"
+    }
+  ]
+}

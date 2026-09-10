@@ -1,0 +1,52 @@
+{
+  "id": "ticket-number-run",
+  "version": 1,
+  "order": 110,
+  "title": "Ticket Number Run",
+  "category": "Repetition",
+  "story": "A printer must produce every ticket number between a first and last number, including both ends.",
+  "input": "The first ticket number, then the last ticket number, one per line. The first is not greater than the last.",
+  "output": "Each ticket number in order, one per line.",
+  "thingsToKnow": [
+    "range() stops before its ending value.",
+    "Add 1 to include the last ticket."
+  ],
+  "examples": [
+    {
+      "input": "4\n7\n",
+      "output": "4\n5\n6\n7",
+      "explanation": "Every number from 4 to 7 is printed."
+    },
+    {
+      "input": "9\n9\n",
+      "output": "9",
+      "explanation": "Equal endpoints produce one ticket."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "for loop",
+    "range",
+    "integers"
+  ],
+  "hint": "Use range(first, last + 1).",
+  "solution": "first = int(input())\nlast = int(input())\nfor ticket in range(first, last + 1):\n    print(ticket)",
+  "hiddenTests": [
+    {
+      "input": "1\n3\n",
+      "output": "1\n2\n3"
+    },
+    {
+      "input": "98\n100\n",
+      "output": "98\n99\n100"
+    },
+    {
+      "input": "20\n24\n",
+      "output": "20\n21\n22\n23\n24"
+    }
+  ]
+}

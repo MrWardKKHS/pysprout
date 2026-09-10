@@ -1,0 +1,52 @@
+{
+  "id": "three-pocket-total",
+  "version": 1,
+  "order": 81,
+  "title": "Three Pocket Total",
+  "category": "Numbers",
+  "story": "Mika empties three pockets after a school fair and wants to know how many tokens were collected altogether.",
+  "input": "Three whole-number token counts, one per line.",
+  "output": "The total number of tokens.",
+  "thingsToKnow": [
+    "Read one value at a time with input().",
+    "Use int() for whole numbers."
+  ],
+  "examples": [
+    {
+      "input": "4\n7\n2\n",
+      "output": "13",
+      "explanation": "The three pockets contain 13 tokens altogether."
+    },
+    {
+      "input": "0\n5\n5\n",
+      "output": "10",
+      "explanation": "An empty pocket still contributes zero."
+    }
+  ],
+  "xp": 50,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "integers",
+    "addition",
+    "input"
+  ],
+  "hint": "Read all three counts, then add them.",
+  "solution": "first = int(input())\nsecond = int(input())\nthird = int(input())\nprint(first + second + third)",
+  "hiddenTests": [
+    {
+      "input": "10\n20\n30\n",
+      "output": "60"
+    },
+    {
+      "input": "1\n1\n1\n",
+      "output": "3"
+    },
+    {
+      "input": "125\n25\n50\n",
+      "output": "200"
+    }
+  ]
+}

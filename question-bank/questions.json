@@ -7,7 +7,9 @@
     "story": "Mia picked apples into two baskets. She wants to know how many apples she collected altogether.",
     "input": "The first line is the number of apples in the first basket. The second line is the number in the second basket.",
     "output": "Print the total number of apples.",
-    "thingsToKnow": ["Each basket contains from 0 to 1,000 apples."],
+    "thingsToKnow": [
+      "Each basket contains from 0 to 1,000 apples."
+    ],
     "examples": [
       {
         "input": "3\n5",
@@ -20,8 +22,11 @@
         "explanation": "The two baskets contain nineteen apples."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 50,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "robot-steps",
@@ -31,7 +36,9 @@
     "story": "Pip the robot takes exactly two steps for every beep it hears. Work out how many steps Pip takes.",
     "input": "One line gives the number of beeps.",
     "output": "Print the number of steps Pip takes.",
-    "thingsToKnow": ["Pip will hear from 0 to 1,000 beeps."],
+    "thingsToKnow": [
+      "Pip will hear from 0 to 1,000 beeps."
+    ],
     "examples": [
       {
         "input": "7",
@@ -44,8 +51,11 @@
         "explanation": "Three beeps make six steps."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 50,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "fair-tickets",
@@ -55,7 +65,9 @@
     "story": "A class is visiting the fair. Every ticket costs the same amount. Find how much the class must pay altogether.",
     "input": "The first line gives the number of tickets. The second line gives the price of one ticket.",
     "output": "Print the total cost.",
-    "thingsToKnow": ["All prices are whole-dollar amounts."],
+    "thingsToKnow": [
+      "All prices are whole-dollar amounts."
+    ],
     "examples": [
       {
         "input": "4\n6",
@@ -68,8 +80,11 @@
         "explanation": "Seven tickets at three dollars each cost twenty-one dollars."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 50,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "cupcake-boxes",
@@ -79,7 +94,9 @@
     "story": "A baker fills boxes with six cupcakes each. After filling every complete box, some cupcakes may remain.",
     "input": "One line gives the total number of cupcakes.",
     "output": "Print the number of cupcakes left outside the complete boxes.",
-    "thingsToKnow": ["There can be from 0 to 10,000 cupcakes."],
+    "thingsToKnow": [
+      "There can be from 0 to 10,000 cupcakes."
+    ],
     "examples": [
       {
         "input": "20",
@@ -92,8 +109,11 @@
         "explanation": "Twelve cupcakes fill two boxes exactly."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 50,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "warmest-reading",
@@ -119,8 +139,11 @@
         "explanation": "Two degrees is warmer than minus three."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "even-door",
@@ -130,7 +153,9 @@
     "story": "A puzzle door opens only when its display shows an even number.",
     "input": "One line gives the number on the display.",
     "output": "Print OPEN if the number is even. Otherwise, print CLOSED.",
-    "thingsToKnow": ["The display always shows a whole number."],
+    "thingsToKnow": [
+      "The display always shows a whole number."
+    ],
     "examples": [
       {
         "input": "18",
@@ -143,8 +168,11 @@
         "explanation": "Seven is odd, so the door stays closed."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "ride-entry",
@@ -154,7 +182,9 @@
     "story": "A theme-park ride has two safety rules. A rider must be at least 120 centimetres tall and at least 10 years old.",
     "input": "The first line gives the rider’s height in centimetres. The second line gives the rider’s age in years.",
     "output": "Print YES if both safety rules are met. Otherwise, print NO.",
-    "thingsToKnow": ["Meeting only one rule is not enough."],
+    "thingsToKnow": [
+      "Meeting only one rule is not enough."
+    ],
     "examples": [
       {
         "input": "135\n11",
@@ -167,8 +197,11 @@
         "explanation": "The height rule is met, but the age rule is not."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "weather-advice",
@@ -178,7 +211,9 @@
     "story": "A weather display recommends clothing using the current temperature.",
     "input": "One line gives the temperature in degrees Celsius.",
     "output": "Print COAT below 10 degrees, JACKET from 10 through 19 degrees, or T-SHIRT at 20 degrees and above.",
-    "thingsToKnow": ["Boundary temperatures belong to the warmer category."],
+    "thingsToKnow": [
+      "Boundary temperatures belong to the warmer category."
+    ],
     "examples": [
       {
         "input": "6",
@@ -192,7 +227,10 @@
       }
     ],
     "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "rocket-countdown",
@@ -202,7 +240,9 @@
     "story": "A toy rocket displays a countdown before launch.",
     "input": "One line gives the starting number.",
     "output": "Print every number from the starting number down to 1, with one number on each line. Then print LIFT OFF.",
-    "thingsToKnow": ["The starting number is from 1 to 30."],
+    "thingsToKnow": [
+      "The starting number is from 1 to 30."
+    ],
     "examples": [
       {
         "input": "3",
@@ -215,8 +255,11 @@
         "explanation": "A countdown can start at one."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "checkpoint-flags",
@@ -226,7 +269,9 @@
     "story": "A fun run has numbered checkpoints. Print the flag numbers in the order runners will see them.",
     "input": "One line gives the total number of checkpoints.",
     "output": "Print every checkpoint number, starting at 1 and ending at the total, separated by spaces.",
-    "thingsToKnow": ["There will be from 1 to 30 checkpoints."],
+    "thingsToKnow": [
+      "There will be from 1 to 30 checkpoints."
+    ],
     "examples": [
       {
         "input": "5",
@@ -239,8 +284,11 @@
         "explanation": "Three checkpoints have three flag numbers."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "score-total",
@@ -266,8 +314,11 @@
         "explanation": "Three scores of seven make twenty-one."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "cheer-counter",
@@ -292,8 +343,11 @@
         "explanation": "This message contains one cheer."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "vowel-counter",
@@ -303,7 +357,9 @@
     "story": "A word-game score depends on how many vowels appear in a word.",
     "input": "One line contains a lowercase word.",
     "output": "Print how many times a, e, i, o or u appears.",
-    "thingsToKnow": ["The word uses lowercase letters only."],
+    "thingsToKnow": [
+      "The word uses lowercase letters only."
+    ],
     "examples": [
       {
         "input": "banana",
@@ -316,8 +372,11 @@
         "explanation": "Sprout contains o and u."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "mirror-word",
@@ -327,7 +386,9 @@
     "story": "A mirror word reads the same from left to right and right to left.",
     "input": "One line contains a lowercase word.",
     "output": "Print YES if it is a mirror word. Otherwise, print NO.",
-    "thingsToKnow": ["The word contains no spaces."],
+    "thingsToKnow": [
+      "The word contains no spaces."
+    ],
     "examples": [
       {
         "input": "level",
@@ -340,8 +401,11 @@
         "explanation": "Python reads differently backwards."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "middle-letter",
@@ -351,7 +415,9 @@
     "story": "A sign maker wants to highlight the letter exactly in the middle of a word.",
     "input": "One line contains a word with an odd number of letters.",
     "output": "Print the middle letter.",
-    "thingsToKnow": ["The word always has an odd number of letters."],
+    "thingsToKnow": [
+      "The word always has an odd number of letters."
+    ],
     "examples": [
       {
         "input": "robot",
@@ -364,8 +430,11 @@
         "explanation": "The second letter is in the middle."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "sorted-scores",
@@ -391,8 +460,11 @@
         "explanation": "Two is smallest and ten is largest."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "unique-stickers",
@@ -402,7 +474,9 @@
     "story": "A sticker book may contain duplicate sticker names. Count how many different kinds are present.",
     "input": "The first line gives how many sticker names follow. Each remaining line contains one lowercase name.",
     "output": "Print the number of different sticker names.",
-    "thingsToKnow": ["There will be from 1 to 30 stickers."],
+    "thingsToKnow": [
+      "There will be from 1 to 30 stickers."
+    ],
     "examples": [
       {
         "input": "5\nstar\nmoon\nstar\nsun\nmoon",
@@ -415,8 +489,11 @@
         "explanation": "Every sticker has the same name."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "digit-sum",
@@ -426,7 +503,9 @@
     "story": "An arcade machine scores a number by adding all of its digits.",
     "input": "One line contains a positive whole number.",
     "output": "Print the sum of its digits.",
-    "thingsToKnow": ["The number contains from 1 to 12 digits."],
+    "thingsToKnow": [
+      "The number contains from 1 to 12 digits."
+    ],
     "examples": [
       {
         "input": "428",
@@ -439,8 +518,11 @@
         "explanation": "One plus zero plus zero plus five is six."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "factor-count",
@@ -466,8 +548,11 @@
         "explanation": "Only groups of 1 or 7 work."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "prime-display",
@@ -477,7 +562,9 @@
     "story": "A museum display lights up for numbers that can only be divided exactly by 1 and themselves.",
     "input": "One line gives a whole number.",
     "output": "Print PRIME if the display lights up. Otherwise, print NOT PRIME.",
-    "thingsToKnow": ["The number is from 2 to 1,000."],
+    "thingsToKnow": [
+      "The number is from 2 to 1,000."
+    ],
     "examples": [
       {
         "input": "11",
@@ -490,8 +577,11 @@
         "explanation": "Twelve can also be divided by two, three, four and six."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 125,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "market-change",
@@ -517,8 +607,11 @@
         "explanation": "Paying the exact price gives no change."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 50,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "bus-seats",
@@ -528,7 +621,9 @@
     "story": "A school is taking students to camp. Every bus has 40 seats, and everyone must have a seat.",
     "input": "One line gives the number of students travelling.",
     "output": "Print the smallest number of buses the school needs.",
-    "thingsToKnow": ["There will be from 1 to 1,000 students."],
+    "thingsToKnow": [
+      "There will be from 1 to 1,000 students."
+    ],
     "examples": [
       {
         "input": "80",
@@ -541,8 +636,11 @@
         "explanation": "The extra student means a third bus is needed."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "clock-minutes",
@@ -552,7 +650,9 @@
     "story": "A sports tracker stores a training session as hours and extra minutes. Convert the whole session to minutes.",
     "input": "The first line gives the number of hours. The second line gives the extra minutes.",
     "output": "Print the total number of minutes.",
-    "thingsToKnow": ["The extra minutes are from 0 to 59."],
+    "thingsToKnow": [
+      "The extra minutes are from 0 to 59."
+    ],
     "examples": [
       {
         "input": "2\n15",
@@ -565,8 +665,11 @@
         "explanation": "With no full hours, only the extra minutes remain."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 50,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "pizza-sharing",
@@ -592,8 +695,11 @@
         "explanation": "The slices divide evenly, so none remain."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "garden-border",
@@ -603,7 +709,9 @@
     "story": "A rectangular garden needs edging around all four sides. Work out the total length of edging.",
     "input": "The first line gives the garden length in metres. The second line gives its width in metres.",
     "output": "Print the total border length in metres.",
-    "thingsToKnow": ["Both measurements are positive whole numbers."],
+    "thingsToKnow": [
+      "Both measurements are positive whole numbers."
+    ],
     "examples": [
       {
         "input": "8\n5",
@@ -616,8 +724,11 @@
         "explanation": "A three-metre square has a twelve-metre border."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "average-score",
@@ -627,7 +738,9 @@
     "story": "A player completes three rounds of a game. The scoreboard displays the average score.",
     "input": "The three lines give the three round scores, one score per line.",
     "output": "Print the whole-number average score.",
-    "thingsToKnow": ["The three scores always have a whole-number average."],
+    "thingsToKnow": [
+      "The three scores always have a whole-number average."
+    ],
     "examples": [
       {
         "input": "10\n20\n30",
@@ -640,8 +753,11 @@
         "explanation": "Twenty-four points across three rounds gives an average of eight."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "smallest-parcel",
@@ -667,8 +783,11 @@
         "explanation": "The two lightest parcels both weigh four kilograms."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "number-sign",
@@ -678,7 +797,9 @@
     "story": "A lift controller reads a floor change. Positive values mean up, negative values mean down, and zero means stay.",
     "input": "One line gives the floor change.",
     "output": "Print UP, DOWN, or STAY.",
-    "thingsToKnow": ["The floor change is a whole number."],
+    "thingsToKnow": [
+      "The floor change is a whole number."
+    ],
     "examples": [
       {
         "input": "4",
@@ -692,7 +813,10 @@
       }
     ],
     "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "free-delivery",
@@ -702,7 +826,9 @@
     "story": "A bookshop offers free delivery for orders costing at least 50 dollars. Smaller orders pay 6 dollars delivery.",
     "input": "One line gives the order cost in whole dollars.",
     "output": "Print the final amount including any delivery charge.",
-    "thingsToKnow": ["An order costing exactly 50 dollars gets free delivery."],
+    "thingsToKnow": [
+      "An order costing exactly 50 dollars gets free delivery."
+    ],
     "examples": [
       {
         "input": "42",
@@ -715,8 +841,11 @@
         "explanation": "This order qualifies for free delivery."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "festival-light",
@@ -726,7 +855,9 @@
     "story": "A festival light turns gold when its number is divisible by both 3 and 5.",
     "input": "One line gives the light number.",
     "output": "Print GOLD if the light turns gold. Otherwise, print BLUE.",
-    "thingsToKnow": ["The light number is a positive whole number."],
+    "thingsToKnow": [
+      "The light number is a positive whole number."
+    ],
     "examples": [
       {
         "input": "30",
@@ -739,8 +870,11 @@
         "explanation": "Eighteen divides by three but not by five."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "triangle-frame",
@@ -750,7 +884,9 @@
     "story": "Three sticks can form a triangle only when no stick is as long as, or longer than, the other two together.",
     "input": "Three lines give the stick lengths, one length per line.",
     "output": "Print YES if the sticks can form a triangle. Otherwise, print NO.",
-    "thingsToKnow": ["All stick lengths are positive whole numbers."],
+    "thingsToKnow": [
+      "All stick lengths are positive whole numbers."
+    ],
     "examples": [
       {
         "input": "4\n5\n6",
@@ -764,7 +900,10 @@
       }
     ],
     "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "ticket-band",
@@ -774,7 +913,9 @@
     "story": "A swimming pool charges 5 dollars for children, 8 dollars for adults, and 6 dollars for seniors.",
     "input": "One line gives the visitor's age.",
     "output": "Print 5 for ages below 13, 8 for ages from 13 through 64, or 6 for ages 65 and above.",
-    "thingsToKnow": ["The age is a whole number from 0 to 110."],
+    "thingsToKnow": [
+      "The age is a whole number from 0 to 110."
+    ],
     "examples": [
       {
         "input": "10",
@@ -788,7 +929,10 @@
       }
     ],
     "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "countdown-even",
@@ -798,7 +942,9 @@
     "story": "A launch panel switches on every even-numbered light from 2 up to its final light.",
     "input": "One line gives the final light number.",
     "output": "Print the even light numbers in increasing order, one per line.",
-    "thingsToKnow": ["The final light number is from 2 to 100."],
+    "thingsToKnow": [
+      "The final light number is from 2 to 100."
+    ],
     "examples": [
       {
         "input": "7",
@@ -811,8 +957,11 @@
         "explanation": "Only the first even light is available."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "times-table",
@@ -822,7 +971,9 @@
     "story": "A maths practice card shows the first ten multiples of a chosen number.",
     "input": "One line gives the chosen number.",
     "output": "Print its first ten multiples, one per line.",
-    "thingsToKnow": ["The chosen number is from 1 to 20."],
+    "thingsToKnow": [
+      "The chosen number is from 1 to 20."
+    ],
     "examples": [
       {
         "input": "3",
@@ -835,8 +986,11 @@
         "explanation": "The first ten multiples of one are one through ten."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "staircase-stars",
@@ -862,8 +1016,11 @@
         "explanation": "A two-row staircase ends with two stars."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "passing-scores",
@@ -890,7 +1047,10 @@
       }
     ],
     "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "tallest-player",
@@ -917,7 +1077,10 @@
       }
     ],
     "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "savings-target",
@@ -944,7 +1107,10 @@
       }
     ],
     "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "reverse-message",
@@ -954,7 +1120,9 @@
     "story": "A novelty screen displays a short message backwards.",
     "input": "One line contains the message.",
     "output": "Print the message with its characters in reverse order.",
-    "thingsToKnow": ["Spaces and punctuation should also be reversed."],
+    "thingsToKnow": [
+      "Spaces and punctuation should also be reversed."
+    ],
     "examples": [
       {
         "input": "hello",
@@ -967,8 +1135,11 @@
         "explanation": "The exclamation mark moves to the front."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 50,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "edge-letters",
@@ -994,8 +1165,11 @@
         "explanation": "The same letter is both first and last."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 50,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "chosen-letter",
@@ -1021,7 +1195,10 @@
       }
     ],
     "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "remove-spaces",
@@ -1047,8 +1224,11 @@
         "explanation": "Both spaces between the letters disappear."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "reverse-finishers",
@@ -1058,7 +1238,9 @@
     "story": "A camera recorded runners as they crossed the finish line. The replay must show them in reverse order.",
     "input": "The first line gives how many runner names follow. Each remaining line gives one name.",
     "output": "Print the names in reverse finishing order, one per line.",
-    "thingsToKnow": ["There will be from 1 to 20 runners."],
+    "thingsToKnow": [
+      "There will be from 1 to 20 runners."
+    ],
     "examples": [
       {
         "input": "4\nMia\nLeo\nAri\nZoe",
@@ -1071,8 +1253,11 @@
         "explanation": "The two names swap order."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "score-present",
@@ -1082,7 +1267,9 @@
     "story": "A tournament organiser wants to know whether a particular score appeared on the scoreboard.",
     "input": "The first line gives how many scores follow. Each of those lines gives one score. The final line gives the score to find.",
     "output": "Print FOUND if the score appears. Otherwise, print MISSING.",
-    "thingsToKnow": ["There will be from 1 to 30 recorded scores."],
+    "thingsToKnow": [
+      "There will be from 1 to 30 recorded scores."
+    ],
     "examples": [
       {
         "input": "5\n12\n18\n9\n18\n20\n18",
@@ -1096,7 +1283,10 @@
       }
     ],
     "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "duplicate-stickers",
@@ -1122,8 +1312,11 @@
         "explanation": "Every sticker is a different kind."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "pet-votes",
@@ -1149,8 +1342,11 @@
         "explanation": "Fish receives three votes and rabbit receives two."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 125,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "row-totals",
@@ -1160,7 +1356,9 @@
     "story": "A display has two shelves with three objects on each shelf. Find the total number of objects on each shelf.",
     "input": "The first three lines give the counts across the top shelf. The next three lines give the counts across the bottom shelf.",
     "output": "Print the top-shelf total on the first line and the bottom-shelf total on the second line.",
-    "thingsToKnow": ["Each count is a whole number from 0 to 100."],
+    "thingsToKnow": [
+      "Each count is a whole number from 0 to 100."
+    ],
     "examples": [
       {
         "input": "2\n3\n4\n5\n1\n2",
@@ -1173,8 +1371,11 @@
         "explanation": "Zero counts still contribute correctly to a shelf total."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 125,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "forest-trees",
@@ -1184,7 +1385,9 @@
     "story": "A tiny map uses T for a tree and a dot for empty ground. Count all trees on the map.",
     "input": "Three lines give the three rows of the map.",
     "output": "Print the total number of T characters.",
-    "thingsToKnow": ["Every row contains exactly five characters."],
+    "thingsToKnow": [
+      "Every row contains exactly five characters."
+    ],
     "examples": [
       {
         "input": "T..T.\n.T...\nTT...",
@@ -1197,8 +1400,11 @@
         "explanation": "Only the final map position contains a tree."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 125,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "treasure-location",
@@ -1224,8 +1430,11 @@
         "explanation": "The treasure is at the right end of the top row."
       }
     ],
-    "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "xp": 125,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   },
   {
     "id": "city-blocks",
@@ -1251,7 +1460,2406 @@
         "explanation": "Only the street number changes, by five blocks."
       }
     ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "cafe-total",
+    "version": 1,
+    "title": "Café Total",
+    "category": "Numbers",
+    "story": "Three friends each order one drink. Find the total cost for the table.",
+    "input": "The three lines give the three drink prices in dollars, one price per line.",
+    "output": "Print the total cost with exactly two digits after the decimal point.",
+    "thingsToKnow": [
+      "Every price has at most two decimal places."
+    ],
+    "examples": [
+      {
+        "input": "3.50\n4.25\n2.00",
+        "output": "9.75",
+        "explanation": "The three prices add to nine dollars and seventy-five cents."
+      },
+      {
+        "input": "1.20\n1.20\n1.20",
+        "output": "3.60",
+        "explanation": "Three drinks at one dollar twenty cost three dollars sixty."
+      }
+    ],
+    "xp": 50,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "freezer-conversion",
+    "version": 1,
+    "title": "Freezer Display",
+    "category": "Numbers",
+    "story": "A freezer manual gives temperatures in Celsius, but its replacement display uses Fahrenheit.",
+    "input": "One line gives the Celsius temperature.",
+    "output": "Print the Fahrenheit temperature with one digit after the decimal point.",
+    "thingsToKnow": [
+      "Use the calculation: multiply Celsius by 9, divide by 5, then add 32.",
+      "The input may be below zero."
+    ],
+    "examples": [
+      {
+        "input": "0",
+        "output": "32.0",
+        "explanation": "Zero degrees Celsius is thirty-two degrees Fahrenheit."
+      },
+      {
+        "input": "-10",
+        "output": "14.0",
+        "explanation": "Minus ten Celsius converts to fourteen Fahrenheit."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "paint-tins",
+    "version": 1,
+    "title": "Paint for the Hall",
+    "category": "Numbers",
+    "story": "One paint tin covers 12 square metres. The caretaker must buy whole tins and have enough for the entire hall.",
+    "input": "One line gives the number of square metres to paint.",
+    "output": "Print the smallest number of tins required.",
+    "thingsToKnow": [
+      "The area is from 1 to 10,000 square metres."
+    ],
+    "examples": [
+      {
+        "input": "24",
+        "output": "2",
+        "explanation": "Two tins cover twenty-four square metres exactly."
+      },
+      {
+        "input": "25",
+        "output": "3",
+        "explanation": "A third tin is needed for the final square metre."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "arcade-bonus",
+    "version": 1,
+    "title": "Arcade Bonus",
+    "category": "Numbers",
+    "story": "An arcade multiplies the coins collected, then subtracts a fixed machine fee to calculate a round score.",
+    "input": "The first line gives the coins collected. The second gives the score for each coin. The third gives the machine fee.",
+    "output": "Print the final round score.",
+    "thingsToKnow": [
+      "All three inputs are whole numbers.",
+      "The final score will not be negative."
+    ],
+    "examples": [
+      {
+        "input": "8\n5\n6",
+        "output": "34",
+        "explanation": "Eight lots of five points make forty, then the six-point fee is removed."
+      },
+      {
+        "input": "10\n3\n0",
+        "output": "30",
+        "explanation": "With no fee, the multiplied score stays unchanged."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "walking-pace",
+    "version": 1,
+    "title": "Walking Pace",
+    "category": "Numbers",
+    "story": "A walking app knows the distance travelled and the time taken. It displays the average kilometres travelled each hour.",
+    "input": "The first line gives the distance in kilometres. The second line gives the time in hours.",
+    "output": "Print the average speed with one digit after the decimal point.",
+    "thingsToKnow": [
+      "Both inputs are positive numbers."
+    ],
+    "examples": [
+      {
+        "input": "15\n3",
+        "output": "5.0",
+        "explanation": "Fifteen kilometres over three hours averages five kilometres per hour."
+      },
+      {
+        "input": "7\n2",
+        "output": "3.5",
+        "explanation": "Seven kilometres over two hours averages three and a half kilometres per hour."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "weekend-gate",
+    "version": 1,
+    "title": "Weekend Gate",
+    "category": "Choices",
+    "story": "A community garden opens its visitor gate only on Saturday or Sunday.",
+    "input": "One line gives the day name with a capital first letter.",
+    "output": "Print OPEN on a weekend. Otherwise, print CLOSED.",
+    "thingsToKnow": [
+      "Use the full English day name."
+    ],
+    "examples": [
+      {
+        "input": "Saturday",
+        "output": "OPEN",
+        "explanation": "Saturday is a weekend day."
+      },
+      {
+        "input": "Tuesday",
+        "output": "CLOSED",
+        "explanation": "Tuesday is not part of the weekend."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "greenhouse-range",
+    "version": 1,
+    "title": "Greenhouse Check",
+    "category": "Choices",
+    "story": "Seedlings are comfortable from 18 through 24 degrees. A sensor labels the greenhouse after each reading.",
+    "input": "One line gives the temperature in degrees Celsius.",
+    "output": "Print COMFORTABLE when the reading is from 18 through 24. Otherwise, print ADJUST.",
+    "thingsToKnow": [
+      "Both boundary temperatures are comfortable."
+    ],
+    "examples": [
+      {
+        "input": "20",
+        "output": "COMFORTABLE",
+        "explanation": "Twenty degrees is inside the comfortable range."
+      },
+      {
+        "input": "25",
+        "output": "ADJUST",
+        "explanation": "Twenty-five degrees is above the range."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "alarm-code",
+    "version": 1,
+    "title": "Alarm Code",
+    "category": "Choices",
+    "story": "A shed alarm compares the entered code with the stored code and warns when they differ.",
+    "input": "The first line gives the stored code. The second line gives the entered code.",
+    "output": "Print ACCEPTED if the codes match. Otherwise, print WARNING.",
+    "thingsToKnow": [
+      "Codes may contain letters and digits.",
+      "Capital letters are different from lowercase letters."
+    ],
+    "examples": [
+      {
+        "input": "A17\nA17",
+        "output": "ACCEPTED",
+        "explanation": "The entered code exactly matches the stored code."
+      },
+      {
+        "input": "gate5\nGate5",
+        "output": "WARNING",
+        "explanation": "The capital letter makes the codes different."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "race-medal",
+    "version": 1,
+    "title": "Race Medal",
+    "category": "Choices",
+    "story": "The first three runners receive different medals. Everyone else receives a participation ribbon.",
+    "input": "One line gives a runner's finishing place.",
+    "output": "Print GOLD, SILVER, BRONZE, or RIBBON.",
+    "thingsToKnow": [
+      "Finishing places begin at 1."
+    ],
+    "examples": [
+      {
+        "input": "1",
+        "output": "GOLD",
+        "explanation": "First place receives gold."
+      },
+      {
+        "input": "4",
+        "output": "RIBBON",
+        "explanation": "Fourth place is outside the medal positions."
+      }
+    ],
     "xp": 100,
-    "limits": { "timeSeconds": 2, "memoryMb": 64 }
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "leap-calendar",
+    "version": 1,
+    "title": "Leap Calendar",
+    "category": "Choices",
+    "story": "A calendar printer needs to know whether February has an extra day in a given year.",
+    "input": "One line gives the year.",
+    "output": "Print LEAP if February has 29 days. Otherwise, print COMMON.",
+    "thingsToKnow": [
+      "Years divisible by 400 are leap years.",
+      "Other years divisible by 100 are not leap years.",
+      "Other years divisible by 4 are leap years."
+    ],
+    "examples": [
+      {
+        "input": "2024",
+        "output": "LEAP",
+        "explanation": "The year divides evenly by four and is not a century year."
+      },
+      {
+        "input": "1900",
+        "output": "COMMON",
+        "explanation": "Although divisible by four, 1900 is a century not divisible by 400."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "odd-lockers",
+    "version": 1,
+    "title": "Odd Lockers",
+    "category": "Repetition",
+    "story": "A caretaker checks every odd-numbered locker from locker 1 through the final locker.",
+    "input": "One line gives the final locker number.",
+    "output": "Print the locker numbers checked, one per line.",
+    "thingsToKnow": [
+      "The final locker number is from 1 to 100."
+    ],
+    "examples": [
+      {
+        "input": "7",
+        "output": "1\n3\n5\n7",
+        "explanation": "The odd lockers through seven are checked."
+      },
+      {
+        "input": "4",
+        "output": "1\n3",
+        "explanation": "Four is even, so locker three is the final checked locker."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "tile-square-total",
+    "version": 1,
+    "title": "Square Tile Display",
+    "category": "Repetition",
+    "story": "A display builds square panels with side lengths starting at 1 tile and ending at its largest panel. Find the total number of tiles used.",
+    "input": "One line gives the side length of the largest square panel.",
+    "output": "Print the total tiles used by all the square panels.",
+    "thingsToKnow": [
+      "The largest side length is from 1 to 100 tiles."
+    ],
+    "examples": [
+      {
+        "input": "3",
+        "output": "14",
+        "explanation": "The panels use one, four and nine tiles."
+      },
+      {
+        "input": "1",
+        "output": "1",
+        "explanation": "A single one-by-one panel uses one tile."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "donation-total",
+    "version": 1,
+    "title": "Donation Box",
+    "category": "Repetition",
+    "story": "A donation box records amounts one at a time. A zero marks the end of the collection.",
+    "input": "Each line gives one donation amount. The final line is 0.",
+    "output": "Print the total of all donations before the final zero.",
+    "thingsToKnow": [
+      "There is always a final zero.",
+      "Donation amounts before it are positive whole dollars."
+    ],
+    "examples": [
+      {
+        "input": "5\n10\n2\n0",
+        "output": "17",
+        "explanation": "The three donations total seventeen dollars."
+      },
+      {
+        "input": "0",
+        "output": "0",
+        "explanation": "The first zero means the box contains no donations."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "highest-bid",
+    "version": 1,
+    "title": "Highest Bid",
+    "category": "Repetition",
+    "story": "An auction records bids until a zero closes the auction. Find the highest bid received.",
+    "input": "Each line gives one bid. The final line is 0.",
+    "output": "Print the highest bid before the closing zero.",
+    "thingsToKnow": [
+      "At least one positive bid appears before zero."
+    ],
+    "examples": [
+      {
+        "input": "12\n30\n25\n0",
+        "output": "30",
+        "explanation": "Thirty dollars is the largest bid."
+      },
+      {
+        "input": "7\n0",
+        "output": "7",
+        "explanation": "With one bid, that bid is the highest."
+      }
+    ],
+    "xp": 100,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "water-tank",
+    "version": 1,
+    "title": "Water Tank",
+    "category": "Repetition",
+    "story": "A tank starts with some litres of water. The same amount is used each day until less than that daily amount remains.",
+    "input": "The first line gives the starting litres. The second line gives the litres used each full day.",
+    "output": "Print the number of full days the usual amount can be used. Print the leftover litres on the next line.",
+    "thingsToKnow": [
+      "Both inputs are positive whole numbers."
+    ],
+    "examples": [
+      {
+        "input": "50\n12",
+        "output": "4\n2",
+        "explanation": "Four full days use forty-eight litres, leaving two."
+      },
+      {
+        "input": "20\n25",
+        "output": "0\n20",
+        "explanation": "There is not enough water for one full day."
+      }
+    ],
+    "xp": 100,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "first-full-crate",
+    "version": 1,
+    "title": "Crate Label",
+    "category": "Repetition",
+    "story": "A packing machine labels crates in equal jumps. Find the first label number that reaches or passes a requested minimum.",
+    "input": "The first line gives the jump between labels. The second line gives the requested minimum.",
+    "output": "Print the first label in the sequence that is at least the requested minimum.",
+    "thingsToKnow": [
+      "Labels begin with the jump value.",
+      "Both inputs are positive whole numbers."
+    ],
+    "examples": [
+      {
+        "input": "5\n18",
+        "output": "20",
+        "explanation": "The labels are five, ten, fifteen, then twenty."
+      },
+      {
+        "input": "7\n7",
+        "output": "7",
+        "explanation": "The first label already meets the minimum."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "shout-message",
+    "version": 1,
+    "title": "Stadium Screen",
+    "category": "Text",
+    "story": "A stadium screen changes a supporter message to capital letters so it can be read from far away.",
+    "input": "One line contains the message.",
+    "output": "Print the entire message in uppercase.",
+    "thingsToKnow": [
+      "Keep spaces and punctuation unchanged."
+    ],
+    "examples": [
+      {
+        "input": "Go team!",
+        "output": "GO TEAM!",
+        "explanation": "Every letter becomes uppercase."
+      },
+      {
+        "input": "already LOUD",
+        "output": "ALREADY LOUD",
+        "explanation": "Existing capital letters remain capital."
+      }
+    ],
+    "xp": 50,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "next-letter",
+    "version": 1,
+    "title": "Alphabet Dial",
+    "category": "Text",
+    "story": "An alphabet dial moves one step forward from the displayed lowercase letter.",
+    "input": "One line gives a lowercase letter from a through y.",
+    "output": "Print the next letter of the alphabet.",
+    "thingsToKnow": [
+      "The input is never z."
+    ],
+    "examples": [
+      {
+        "input": "a",
+        "output": "b",
+        "explanation": "The letter after a is b."
+      },
+      {
+        "input": "m",
+        "output": "n",
+        "explanation": "The dial moves from m to n."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "longest-cheer",
+    "version": 1,
+    "title": "Longest Cheer",
+    "category": "Text",
+    "story": "A crowd banner contains repeated letters. Find the longest uninterrupted run of the same letter.",
+    "input": "One line contains a lowercase word.",
+    "output": "Print the length of the longest run of matching letters.",
+    "thingsToKnow": [
+      "The word contains at least one letter."
+    ],
+    "examples": [
+      {
+        "input": "baalloon",
+        "output": "2",
+        "explanation": "The longest runs are aa, ll and oo, each with length two."
+      },
+      {
+        "input": "aaabb",
+        "output": "3",
+        "explanation": "The opening run of a lasts three letters."
+      }
+    ],
+    "xp": 100,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "team-initials",
+    "version": 1,
+    "title": "Team Initials",
+    "category": "Text",
+    "story": "A three-person team makes its badge from the first letter of each member's name.",
+    "input": "The three lines give the three names, one name per line.",
+    "output": "Print the three first letters together in uppercase.",
+    "thingsToKnow": [
+      "Every name contains at least one letter."
+    ],
+    "examples": [
+      {
+        "input": "mia\nLeo\naria",
+        "output": "MLA",
+        "explanation": "The first letters are changed to capitals and joined."
+      },
+      {
+        "input": "Sam\njo\nKIM",
+        "output": "SJK",
+        "explanation": "Existing letter case does not affect the badge."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "alternate-lights",
+    "version": 1,
+    "title": "Alternating Lights",
+    "category": "Text",
+    "story": "A sign uses every second character of its control code, beginning with the first character.",
+    "input": "One line contains the control code.",
+    "output": "Print the characters used by the sign.",
+    "thingsToKnow": [
+      "The code contains at least one character."
+    ],
+    "examples": [
+      {
+        "input": "ABCDEFG",
+        "output": "ACEG",
+        "explanation": "The sign uses positions one, three, five and seven."
+      },
+      {
+        "input": "1234",
+        "output": "13",
+        "explanation": "Every other digit is selected."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "digit-counter",
+    "version": 1,
+    "title": "Parcel Code Check",
+    "category": "Text",
+    "story": "A parcel code mixes letters and digits. The sorting machine needs to know how many digits it contains.",
+    "input": "One line contains the parcel code.",
+    "output": "Print the number of digit characters from 0 through 9.",
+    "thingsToKnow": [
+      "The code may contain letters, digits and hyphens."
+    ],
+    "examples": [
+      {
+        "input": "AB12-C3",
+        "output": "3",
+        "explanation": "The code contains the digits one, two and three."
+      },
+      {
+        "input": "HELLO",
+        "output": "0",
+        "explanation": "This code contains no digits."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "shared-clubs",
+    "version": 1,
+    "title": "Shared Clubs",
+    "category": "Collections",
+    "story": "Two students list the school clubs they attend. Count how many clubs appear on both lists.",
+    "input": "The first line gives how many clubs the first student lists, followed by one club per line. The next line gives the second list's size, followed by one club per line.",
+    "output": "Print the number of clubs both students attend.",
+    "thingsToKnow": [
+      "Each student lists a club at most once.",
+      "Club names are lowercase words."
+    ],
+    "examples": [
+      {
+        "input": "3\nchess\nrobotics\nart\n2\nart\nchess",
+        "output": "2",
+        "explanation": "Both students attend chess and art."
+      },
+      {
+        "input": "2\ndrama\nmusic\n2\nsport\nchess",
+        "output": "0",
+        "explanation": "The lists have no club in common."
+      }
+    ],
+    "xp": 100,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "missing-seat",
+    "version": 1,
+    "title": "Missing Seat",
+    "category": "Collections",
+    "story": "A row of numbered seats should contain every number from 1 through the final seat, but one seat label is missing.",
+    "input": "The first line gives the final seat number. The following lines give every present seat number, one per line.",
+    "output": "Print the missing seat number.",
+    "thingsToKnow": [
+      "Exactly one label is missing.",
+      "The final seat number is from 2 to 100."
+    ],
+    "examples": [
+      {
+        "input": "5\n1\n2\n4\n5",
+        "output": "3",
+        "explanation": "Seat three is the only absent label."
+      },
+      {
+        "input": "3\n2\n3",
+        "output": "1",
+        "explanation": "The first seat label is missing."
+      }
+    ],
+    "xp": 125,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "second-tallest",
+    "version": 1,
+    "title": "Second-Tallest Tower",
+    "category": "Collections",
+    "story": "A skyline display needs the second-tallest different tower height.",
+    "input": "The first line gives how many heights follow. Each remaining line gives one tower height.",
+    "output": "Print the second-tallest different height.",
+    "thingsToKnow": [
+      "There are at least two different heights.",
+      "Heights may be repeated."
+    ],
+    "examples": [
+      {
+        "input": "5\n8\n12\n9\n12\n7",
+        "output": "9",
+        "explanation": "Twelve is tallest and nine is the next different height."
+      },
+      {
+        "input": "3\n2\n5\n4",
+        "output": "4",
+        "explanation": "Four is immediately below the tallest height of five."
+      }
+    ],
+    "xp": 125,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "queue-rotation",
+    "version": 1,
+    "title": "Queue Rotation",
+    "category": "Collections",
+    "story": "The first person in a game queue takes a turn and moves to the back. Show the queue after this happens once.",
+    "input": "The first line gives how many names follow. Each remaining line gives one name in queue order.",
+    "output": "Print the new queue order, one name per line.",
+    "thingsToKnow": [
+      "There are at least two people in the queue."
+    ],
+    "examples": [
+      {
+        "input": "4\nMia\nLeo\nAri\nZoe",
+        "output": "Leo\nAri\nZoe\nMia",
+        "explanation": "Mia moves from the front to the back."
+      },
+      {
+        "input": "2\nSam\nJo",
+        "output": "Jo\nSam",
+        "explanation": "The two-person queue swaps order."
+      }
+    ],
+    "xp": 100,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "shop-stock",
+    "version": 1,
+    "title": "Shop Stock",
+    "category": "Collections",
+    "story": "A small shop records the stock count for several products. Look up the count for one requested product.",
+    "input": "The first line gives how many products follow. Each product uses two lines: its name, then its stock count. The final line gives the product to find.",
+    "output": "Print the requested product's stock count.",
+    "thingsToKnow": [
+      "Every product name is different.",
+      "The requested product is always recorded."
+    ],
+    "examples": [
+      {
+        "input": "3\napple\n12\npear\n7\nplum\n5\npear",
+        "output": "7",
+        "explanation": "The stored count for pear is seven."
+      },
+      {
+        "input": "1\nbook\n20\nbook",
+        "output": "20",
+        "explanation": "The only product has twenty items."
+      }
+    ],
+    "xp": 125,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "card-pair",
+    "version": 1,
+    "title": "Card Pair",
+    "category": "Collections",
+    "story": "A player may choose two different cards from a hand. Check whether any pair makes the target score.",
+    "input": "The first line gives how many card values follow. Each card value is on its own line. The final line gives the target score.",
+    "output": "Print YES if two different cards can make the target. Otherwise, print NO.",
+    "thingsToKnow": [
+      "There will be from 2 to 20 cards.",
+      "Cards in different positions may have the same value."
+    ],
+    "examples": [
+      {
+        "input": "4\n2\n7\n4\n9\n11",
+        "output": "YES",
+        "explanation": "Two and nine make eleven."
+      },
+      {
+        "input": "3\n1\n2\n3\n10",
+        "output": "NO",
+        "explanation": "No two cards total ten."
+      }
+    ],
+    "xp": 150,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "column-totals",
+    "version": 1,
+    "title": "Display Columns",
+    "category": "Grids",
+    "story": "A three-by-three display stores a number in each square. Find the total for each vertical column.",
+    "input": "Nine lines give the display values row by row, starting at the top-left square.",
+    "output": "Print the left-column total, middle-column total and right-column total, one per line.",
+    "thingsToKnow": [
+      "Every value is a whole number."
+    ],
+    "examples": [
+      {
+        "input": "1\n2\n3\n4\n5\n6\n7\n8\n9",
+        "output": "12\n15\n18",
+        "explanation": "The vertical columns total twelve, fifteen and eighteen."
+      },
+      {
+        "input": "5\n0\n1\n5\n0\n1\n5\n0\n1",
+        "output": "15\n0\n3",
+        "explanation": "Each column is added independently."
+      }
+    ],
+    "xp": 125,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "diagonal-score",
+    "version": 1,
+    "title": "Diagonal Score",
+    "category": "Grids",
+    "story": "A three-by-three game board awards points from the top-left to bottom-right diagonal.",
+    "input": "Nine lines give the board values row by row, starting at the top-left square.",
+    "output": "Print the total of the three squares on the scoring diagonal.",
+    "thingsToKnow": [
+      "Every board value is a whole number."
+    ],
+    "examples": [
+      {
+        "input": "1\n2\n3\n4\n5\n6\n7\n8\n9",
+        "output": "15",
+        "explanation": "The scoring squares contain one, five and nine."
+      },
+      {
+        "input": "4\n0\n0\n0\n6\n0\n0\n0\n8",
+        "output": "18",
+        "explanation": "Four, six and eight total eighteen."
+      }
+    ],
+    "xp": 125,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "three-pocket-total",
+    "version": 1,
+    "title": "Three Pocket Total",
+    "category": "Numbers",
+    "story": "Mika empties three pockets after a school fair and wants to know how many tokens were collected altogether.",
+    "input": "Three whole-number token counts, one per line.",
+    "output": "The total number of tokens.",
+    "thingsToKnow": [
+      "Read one value at a time with input().",
+      "Use int() for whole numbers."
+    ],
+    "examples": [
+      {
+        "input": "4\n7\n2\n",
+        "output": "13",
+        "explanation": "The three pockets contain 13 tokens altogether."
+      },
+      {
+        "input": "0\n5\n5\n",
+        "output": "10",
+        "explanation": "An empty pocket still contributes zero."
+      }
+    ],
+    "xp": 50,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "pages-left",
+    "version": 1,
+    "title": "Pages Left",
+    "category": "Numbers",
+    "story": "Ari is reading a library book and wants to see how many pages are still waiting.",
+    "input": "The total pages, then the pages already read, each on its own line.",
+    "output": "The number of pages left.",
+    "thingsToKnow": [
+      "Read one value at a time with input().",
+      "Use int() for whole numbers."
+    ],
+    "examples": [
+      {
+        "input": "120\n45\n",
+        "output": "75",
+        "explanation": "There are 75 pages still to read."
+      },
+      {
+        "input": "80\n80\n",
+        "output": "0",
+        "explanation": "The whole book has been read."
+      }
+    ],
+    "xp": 50,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "full-egg-cartons",
+    "version": 1,
+    "title": "Full Egg Cartons",
+    "category": "Numbers",
+    "story": "The kitchen packs eggs into cartons that hold six. It only counts cartons that are completely full.",
+    "input": "The whole-number egg count.",
+    "output": "The number of completely full cartons.",
+    "thingsToKnow": [
+      "Read one value at a time with input().",
+      "Use int() for whole numbers.",
+      "// keeps the whole-number part of a division."
+    ],
+    "examples": [
+      {
+        "input": "20\n",
+        "output": "3",
+        "explanation": "Eighteen eggs fill 3 cartons; two are left over."
+      },
+      {
+        "input": "6\n",
+        "output": "1",
+        "explanation": "Six eggs fill one carton."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "smoothie-bill",
+    "version": 1,
+    "title": "Smoothie Bill",
+    "category": "Numbers",
+    "story": "A class orders several identical smoothies. The organiser needs the exact total to put on the receipt.",
+    "input": "The price of one smoothie, then the number ordered, one value per line.",
+    "output": "The total cost with exactly two decimal places.",
+    "thingsToKnow": [
+      "Use float() for numbers that can have a decimal part.",
+      "An f-string can show a fixed number of decimal places.",
+      "Multiply a price by a quantity."
+    ],
+    "examples": [
+      {
+        "input": "4.50\n3\n",
+        "output": "13.50",
+        "explanation": "Three smoothies at 4.50 cost 13.50."
+      },
+      {
+        "input": "2\n5\n",
+        "output": "10.00",
+        "explanation": "A whole-dollar price still needs two decimal places."
+      }
+    ],
+    "xp": 50,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "two-day-rainfall",
+    "version": 1,
+    "title": "Two-Day Rainfall",
+    "category": "Numbers",
+    "story": "The weather station has rainfall readings for two days and needs their average.",
+    "input": "Two rainfall readings, one per line.",
+    "output": "The average rainfall with exactly one decimal place.",
+    "thingsToKnow": [
+      "Use float() for numbers that can have a decimal part.",
+      "An f-string can show a fixed number of decimal places."
+    ],
+    "examples": [
+      {
+        "input": "4.0\n8.0\n",
+        "output": "6.0",
+        "explanation": "The midpoint of 4.0 and 8.0 is 6.0."
+      },
+      {
+        "input": "0\n1\n",
+        "output": "0.5",
+        "explanation": "Half a millimetre is the average."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "discounted-ticket",
+    "version": 1,
+    "title": "Discounted Ticket",
+    "category": "Numbers",
+    "story": "A theatre gives every student ticket the same percentage discount.",
+    "input": "The original ticket price, then the discount percentage, one per line.",
+    "output": "The discounted price with exactly two decimal places.",
+    "thingsToKnow": [
+      "Use float() for numbers that can have a decimal part.",
+      "An f-string can show a fixed number of decimal places."
+    ],
+    "examples": [
+      {
+        "input": "20\n25\n",
+        "output": "15.00",
+        "explanation": "A 25% discount removes 5.00."
+      },
+      {
+        "input": "12.50\n20\n",
+        "output": "10.00",
+        "explanation": "Eighty percent of 12.50 is 10.00."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "timer-display",
+    "version": 1,
+    "title": "Timer Display",
+    "category": "Numbers",
+    "story": "A game timer stores a duration as seconds but the display shows whole minutes and leftover seconds.",
+    "input": "The total number of seconds.",
+    "output": "The whole minutes on the first line and leftover seconds on the second line.",
+    "thingsToKnow": [
+      "Read one value at a time with input().",
+      "Use int() for whole numbers.",
+      "// finds full groups and % finds the remainder."
+    ],
+    "examples": [
+      {
+        "input": "125\n",
+        "output": "2\n5",
+        "explanation": "125 seconds is 2 full minutes with 5 seconds left."
+      },
+      {
+        "input": "60\n",
+        "output": "1\n0",
+        "explanation": "Exactly one minute has no seconds left over."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "rectangular-garden-edging",
+    "version": 1,
+    "title": "School Garden Edging",
+    "category": "Numbers",
+    "story": "A rectangular school garden needs edging around every side.",
+    "input": "The whole-number length, then width, one per line.",
+    "output": "The total border length.",
+    "thingsToKnow": [
+      "The length and width are whole numbers from 1 to 100 metres."
+    ],
+    "examples": [
+      {
+        "input": "5\n3\n",
+        "output": "16",
+        "explanation": "Two sides are 5 and two are 3."
+      },
+      {
+        "input": "10\n10\n",
+        "output": "40",
+        "explanation": "A 10 by 10 square has border length 40."
+      }
+    ],
+    "xp": 50,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "matching-lockers",
+    "version": 1,
+    "title": "Matching Lockers",
+    "category": "Choices",
+    "story": "Two students read the locker number from separate slips. The teacher wants to know whether the slips match.",
+    "input": "Two whole-number locker numbers, one per line.",
+    "output": "MATCH if they are equal, otherwise DIFFERENT.",
+    "thingsToKnow": [
+      "Read one value at a time with input().",
+      "Use int() for whole numbers.",
+      "== checks whether two values are equal."
+    ],
+    "examples": [
+      {
+        "input": "42\n42\n",
+        "output": "MATCH",
+        "explanation": "Both slips show 42."
+      },
+      {
+        "input": "7\n8\n",
+        "output": "DIFFERENT",
+        "explanation": "The numbers do not match."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "changed-password",
+    "version": 1,
+    "title": "Changed Password",
+    "category": "Choices",
+    "story": "A club member types a new password twice. The form needs to spot when the two entries are not the same.",
+    "input": "Two password strings, one per line.",
+    "output": "RETRY if the entries are not equal, otherwise SAVED.",
+    "thingsToKnow": [
+      "input() reads a line of text.",
+      "!= checks whether two values are different."
+    ],
+    "examples": [
+      {
+        "input": "koala7\nkoala7\n",
+        "output": "SAVED",
+        "explanation": "Both entries are identical."
+      },
+      {
+        "input": "Blue\nblue\n",
+        "output": "RETRY",
+        "explanation": "Capital letters make these entries different."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "weekend-or-holiday",
+    "version": 1,
+    "title": "Day Off",
+    "category": "Choices",
+    "story": "The recreation centre is free to enter on weekends or public holidays.",
+    "input": "The day name, then YES or NO to say whether it is a public holiday, one per line.",
+    "output": "FREE if entry is free, otherwise PAY.",
+    "thingsToKnow": [
+      "input() reads text.",
+      "or is true when either condition is true."
+    ],
+    "examples": [
+      {
+        "input": "Saturday\nNO\n",
+        "output": "FREE",
+        "explanation": "Saturday is a weekend day."
+      },
+      {
+        "input": "Tuesday\nYES\n",
+        "output": "FREE",
+        "explanation": "A public holiday is free even on Tuesday."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "fairground-ride-check",
+    "version": 1,
+    "title": "Ride Entry",
+    "category": "Choices",
+    "story": "A fairground ride requires visitors to be tall enough and to have a wristband.",
+    "input": "The visitor's height in centimetres, then YES or NO for a wristband, one per line.",
+    "output": "RIDE if both requirements are met, otherwise WAIT.",
+    "thingsToKnow": [
+      "Read one value at a time with input().",
+      "Use int() for whole numbers.",
+      "and is true only when both conditions are true."
+    ],
+    "examples": [
+      {
+        "input": "145\nYES\n",
+        "output": "RIDE",
+        "explanation": "The visitor is tall enough and has a wristband."
+      },
+      {
+        "input": "145\nNO\n",
+        "output": "WAIT",
+        "explanation": "The wristband is missing."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "safe-temperature",
+    "version": 1,
+    "title": "Safe Temperature",
+    "category": "Choices",
+    "story": "A science sample must be moved if its temperature goes outside the safe band from 2 to 8 degrees, including both ends as safe.",
+    "input": "The temperature as a decimal number.",
+    "output": "MOVE if it is outside the safe band, otherwise SAFE.",
+    "thingsToKnow": [
+      "Use float() for a decimal reading.",
+      "or can combine the two ways a reading is outside a range."
+    ],
+    "examples": [
+      {
+        "input": "1.5\n",
+        "output": "MOVE",
+        "explanation": "1.5 is below the safe band."
+      },
+      {
+        "input": "8\n",
+        "output": "SAFE",
+        "explanation": "The upper edge is still safe."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "not-lunch-code",
+    "version": 1,
+    "title": "Not the Lunch Code",
+    "category": "Choices",
+    "story": "The canteen uses the word LUNCH to open its ordering screen. Any other word should be rejected.",
+    "input": "One word.",
+    "output": "OPEN if the word is exactly LUNCH, otherwise CLOSED.",
+    "thingsToKnow": [
+      "Text comparisons are case-sensitive.",
+      "!= means not equal to."
+    ],
+    "examples": [
+      {
+        "input": "LUNCH\n",
+        "output": "OPEN",
+        "explanation": "The exact code opens the screen."
+      },
+      {
+        "input": "lunch\n",
+        "output": "CLOSED",
+        "explanation": "Lowercase text is different."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "six-pack-bonus",
+    "version": 1,
+    "title": "Six-Pack Bonus",
+    "category": "Choices",
+    "story": "An arcade gives a bonus when the ticket score can be divided evenly into both pairs and groups of three.",
+    "input": "The whole-number ticket score.",
+    "output": "BONUS if the score is divisible by both 2 and 3, otherwise NO BONUS.",
+    "thingsToKnow": [
+      "Read one value at a time with input().",
+      "Use int() for whole numbers.",
+      "A remainder of zero means a number divides evenly."
+    ],
+    "examples": [
+      {
+        "input": "12\n",
+        "output": "BONUS",
+        "explanation": "12 divides evenly by both 2 and 3."
+      },
+      {
+        "input": "9\n",
+        "output": "NO BONUS",
+        "explanation": "9 divides by 3 but not 2."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "scoreboard-result",
+    "version": 1,
+    "title": "Scoreboard Result",
+    "category": "Choices",
+    "story": "Two teams have finished a short match. The scoreboard needs one clear result.",
+    "input": "The Falcons' score, then the Keas' score, one per line.",
+    "output": "FALCONS, KEAS, or DRAW.",
+    "thingsToKnow": [
+      "Read one value at a time with input().",
+      "Use int() for whole numbers."
+    ],
+    "examples": [
+      {
+        "input": "7\n7\n",
+        "output": "DRAW",
+        "explanation": "The teams have equal scores."
+      },
+      {
+        "input": "10\n8\n",
+        "output": "FALCONS",
+        "explanation": "The Falcons have the higher score."
+      }
+    ],
+    "xp": 100,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "traffic-instruction",
+    "version": 1,
+    "title": "Traffic Instruction",
+    "category": "Choices",
+    "story": "A practice traffic light sends a word to the driver display.",
+    "input": "One colour: RED, AMBER, or GREEN.",
+    "output": "STOP for RED, WAIT for AMBER, or GO for GREEN.",
+    "thingsToKnow": [
+      "Compare strings with ==.",
+      "elif lets you choose between several cases."
+    ],
+    "examples": [
+      {
+        "input": "RED\n",
+        "output": "STOP",
+        "explanation": "Red means stop."
+      },
+      {
+        "input": "AMBER\n",
+        "output": "WAIT",
+        "explanation": "Amber means wait."
+      }
+    ],
+    "xp": 100,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "specialist-room",
+    "version": 1,
+    "title": "Specialist Room",
+    "category": "Choices",
+    "story": "Only art and music classes use the specialist room today.",
+    "input": "The class name as one lowercase word.",
+    "output": "SPECIALIST if the class is art or music, otherwise REGULAR.",
+    "thingsToKnow": [
+      "Compare text with ==.",
+      "or accepts either matching choice."
+    ],
+    "examples": [
+      {
+        "input": "art\n",
+        "output": "SPECIALIST",
+        "explanation": "Art uses the specialist room."
+      },
+      {
+        "input": "maths\n",
+        "output": "REGULAR",
+        "explanation": "Maths uses a regular room."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "shirt-number-ending",
+    "version": 1,
+    "title": "Shirt Number Ending",
+    "category": "Number patterns",
+    "story": "A team sorts shirts by the final digit printed on each number.",
+    "input": "The whole-number shirt number.",
+    "output": "Its final digit.",
+    "thingsToKnow": [
+      "Read one value at a time with input().",
+      "Use int() for whole numbers.",
+      "The remainder after division by 10 is the final digit."
+    ],
+    "examples": [
+      {
+        "input": "47\n",
+        "output": "7",
+        "explanation": "47 ends in 7."
+      },
+      {
+        "input": "120\n",
+        "output": "0",
+        "explanation": "120 ends in 0."
+      }
+    ],
+    "xp": 50,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "clock-hour",
+    "version": 1,
+    "title": "Clock Hour",
+    "category": "Number patterns",
+    "story": "A twelve-hour clock is advanced by a number of whole hours. The clock starts at 12.",
+    "input": "The number of hours advanced.",
+    "output": "The hour shown, using 12 instead of 0.",
+    "thingsToKnow": [
+      "Read one value at a time with input().",
+      "Use int() for whole numbers.",
+      "% can wrap a value around a repeating cycle."
+    ],
+    "examples": [
+      {
+        "input": "5\n",
+        "output": "5",
+        "explanation": "Five hours after 12 is 5."
+      },
+      {
+        "input": "12\n",
+        "output": "12",
+        "explanation": "A full turn returns to 12."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "alternating-captain",
+    "version": 1,
+    "title": "Alternating Captain",
+    "category": "Number patterns",
+    "story": "Rimu and Kauri take turns captaining practice sessions. Rimu leads odd-numbered sessions and Kauri leads even-numbered sessions.",
+    "input": "The whole-number session number.",
+    "output": "RIMU or KAURI.",
+    "thingsToKnow": [
+      "Read one value at a time with input().",
+      "Use int() for whole numbers.",
+      "Even numbers have remainder 0 after division by 2."
+    ],
+    "examples": [
+      {
+        "input": "1\n",
+        "output": "RIMU",
+        "explanation": "The first session is odd."
+      },
+      {
+        "input": "8\n",
+        "output": "KAURI",
+        "explanation": "Eight is even."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "sealed-boxes",
+    "version": 1,
+    "title": "Sealed Boxes",
+    "category": "Number patterns",
+    "story": "A warehouse can seal an order immediately only when the item count fills boxes of ten exactly.",
+    "input": "The whole-number item count.",
+    "output": "READY if no items are left over, otherwise LOOSE.",
+    "thingsToKnow": [
+      "Read one value at a time with input().",
+      "Use int() for whole numbers.",
+      "Use % to find leftovers."
+    ],
+    "examples": [
+      {
+        "input": "40\n",
+        "output": "READY",
+        "explanation": "Four boxes are filled exactly."
+      },
+      {
+        "input": "43\n",
+        "output": "LOOSE",
+        "explanation": "Three items are left loose."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "egg-tray-leftovers",
+    "version": 1,
+    "title": "Egg Tray Leftovers",
+    "category": "Number patterns",
+    "story": "A farm packs eggs into trays of twelve and sets aside any that do not fill a tray.",
+    "input": "The whole-number egg count.",
+    "output": "The number of eggs set aside.",
+    "thingsToKnow": [
+      "Read one value at a time with input().",
+      "Use int() for whole numbers.",
+      "% gives the amount left after making equal groups."
+    ],
+    "examples": [
+      {
+        "input": "29\n",
+        "output": "5",
+        "explanation": "Two trays use 24 eggs, leaving 5."
+      },
+      {
+        "input": "36\n",
+        "output": "0",
+        "explanation": "Three trays use every egg."
+      }
+    ],
+    "xp": 50,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "weekday-number",
+    "version": 1,
+    "title": "Weekday Number",
+    "category": "Number patterns",
+    "story": "A planner labels Monday as 1 through Sunday as 7. It needs to wrap a large day count back into that range.",
+    "input": "A positive whole-number day count, where 1 means Monday.",
+    "output": "The matching weekday number from 1 to 7.",
+    "thingsToKnow": [
+      "Read one value at a time with input().",
+      "Use int() for whole numbers.",
+      "Subtract before using %, then add back to create a 1-to-7 cycle."
+    ],
+    "examples": [
+      {
+        "input": "8\n",
+        "output": "1",
+        "explanation": "The eighth day begins a new week on Monday."
+      },
+      {
+        "input": "14\n",
+        "output": "7",
+        "explanation": "The fourteenth day is Sunday."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "check-digit",
+    "version": 1,
+    "title": "Check Digit",
+    "category": "Number patterns",
+    "story": "A simple label printer adds one check digit: the final digit of the sum of three printed numbers.",
+    "input": "Three whole numbers, one per line.",
+    "output": "The check digit.",
+    "thingsToKnow": [
+      "Read one value at a time with input().",
+      "Use int() for whole numbers.",
+      "The remainder after division by 10 keeps only the final digit."
+    ],
+    "examples": [
+      {
+        "input": "12\n8\n5\n",
+        "output": "5",
+        "explanation": "The sum is 25, which ends in 5."
+      },
+      {
+        "input": "1\n2\n3\n",
+        "output": "6",
+        "explanation": "The sum is 6."
+      }
+    ],
+    "xp": 50,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "same-side-of-path",
+    "version": 1,
+    "title": "Same Path Side",
+    "category": "Number patterns",
+    "story": "Houses with even numbers are on one side of a path and odd numbers are on the other. Two friends want to know whether their houses share a side.",
+    "input": "Two whole-number house numbers, one per line.",
+    "output": "SAME if both are even or both are odd, otherwise OPPOSITE.",
+    "thingsToKnow": [
+      "Read one value at a time with input().",
+      "Use int() for whole numbers.",
+      "Numbers have the same parity when their remainders after division by 2 match."
+    ],
+    "examples": [
+      {
+        "input": "12\n28\n",
+        "output": "SAME",
+        "explanation": "Both house numbers are even."
+      },
+      {
+        "input": "7\n20\n",
+        "output": "OPPOSITE",
+        "explanation": "One is odd and one is even."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "cheer-repeat",
+    "version": 1,
+    "title": "Cheer Repeat",
+    "category": "Repetition",
+    "story": "A sports display repeats a team cheer a requested number of times, once per line.",
+    "input": "The cheer text, then the repeat count, one per line.",
+    "output": "The cheer printed the requested number of times, each on its own line.",
+    "thingsToKnow": [
+      "range() can repeat a loop a fixed number of times.",
+      "print() adds a new line."
+    ],
+    "examples": [
+      {
+        "input": "GO KEAS\n3\n",
+        "output": "GO KEAS\nGO KEAS\nGO KEAS",
+        "explanation": "The cheer is printed on three lines."
+      },
+      {
+        "input": "YES\n1\n",
+        "output": "YES",
+        "explanation": "A count of one prints once."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "even-countdown",
+    "version": 1,
+    "title": "Even Countdown",
+    "category": "Repetition",
+    "story": "A launch board shows an even-number countdown, dropping by two until it reaches zero.",
+    "input": "A non-negative even whole number.",
+    "output": "Every value in the countdown, including zero, one per line.",
+    "thingsToKnow": [
+      "range() can count down with a negative step.",
+      "The stopping value of range() is not included."
+    ],
+    "examples": [
+      {
+        "input": "6\n",
+        "output": "6\n4\n2\n0",
+        "explanation": "The board drops by two each time."
+      },
+      {
+        "input": "0\n",
+        "output": "0",
+        "explanation": "A countdown starting at zero prints zero."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "multiples-of-three-total",
+    "version": 1,
+    "title": "Multiples of Three Total",
+    "category": "Repetition",
+    "story": "A points game awards 3, then 6, then 9 points and so on. The scorekeeper wants the total through a given final award.",
+    "input": "A positive whole number that is a multiple of 3.",
+    "output": "The total of the multiples of 3 from 3 through that number.",
+    "thingsToKnow": [
+      "range() can increase by 3 each loop.",
+      "A running total starts at zero."
+    ],
+    "examples": [
+      {
+        "input": "9\n",
+        "output": "18",
+        "explanation": "3 + 6 + 9 is 18."
+      },
+      {
+        "input": "3\n",
+        "output": "3",
+        "explanation": "There is only one award."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "ticket-number-run",
+    "version": 1,
+    "title": "Ticket Number Run",
+    "category": "Repetition",
+    "story": "A printer must produce every ticket number between a first and last number, including both ends.",
+    "input": "The first ticket number, then the last ticket number, one per line. The first is not greater than the last.",
+    "output": "Each ticket number in order, one per line.",
+    "thingsToKnow": [
+      "range() stops before its ending value.",
+      "Add 1 to include the last ticket."
+    ],
+    "examples": [
+      {
+        "input": "4\n7\n",
+        "output": "4\n5\n6\n7",
+        "explanation": "Every number from 4 to 7 is printed."
+      },
+      {
+        "input": "9\n9\n",
+        "output": "9",
+        "explanation": "Equal endpoints produce one ticket."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "stacked-blocks",
+    "version": 1,
+    "title": "Stacked Blocks",
+    "category": "Repetition",
+    "story": "A display starts with one arrangement. Each new shelf can be arranged in one more way than the previous shelf, so the counts are multiplied together.",
+    "input": "The whole-number shelf count from 1 to 8.",
+    "output": "The product of every whole number from 1 through the shelf count.",
+    "thingsToKnow": [
+      "A running product starts at 1.",
+      "Multiply the product by each value in a for loop."
+    ],
+    "examples": [
+      {
+        "input": "4\n",
+        "output": "24",
+        "explanation": "1 × 2 × 3 × 4 is 24."
+      },
+      {
+        "input": "1\n",
+        "output": "1",
+        "explanation": "The product through 1 is 1."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "until-stop-sign",
+    "version": 1,
+    "title": "Until the Stop Sign",
+    "category": "Repetition",
+    "story": "A sign writer enters words one at a time. The special word STOP ends the list and must not be printed.",
+    "input": "Several words, one per line, ending with STOP.",
+    "output": "Every word before STOP, one per line.",
+    "thingsToKnow": [
+      "A while loop can continue until a sentinel value appears.",
+      "Read the next value inside the loop."
+    ],
+    "examples": [
+      {
+        "input": "paint\ndry\nSTOP\n",
+        "output": "paint\ndry",
+        "explanation": "The two ordinary words print; STOP does not."
+      },
+      {
+        "input": "hello\nSTOP\n",
+        "output": "hello",
+        "explanation": "The one ordinary word prints before STOP ends the list."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "number-label-digit-count",
+    "version": 1,
+    "title": "Digit Counter",
+    "category": "Repetition",
+    "story": "A label machine needs to know how many digits are in a positive whole-number code without turning it into text.",
+    "input": "A positive whole number.",
+    "output": "The number of digits.",
+    "thingsToKnow": [
+      "Whole-number division by 10 removes the final digit.",
+      "A while loop can repeat until no digits remain."
+    ],
+    "examples": [
+      {
+        "input": "4821\n",
+        "output": "4",
+        "explanation": "The code has four digits."
+      },
+      {
+        "input": "7\n",
+        "output": "1",
+        "explanation": "A one-digit code has length 1."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "reverse-number-display",
+    "version": 1,
+    "title": "Reverse Number Display",
+    "category": "Repetition",
+    "story": "A game display reveals the digits of a positive whole-number code from right to left, one digit per line.",
+    "input": "A positive whole number that does not end in zero.",
+    "output": "Its digits from right to left, one per line.",
+    "thingsToKnow": [
+      "% 10 finds the final digit.",
+      "// 10 removes the final digit.",
+      "A while loop can repeat while the number is above zero."
+    ],
+    "examples": [
+      {
+        "input": "472\n",
+        "output": "2\n7\n4",
+        "explanation": "The last digit is revealed first."
+      },
+      {
+        "input": "8\n",
+        "output": "8",
+        "explanation": "A one-digit code prints once."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "practice-high-score",
+    "version": 1,
+    "title": "Practice High Score",
+    "category": "Repetition",
+    "story": "A player records several practice scores and wants the highest one at the end.",
+    "input": "The number of scores, followed by that many whole-number scores, one per line. At least one score is provided.",
+    "output": "The highest score.",
+    "thingsToKnow": [
+      "A loop can read a known number of values.",
+      "Start the high score with the first real score."
+    ],
+    "examples": [
+      {
+        "input": "4\n12\n30\n25\n18\n",
+        "output": "30",
+        "explanation": "30 is higher than every other score."
+      },
+      {
+        "input": "1\n7\n",
+        "output": "7",
+        "explanation": "The only score is the high score."
+      }
+    ],
+    "xp": 100,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "password-attempts",
+    "version": 1,
+    "title": "Password Attempts",
+    "category": "Repetition",
+    "story": "A practice lock keeps asking for its code until the correct word SPROUT is entered. It reports how many wrong attempts came first.",
+    "input": "Several attempted words, one per line, ending with SPROUT.",
+    "output": "The number of wrong attempts.",
+    "thingsToKnow": [
+      "A while loop can stop when text equals a target.",
+      "A counter increases after each wrong attempt."
+    ],
+    "examples": [
+      {
+        "input": "TREE\nLEAF\nSPROUT\n",
+        "output": "2",
+        "explanation": "Two wrong words appear before the code."
+      },
+      {
+        "input": "SPROUT\n",
+        "output": "0",
+        "explanation": "The first attempt is correct."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "banner-length",
+    "version": 1,
+    "title": "Banner Length",
+    "category": "Text",
+    "story": "A printer needs the number of characters in a banner message so it can choose the paper width.",
+    "input": "One line of text.",
+    "output": "The number of characters, including spaces.",
+    "thingsToKnow": [
+      "input() reads the whole line.",
+      "len() counts characters, including spaces."
+    ],
+    "examples": [
+      {
+        "input": "GO TEAM\n",
+        "output": "7",
+        "explanation": "The space is one of the seven characters."
+      },
+      {
+        "input": "hello\n",
+        "output": "5",
+        "explanation": "There are five letters."
+      }
+    ],
+    "xp": 50,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "first-three-code",
+    "version": 1,
+    "title": "First Three",
+    "category": "Text",
+    "story": "A sorting machine groups parcel codes using their first three characters.",
+    "input": "A parcel code containing at least three characters.",
+    "output": "The first three characters.",
+    "thingsToKnow": [
+      "A string slice can select a section of text.",
+      "Positions start at zero."
+    ],
+    "examples": [
+      {
+        "input": "NZL482\n",
+        "output": "NZL",
+        "explanation": "The first three characters are NZL."
+      },
+      {
+        "input": "ABC\n",
+        "output": "ABC",
+        "explanation": "A three-character code is unchanged."
+      }
+    ],
+    "xp": 50,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "last-three-code",
+    "version": 1,
+    "title": "Last Three",
+    "category": "Text",
+    "story": "A collection desk calls parcels using the final three characters of each tracking code.",
+    "input": "A tracking code containing at least three characters.",
+    "output": "The final three characters.",
+    "thingsToKnow": [
+      "Negative string positions count from the end.",
+      "A slice can keep the final part of text."
+    ],
+    "examples": [
+      {
+        "input": "BOX742\n",
+        "output": "742",
+        "explanation": "The final three characters are 742."
+      },
+      {
+        "input": "XYZ\n",
+        "output": "XYZ",
+        "explanation": "All three characters are kept."
+      }
+    ],
+    "xp": 50,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "tidy-file-name",
+    "version": 1,
+    "title": "Tidy File Name",
+    "category": "Text",
+    "story": "A class website turns a dashed file label into a friendlier title by changing every hyphen into a space.",
+    "input": "One line of text containing zero or more hyphens.",
+    "output": "The text with every hyphen replaced by a space.",
+    "thingsToKnow": [
+      "Strings have a replace() method.",
+      "replace(old, new) changes every matching part."
+    ],
+    "examples": [
+      {
+        "input": "my-project\n",
+        "output": "my project",
+        "explanation": "The hyphen becomes a space."
+      },
+      {
+        "input": "one-two-three\n",
+        "output": "one two three",
+        "explanation": "Every hyphen is replaced."
+      }
+    ],
+    "xp": 50,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "capital-letter-count",
+    "version": 1,
+    "title": "Capital Letter Count",
+    "category": "Text",
+    "story": "A poster checker counts capital letters so the designer can judge how loudly the message reads.",
+    "input": "One line of text.",
+    "output": "The number of uppercase letters.",
+    "thingsToKnow": [
+      "A for loop can visit each character in a string.",
+      "isupper() is true for an uppercase letter."
+    ],
+    "examples": [
+      {
+        "input": "Go TEAM!\n",
+        "output": "5",
+        "explanation": "G and the four letters in TEAM are capital letters."
+      },
+      {
+        "input": "quiet\n",
+        "output": "0",
+        "explanation": "There are no capital letters."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "echo-letters",
+    "version": 1,
+    "title": "Echo Letters",
+    "category": "Text",
+    "story": "A stadium display makes a short word more dramatic by showing every character twice.",
+    "input": "One line of text.",
+    "output": "The text with each character repeated twice.",
+    "thingsToKnow": [
+      "A for loop can visit characters in order.",
+      "Strings can be joined by adding them."
+    ],
+    "examples": [
+      {
+        "input": "Go!\n",
+        "output": "GGoo!!",
+        "explanation": "G, o, and ! are each doubled."
+      },
+      {
+        "input": "A\n",
+        "output": "AA",
+        "explanation": "The single letter appears twice."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "same-answer",
+    "version": 1,
+    "title": "Same Answer",
+    "category": "Text",
+    "story": "Two quiz answers should count as matching even if one student used capital letters and the other did not.",
+    "input": "Two lines of text, one answer per line.",
+    "output": "SAME if the answers match without considering letter case, otherwise DIFFERENT.",
+    "thingsToKnow": [
+      "lower() makes letters lowercase.",
+      "== checks whether the converted strings match."
+    ],
+    "examples": [
+      {
+        "input": "Python\nPYTHON\n",
+        "output": "SAME",
+        "explanation": "The letters match when case is ignored."
+      },
+      {
+        "input": "cat\ncats\n",
+        "output": "DIFFERENT",
+        "explanation": "The second answer has an extra letter."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "vowel-remover",
+    "version": 1,
+    "title": "Vowel Remover",
+    "category": "Text",
+    "story": "A word game creates a secret version of a lowercase word by removing every vowel.",
+    "input": "One lowercase word.",
+    "output": "The word with a, e, i, o, and u removed.",
+    "thingsToKnow": [
+      "A for loop can inspect each character.",
+      "not in can reject characters from a group."
+    ],
+    "examples": [
+      {
+        "input": "competition\n",
+        "output": "cmpttn",
+        "explanation": "Every vowel is removed."
+      },
+      {
+        "input": "rhythm\n",
+        "output": "rhythm",
+        "explanation": "The word contains none of the listed vowels."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "space-counter",
+    "version": 1,
+    "title": "Space Counter",
+    "category": "Text",
+    "story": "A subtitle editor wants to know how many spaces appear in one line of dialogue.",
+    "input": "One line of text.",
+    "output": "The number of space characters.",
+    "thingsToKnow": [
+      "A for loop can visit every character.",
+      "A space can be compared with the string ' '."
+    ],
+    "examples": [
+      {
+        "input": "one two three\n",
+        "output": "2",
+        "explanation": "Two spaces separate the three words."
+      },
+      {
+        "input": "single\n",
+        "output": "0",
+        "explanation": "There are no spaces."
+      }
+    ],
+    "xp": 75,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "initials",
+    "version": 1,
+    "title": "Two Initials",
+    "category": "Text",
+    "story": "A badge printer makes initials from a student's first and last names.",
+    "input": "The first name, then the last name, one per line.",
+    "output": "The first letter of each name joined together in uppercase.",
+    "thingsToKnow": [
+      "Position 0 is the first character of a string.",
+      "upper() converts letters to uppercase."
+    ],
+    "examples": [
+      {
+        "input": "Mia\nChen\n",
+        "output": "MC",
+        "explanation": "The first letters are M and C."
+      },
+      {
+        "input": "alex\nsmith\n",
+        "output": "AS",
+        "explanation": "The initials are converted to capitals."
+      }
+    ],
+    "xp": 50,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "new-record-count",
+    "version": 1,
+    "title": "New Record Count",
+    "category": "Repetition",
+    "story": "A runner records practice times as scores where a larger number is better. The first result sets the record. The coach wants to count later results that set a new record.",
+    "input": "The number of results, followed by that many whole-number scores, one per line. At least one result is provided.",
+    "output": "The number of new records after the first result.",
+    "thingsToKnow": [
+      "Keep the highest score seen so far.",
+      "Increase the record count only when a score is strictly higher."
+    ],
+    "examples": [
+      {
+        "input": "5\n10\n12\n12\n15\n14\n",
+        "output": "2",
+        "explanation": "12 and 15 set new records; the tied 12 does not."
+      },
+      {
+        "input": "3\n9\n8\n7\n",
+        "output": "0",
+        "explanation": "No later score beats 9."
+      }
+    ],
+    "xp": 100,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "winning-margin",
+    "version": 1,
+    "title": "Winning Margin",
+    "category": "Choices",
+    "story": "A scoreboard report shows how far the winning team finished ahead, or announces a draw.",
+    "input": "The home score, then the away score, one per line.",
+    "output": "DRAW if equal; otherwise HOME followed by the margin, or AWAY followed by the margin, on one line.",
+    "thingsToKnow": [
+      "Read one value at a time with input().",
+      "Use int() for whole numbers."
+    ],
+    "examples": [
+      {
+        "input": "18\n12\n",
+        "output": "HOME 6",
+        "explanation": "The home team leads by 6."
+      },
+      {
+        "input": "7\n7\n",
+        "output": "DRAW",
+        "explanation": "Equal scores make a draw."
+      }
+    ],
+    "xp": 100,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "champion-name",
+    "version": 1,
+    "title": "Champion Name",
+    "category": "Repetition",
+    "story": "Three players each report a name and a score. The tournament screen must show the name attached to the highest score. Scores are guaranteed to be different.",
+    "input": "Three pairs of lines. Each pair contains a player name, then that player's whole-number score.",
+    "output": "The name of the player with the highest score.",
+    "thingsToKnow": [
+      "Keep both the highest score and its matching name.",
+      "Update both values when a larger score appears."
+    ],
+    "examples": [
+      {
+        "input": "Mia\n12\nNoah\n20\nAri\n16\n",
+        "output": "Noah",
+        "explanation": "Noah has the highest score of 20."
+      },
+      {
+        "input": "Ana\n50\nBen\n30\nCal\n40\n",
+        "output": "Ana",
+        "explanation": "The first player remains champion."
+      }
+    ],
+    "xp": 100,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
+  },
+  {
+    "id": "scores-at-target",
+    "version": 1,
+    "title": "Scores at Target",
+    "category": "Repetition",
+    "story": "A coach sets a target score and counts how many practice attempts land on it exactly.",
+    "input": "The target score, then the number of attempts, followed by that many whole-number scores, one per line.",
+    "output": "The number of scores equal to the target.",
+    "thingsToKnow": [
+      "== checks for an exact match.",
+      "A counter can increase inside a loop."
+    ],
+    "examples": [
+      {
+        "input": "10\n5\n10\n8\n10\n9\n10\n",
+        "output": "3",
+        "explanation": "Three attempts equal 10."
+      },
+      {
+        "input": "7\n3\n1\n2\n3\n",
+        "output": "0",
+        "explanation": "No score equals 7."
+      }
+    ],
+    "xp": 100,
+    "limits": {
+      "timeSeconds": 2,
+      "memoryMb": 64
+    }
   }
 ]

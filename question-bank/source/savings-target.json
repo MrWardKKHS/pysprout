@@ -1,0 +1,52 @@
+{
+  "id": "savings-target",
+  "version": 1,
+  "title": "Saving for Headphones",
+  "category": "Repetition",
+  "story": "Ari starts with some savings and adds the same amount each week. Find when the savings first reach the headphone price.",
+  "input": "The first line gives the starting savings. The second line gives the amount added each week. The third line gives the headphone price.",
+  "output": "Print the number of weeks needed.",
+  "thingsToKnow": [
+    "The weekly amount is positive.",
+    "The starting savings may already be enough."
+  ],
+  "examples": [
+    {
+      "input": "20\n15\n65",
+      "output": "3",
+      "explanation": "After three weeks the savings reach sixty-five dollars."
+    },
+    {
+      "input": "80\n10\n70",
+      "output": "0",
+      "explanation": "Ari already has enough, so no weeks are needed."
+    }
+  ],
+  "xp": 100,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "order": 38,
+  "concepts": [
+    "while loops",
+    "simulation",
+    "counter"
+  ],
+  "hint": "While the savings are below the price, add one week's money and count that week.",
+  "solution": "savings = int(input())\nweekly = int(input())\nprice = int(input())\nweeks = 0\nwhile savings < price:\n    savings += weekly\n    weeks += 1\nprint(weeks)",
+  "hiddenTests": [
+    {
+      "input": "0\n1\n5\n",
+      "output": "5"
+    },
+    {
+      "input": "49\n10\n50\n",
+      "output": "1"
+    },
+    {
+      "input": "10\n30\n100\n",
+      "output": "3"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "winning-margin",
+  "version": 1,
+  "order": 128,
+  "title": "Winning Margin",
+  "category": "Choices",
+  "story": "A scoreboard report shows how far the winning team finished ahead, or announces a draw.",
+  "input": "The home score, then the away score, one per line.",
+  "output": "DRAW if equal; otherwise HOME followed by the margin, or AWAY followed by the margin, on one line.",
+  "thingsToKnow": [
+    "Read one value at a time with input().",
+    "Use int() for whole numbers."
+  ],
+  "examples": [
+    {
+      "input": "18\n12\n",
+      "output": "HOME 6",
+      "explanation": "The home team leads by 6."
+    },
+    {
+      "input": "7\n7\n",
+      "output": "DRAW",
+      "explanation": "Equal scores make a draw."
+    }
+  ],
+  "xp": 100,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "equality",
+    "comparisons",
+    "subtraction"
+  ],
+  "hint": "Handle equal scores first, then subtract the smaller score from the larger.",
+  "solution": "home = int(input())\naway = int(input())\nif home == away:\n    print(\"DRAW\")\nelif home > away:\n    print(\"HOME\", home - away)\nelse:\n    print(\"AWAY\", away - home)",
+  "hiddenTests": [
+    {
+      "input": "3\n10\n",
+      "output": "AWAY 7"
+    },
+    {
+      "input": "0\n1\n",
+      "output": "AWAY 1"
+    },
+    {
+      "input": "100\n40\n",
+      "output": "HOME 60"
+    }
+  ]
+}

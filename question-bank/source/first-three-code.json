@@ -1,0 +1,51 @@
+{
+  "id": "first-three-code",
+  "version": 1,
+  "order": 118,
+  "title": "First Three",
+  "category": "Text",
+  "story": "A sorting machine groups parcel codes using their first three characters.",
+  "input": "A parcel code containing at least three characters.",
+  "output": "The first three characters.",
+  "thingsToKnow": [
+    "A string slice can select a section of text.",
+    "Positions start at zero."
+  ],
+  "examples": [
+    {
+      "input": "NZL482\n",
+      "output": "NZL",
+      "explanation": "The first three characters are NZL."
+    },
+    {
+      "input": "ABC\n",
+      "output": "ABC",
+      "explanation": "A three-character code is unchanged."
+    }
+  ],
+  "xp": 50,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "strings",
+    "slicing"
+  ],
+  "hint": "Use a slice that starts at the beginning and stops before position 3.",
+  "solution": "code = input()\nprint(code[:3])",
+  "hiddenTests": [
+    {
+      "input": "python\n",
+      "output": "pyt"
+    },
+    {
+      "input": "12-45\n",
+      "output": "12-"
+    },
+    {
+      "input": "HELLO WORLD\n",
+      "output": "HEL"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "fairground-ride-check",
+  "version": 1,
+  "order": 92,
+  "title": "Ride Entry",
+  "category": "Choices",
+  "story": "A fairground ride requires visitors to be tall enough and to have a wristband.",
+  "input": "The visitor's height in centimetres, then YES or NO for a wristband, one per line.",
+  "output": "RIDE if both requirements are met, otherwise WAIT.",
+  "thingsToKnow": [
+    "Read one value at a time with input().",
+    "Use int() for whole numbers.",
+    "and is true only when both conditions are true."
+  ],
+  "examples": [
+    {
+      "input": "145\nYES\n",
+      "output": "RIDE",
+      "explanation": "The visitor is tall enough and has a wristband."
+    },
+    {
+      "input": "145\nNO\n",
+      "output": "WAIT",
+      "explanation": "The wristband is missing."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "and",
+    "conditionals",
+    "integers"
+  ],
+  "hint": "Combine the height check and wristband check with and.",
+  "solution": "height = int(input())\nwristband = input()\nif height >= 140 and wristband == \"YES\":\n    print(\"RIDE\")\nelse:\n    print(\"WAIT\")",
+  "hiddenTests": [
+    {
+      "input": "139\nYES\n",
+      "output": "WAIT"
+    },
+    {
+      "input": "140\nYES\n",
+      "output": "RIDE"
+    },
+    {
+      "input": "120\nNO\n",
+      "output": "WAIT"
+    }
+  ]
+}

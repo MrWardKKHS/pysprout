@@ -1,0 +1,52 @@
+{
+  "id": "weekday-number",
+  "version": 1,
+  "order": 104,
+  "title": "Weekday Number",
+  "category": "Number patterns",
+  "story": "A planner labels Monday as 1 through Sunday as 7. It needs to wrap a large day count back into that range.",
+  "input": "A positive whole-number day count, where 1 means Monday.",
+  "output": "The matching weekday number from 1 to 7.",
+  "thingsToKnow": [
+    "Read one value at a time with input().",
+    "Use int() for whole numbers.",
+    "Subtract before using %, then add back to create a 1-to-7 cycle."
+  ],
+  "examples": [
+    {
+      "input": "8\n",
+      "output": "1",
+      "explanation": "The eighth day begins a new week on Monday."
+    },
+    {
+      "input": "14\n",
+      "output": "7",
+      "explanation": "The fourteenth day is Sunday."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "modulo",
+    "integers"
+  ],
+  "hint": "Wrap using (day - 1) % 7, then shift back up by 1.",
+  "solution": "day = int(input())\nprint((day - 1) % 7 + 1)",
+  "hiddenTests": [
+    {
+      "input": "1\n",
+      "output": "1"
+    },
+    {
+      "input": "22\n",
+      "output": "1"
+    },
+    {
+      "input": "100\n",
+      "output": "2"
+    }
+  ]
+}

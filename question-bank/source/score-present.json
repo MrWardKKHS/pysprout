@@ -1,0 +1,50 @@
+{
+  "id": "score-present",
+  "version": 1,
+  "title": "Score Search",
+  "category": "Collections",
+  "story": "A tournament organiser wants to know whether a particular score appeared on the scoreboard.",
+  "input": "The first line gives how many scores follow. Each of those lines gives one score. The final line gives the score to find.",
+  "output": "Print FOUND if the score appears. Otherwise, print MISSING.",
+  "thingsToKnow": [
+    "There will be from 1 to 30 recorded scores."
+  ],
+  "examples": [
+    {
+      "input": "5\n12\n18\n9\n18\n20\n18",
+      "output": "FOUND",
+      "explanation": "Eighteen appears in the recorded scores."
+    },
+    {
+      "input": "3\n4\n7\n10\n6",
+      "output": "MISSING",
+      "explanation": "Six does not appear."
+    }
+  ],
+  "xp": 100,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "order": 44,
+  "concepts": [
+    "lists",
+    "membership"
+  ],
+  "hint": "Store the scores, then use a membership check to see whether the final value is in the collection.",
+  "solution": "score_count = int(input())\nscores = []\nfor repeat in range(score_count):\n    scores.append(int(input()))\ntarget = int(input())\nif target in scores:\n    print(\"FOUND\")\nelse:\n    print(\"MISSING\")",
+  "hiddenTests": [
+    {
+      "input": "1\n5\n5\n",
+      "output": "FOUND"
+    },
+    {
+      "input": "4\n0\n-1\n2\n9\n3\n",
+      "output": "MISSING"
+    },
+    {
+      "input": "5\n8\n8\n8\n8\n8\n8\n",
+      "output": "FOUND"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Check, Search, Sprout, Star } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 
 type Problem = {
   id: string;
@@ -13,20 +13,25 @@ type Problem = {
   xp: number;
 };
 type View = 'available' | 'completed' | 'all';
+type Help = 'hint' | 'solution';
 
 const STORAGE_KEY = 'pysprout-state-v3';
+const JUDGE_API = '/api/judge';
 
 export default function Library() {
   const [problems, setProblems] = useState<Problem[]>([]);
   const [done, setDone] = useState<string[]>([]);
   const [penalties, setPenalties] = useState<Record<string, number>>({});
+  const [earnedXp, setEarnedXp] = useState<Record<string, number>>({});
+  const [supportUsed, setSupportUsed] = useState<Record<string, Help>>({});
   const [view, setView] = useState<View>('available');
   const [category, setCategory] = useState('All');
   const [search, setSearch] = useState('');
   const [error, setError] = useState('');
+  const [shown, setShown] = useState(30);
 
   useEffect(() => {
-    fetch(`http://${location.hostname}:8789/questions`)
+    fetch(`${JUDGE_API}/questions`)
       .then(async (response) => {
         const data = (await response.json()) as Problem[] | { error?: string };
         if (!response.ok)
@@ -38,11 +43,24 @@ export default function Library() {
           'The question library is unavailable. Please ask your teacher to restart the app.',
         ),
       );
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      if (Array.isArray(saved.done)) setDone(saved.done);
-      if (saved.penalties) setPenalties(saved.penalties);
-    } catch {}
+    const restoreState = window.setTimeout(() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        if (Array.isArray(saved.done)) setDone(saved.done);
+        if (saved.penalties) setPenalties(saved.penalties);
+        if (saved.earnedXp) setEarnedXp(saved.earnedXp);
+        if (saved.supportUsed) setSupportUsed(saved.supportUsed);
+        else if (saved.penalties)
+          setSupportUsed(
+            Object.fromEntries(
+              Object.entries(saved.penalties as Record<string, number>)
+                .filter(([, value]) => value > 0)
+                .map(([id, value]) => [id, value >= 100 ? 'solution' : 'hint']),
+            ),
+          );
+      } catch {}
+    }, 0);
+    return () => window.clearTimeout(restoreState);
   }, []);
 
   const categories = useMemo(
@@ -66,7 +84,6 @@ export default function Library() {
       }),
     [problems, done, view, category, search],
   );
-
   return (
     <main className="min-h-screen bg-[#f7faf7] text-[#193d2a]">
       <header className="border-b border-[#d8e7dc] bg-white">
@@ -79,17 +96,21 @@ export default function Library() {
               <div className="text-lg font-black tracking-[-.04em]">
                 PySprout Arena
               </div>
-              <div className="text-[10px] font-bold uppercase tracking-[.14em] text-[#728778]">
+              <div className="text-xs font-bold uppercase tracking-[.14em] text-[#728778]">
                 Question library
               </div>
             </div>
           </Link>
-          <Button asChild variant="outline" className="font-extrabold">
-            <Link href="/">
-              <ArrowLeft className="size-4" />
-              Back to practice
-            </Link>
-          </Button>
+          <Link
+            href="/"
+            className={buttonVariants({
+              variant: 'outline',
+              className: 'font-extrabold',
+            })}
+          >
+            <ArrowLeft className="size-4" />
+            Back to practice
+          </Link>
         </div>
       </header>
 
@@ -114,7 +135,7 @@ export default function Library() {
                 /{problems.length}
               </span>
             </div>
-            <div className="text-[10px] font-black uppercase tracking-wider text-[#7b8e80]">
+            <div className="text-xs font-black uppercase tracking-wider text-[#7b8e80]">
               Completed
             </div>
           </div>
@@ -126,7 +147,10 @@ export default function Library() {
               {(['available', 'completed', 'all'] as View[]).map((item) => (
                 <button
                   key={item}
-                  onClick={() => setView(item)}
+                  onClick={() => {
+                    setView(item);
+                    setShown(30);
+                  }}
                   className={`flex-1 rounded-lg px-4 py-2 text-sm font-extrabold capitalize transition ${view === item ? 'bg-white text-[#173f2b] shadow-sm' : 'text-[#718576]'}`}
                 >
                   {item}
@@ -138,7 +162,10 @@ export default function Library() {
               <span className="sr-only">Search questions</span>
               <input
                 value={search}
-                onChange={(event) => setSearch(event.target.value)}
+                onChange={(event) => {
+                  setSearch(event.target.value);
+                  setShown(30);
+                }}
                 placeholder="Search questions"
                 className="w-full bg-transparent text-sm outline-none placeholder:text-[#91a096]"
               />
@@ -148,7 +175,10 @@ export default function Library() {
             {categories.map((item) => (
               <button
                 key={item}
-                onClick={() => setCategory(item)}
+                onClick={() => {
+                  setCategory(item);
+                  setShown(30);
+                }}
                 className={`rounded-full border px-3 py-1.5 text-xs font-extrabold transition ${category === item ? 'border-[#6d49c9] bg-[#eee8ff] text-[#5c3daf]' : 'bg-white text-[#657b6c] hover:border-[#b9cbbd]'}`}
               >
                 {item}
@@ -162,13 +192,15 @@ export default function Library() {
             {error}
           </div>
         ) : visible.length ? (
+          <>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {visible.map((problem) => {
+            {visible.slice(0, shown).map((problem) => {
               const completed = done.includes(problem.id);
-              const earned = Math.max(
-                0,
-                problem.xp - (penalties[problem.id] || 0),
-              );
+              const independentBonus = Math.round(problem.xp / 2);
+              const support = supportUsed[problem.id];
+              const earned =
+                earnedXp[problem.id] ??
+                Math.max(0, 100 - (penalties[problem.id] || 0));
               return (
                 <Link
                   key={problem.id}
@@ -176,11 +208,11 @@ export default function Library() {
                   className="group flex min-h-52 flex-col rounded-[20px] border bg-white p-5 shadow-[0_7px_24px_rgba(25,61,42,.05)] transition hover:-translate-y-1 hover:border-[#aac2af] hover:shadow-[0_12px_28px_rgba(25,61,42,.1)]"
                 >
                   <div className="mb-5 flex items-center justify-between">
-                    <span className="rounded-full bg-[#edf3ee] px-3 py-1 text-[10px] font-black uppercase tracking-wider text-[#657b6c]">
+                    <span className="rounded-full bg-[#edf3ee] px-3 py-1 text-xs font-black uppercase tracking-wider text-[#657b6c]">
                       {problem.category}
                     </span>
                     {completed && (
-                      <span className="flex items-center gap-1 rounded-full bg-[#eaf8b6] px-2.5 py-1 text-[10px] font-black uppercase tracking-wider">
+                      <span className="flex items-center gap-1 rounded-full bg-[#eaf8b6] px-2.5 py-1 text-xs font-black uppercase tracking-wider">
                         <Check className="size-3" />
                         Completed
                       </span>
@@ -197,7 +229,11 @@ export default function Library() {
                       <Star className="size-4 fill-[#dff46c]" />
                       {completed
                         ? `${earned} XP earned`
-                        : `Up to ${problem.xp} XP`}
+                        : support === 'solution'
+                          ? 'Practice only'
+                          : support === 'hint'
+                            ? `${problem.xp} XP available`
+                            : `${problem.xp} XP + ${independentBonus} bonus`}
                     </span>
                     <span className="text-sm font-black text-[#173f2b] group-hover:text-[#6d49c9]">
                       {completed ? 'Open again' : 'Start puzzle'} →
@@ -207,6 +243,21 @@ export default function Library() {
               );
             })}
           </div>
+          {shown < visible.length && (
+            <div className="mt-7 text-center">
+              <Button
+                variant="outline"
+                onClick={() => setShown((count) => count + 30)}
+                className="font-extrabold"
+              >
+                Show 30 more
+              </Button>
+              <p className="mt-2 text-sm text-[#718576]">
+                Showing {Math.min(shown, visible.length)} of {visible.length}
+              </p>
+            </div>
+          )}
+          </>
         ) : (
           <div className="rounded-2xl border border-dashed bg-white p-10 text-center">
             <span className="mx-auto mb-3 grid size-11 place-items-center rounded-full bg-[#edf3ee]">

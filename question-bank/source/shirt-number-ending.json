@@ -1,0 +1,52 @@
+{
+  "id": "shirt-number-ending",
+  "version": 1,
+  "order": 99,
+  "title": "Shirt Number Ending",
+  "category": "Number patterns",
+  "story": "A team sorts shirts by the final digit printed on each number.",
+  "input": "The whole-number shirt number.",
+  "output": "Its final digit.",
+  "thingsToKnow": [
+    "Read one value at a time with input().",
+    "Use int() for whole numbers.",
+    "The remainder after division by 10 is the final digit."
+  ],
+  "examples": [
+    {
+      "input": "47\n",
+      "output": "7",
+      "explanation": "47 ends in 7."
+    },
+    {
+      "input": "120\n",
+      "output": "0",
+      "explanation": "120 ends in 0."
+    }
+  ],
+  "xp": 50,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "modulo",
+    "integers"
+  ],
+  "hint": "Use the remainder after division by 10.",
+  "solution": "number = int(input())\nprint(number % 10)",
+  "hiddenTests": [
+    {
+      "input": "5\n",
+      "output": "5"
+    },
+    {
+      "input": "9999\n",
+      "output": "9"
+    },
+    {
+      "input": "81\n",
+      "output": "1"
+    }
+  ]
+}

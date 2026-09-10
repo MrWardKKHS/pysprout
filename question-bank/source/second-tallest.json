@@ -1,0 +1,52 @@
+{
+  "id": "second-tallest",
+  "version": 1,
+  "order": 75,
+  "title": "Second-Tallest Tower",
+  "category": "Collections",
+  "story": "A skyline display needs the second-tallest different tower height.",
+  "input": "The first line gives how many heights follow. Each remaining line gives one tower height.",
+  "output": "Print the second-tallest different height.",
+  "thingsToKnow": [
+    "There are at least two different heights.",
+    "Heights may be repeated."
+  ],
+  "examples": [
+    {
+      "input": "5\n8\n12\n9\n12\n7",
+      "output": "9",
+      "explanation": "Twelve is tallest and nine is the next different height."
+    },
+    {
+      "input": "3\n2\n5\n4",
+      "output": "4",
+      "explanation": "Four is immediately below the tallest height of five."
+    }
+  ],
+  "xp": 125,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "sets",
+    "sorting",
+    "second largest"
+  ],
+  "hint": "Remove repeated heights, sort what remains, and select the item just before the largest.",
+  "solution": "height_count = int(input())\nheights = set()\nfor repeat in range(height_count):\n    heights.add(int(input()))\nordered = sorted(heights)\nprint(ordered[-2])",
+  "hiddenTests": [
+    {
+      "input": "2\n1\n2",
+      "output": "1"
+    },
+    {
+      "input": "4\n10\n10\n9\n9",
+      "output": "9"
+    },
+    {
+      "input": "6\n-1\n3\n2\n3\n0\n2",
+      "output": "2"
+    }
+  ]
+}

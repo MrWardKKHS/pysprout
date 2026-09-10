@@ -1,0 +1,51 @@
+{
+  "id": "alternate-lights",
+  "version": 1,
+  "order": 71,
+  "title": "Alternating Lights",
+  "category": "Text",
+  "story": "A sign uses every second character of its control code, beginning with the first character.",
+  "input": "One line contains the control code.",
+  "output": "Print the characters used by the sign.",
+  "thingsToKnow": [
+    "The code contains at least one character."
+  ],
+  "examples": [
+    {
+      "input": "ABCDEFG",
+      "output": "ACEG",
+      "explanation": "The sign uses positions one, three, five and seven."
+    },
+    {
+      "input": "1234",
+      "output": "13",
+      "explanation": "Every other digit is selected."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "strings",
+    "slicing",
+    "step"
+  ],
+  "hint": "A string slice can begin at the first character and move with a step of two.",
+  "solution": "code = input()\nprint(code[::2])",
+  "hiddenTests": [
+    {
+      "input": "x",
+      "output": "x"
+    },
+    {
+      "input": "ab",
+      "output": "a"
+    },
+    {
+      "input": "abcdefghij",
+      "output": "acegi"
+    }
+  ]
+}

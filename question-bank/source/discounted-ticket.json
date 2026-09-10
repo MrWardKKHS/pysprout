@@ -1,0 +1,52 @@
+{
+  "id": "discounted-ticket",
+  "version": 1,
+  "order": 86,
+  "title": "Discounted Ticket",
+  "category": "Numbers",
+  "story": "A theatre gives every student ticket the same percentage discount.",
+  "input": "The original ticket price, then the discount percentage, one per line.",
+  "output": "The discounted price with exactly two decimal places.",
+  "thingsToKnow": [
+    "Use float() for numbers that can have a decimal part.",
+    "An f-string can show a fixed number of decimal places."
+  ],
+  "examples": [
+    {
+      "input": "20\n25\n",
+      "output": "15.00",
+      "explanation": "A 25% discount removes 5.00."
+    },
+    {
+      "input": "12.50\n20\n",
+      "output": "10.00",
+      "explanation": "Eighty percent of 12.50 is 10.00."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "floats",
+    "percentages",
+    "formatting"
+  ],
+  "hint": "Find the fraction that remains after the discount and multiply by the price.",
+  "solution": "price = float(input())\ndiscount = float(input())\nnew_price = price * (100 - discount) / 100\nprint(f\"{new_price:.2f}\")",
+  "hiddenTests": [
+    {
+      "input": "5\n0\n",
+      "output": "5.00"
+    },
+    {
+      "input": "100\n50\n",
+      "output": "50.00"
+    },
+    {
+      "input": "9.99\n10\n",
+      "output": "8.99"
+    }
+  ]
+}

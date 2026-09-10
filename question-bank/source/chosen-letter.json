@@ -1,0 +1,51 @@
+{
+  "id": "chosen-letter",
+  "version": 1,
+  "title": "Letter Search",
+  "category": "Text",
+  "story": "A word-game judge checks how often one chosen letter appears in a message.",
+  "input": "The first line gives the chosen character. The second line gives the message.",
+  "output": "Print how many times the chosen character appears.",
+  "thingsToKnow": [
+    "Uppercase and lowercase letters count as different characters."
+  ],
+  "examples": [
+    {
+      "input": "a\nbanana",
+      "output": "3",
+      "explanation": "The letter a appears three times in banana."
+    },
+    {
+      "input": "!\nWow! Great!",
+      "output": "2",
+      "explanation": "The message contains two exclamation marks."
+    }
+  ],
+  "xp": 100,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "order": 41,
+  "concepts": [
+    "strings",
+    "loops",
+    "counting"
+  ],
+  "hint": "Visit each character in the message and count the ones equal to the chosen character.",
+  "solution": "chosen = input()\nmessage = input()\ncount = 0\nfor character in message:\n    if character == chosen:\n        count += 1\nprint(count)",
+  "hiddenTests": [
+    {
+      "input": "z\nhello\n",
+      "output": "0"
+    },
+    {
+      "input": "A\nAbracadabra\n",
+      "output": "1"
+    },
+    {
+      "input": " \na b  c\n",
+      "output": "3"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "weekend-gate",
+  "version": 1,
+  "order": 56,
+  "title": "Weekend Gate",
+  "category": "Choices",
+  "story": "A community garden opens its visitor gate only on Saturday or Sunday.",
+  "input": "One line gives the day name with a capital first letter.",
+  "output": "Print OPEN on a weekend. Otherwise, print CLOSED.",
+  "thingsToKnow": [
+    "Use the full English day name."
+  ],
+  "examples": [
+    {
+      "input": "Saturday",
+      "output": "OPEN",
+      "explanation": "Saturday is a weekend day."
+    },
+    {
+      "input": "Tuesday",
+      "output": "CLOSED",
+      "explanation": "Tuesday is not part of the weekend."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "or",
+    "string comparison"
+  ],
+  "hint": "The gate opens when the day equals either of two weekend names.",
+  "solution": "day = input()\nif day == \"Saturday\" or day == \"Sunday\":\n    print(\"OPEN\")\nelse:\n    print(\"CLOSED\")",
+  "hiddenTests": [
+    {
+      "input": "Sunday",
+      "output": "OPEN"
+    },
+    {
+      "input": "Monday",
+      "output": "CLOSED"
+    },
+    {
+      "input": "Friday",
+      "output": "CLOSED"
+    }
+  ]
+}

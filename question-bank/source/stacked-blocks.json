@@ -1,0 +1,52 @@
+{
+  "id": "stacked-blocks",
+  "version": 1,
+  "order": 111,
+  "title": "Stacked Blocks",
+  "category": "Repetition",
+  "story": "A display starts with one arrangement. Each new shelf can be arranged in one more way than the previous shelf, so the counts are multiplied together.",
+  "input": "The whole-number shelf count from 1 to 8.",
+  "output": "The product of every whole number from 1 through the shelf count.",
+  "thingsToKnow": [
+    "A running product starts at 1.",
+    "Multiply the product by each value in a for loop."
+  ],
+  "examples": [
+    {
+      "input": "4\n",
+      "output": "24",
+      "explanation": "1 \u00d7 2 \u00d7 3 \u00d7 4 is 24."
+    },
+    {
+      "input": "1\n",
+      "output": "1",
+      "explanation": "The product through 1 is 1."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "for loop",
+    "running product",
+    "integers"
+  ],
+  "hint": "Start with 1 and multiply by each shelf number.",
+  "solution": "shelves = int(input())\nproduct = 1\nfor shelf in range(1, shelves + 1):\n    product = product * shelf\nprint(product)",
+  "hiddenTests": [
+    {
+      "input": "5\n",
+      "output": "120"
+    },
+    {
+      "input": "8\n",
+      "output": "40320"
+    },
+    {
+      "input": "3\n",
+      "output": "6"
+    }
+  ]
+}

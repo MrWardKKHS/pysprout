@@ -25,8 +25,9 @@ import {
   Star,
   Terminal,
   Trophy,
+  ExternalLink,
 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Textarea } from '@/components/ui/textarea';
 import {
@@ -61,11 +62,16 @@ type Result = {
   stderr: string;
   visible: boolean;
   message?: string;
+  stdin?: string | null;
+  expected?: string | null;
 };
 type Verdict = 'idle' | 'judging' | 'examples_passed' | 'accepted' | 'wrong';
 type Help = 'hint' | 'solution';
+type HelpItem = { content?: string; review?: { label: string; url: string } };
 const KEY = 'pysprout-state-v3',
-  GOAL = 200;
+  DAILY_GOAL = 3;
+const JUDGE_API = '/api/judge';
+type PracticeLog = Record<string, string[]>;
 
 export default function Home() {
   const [problems, setProblems] = useState<Problem[]>([]),
@@ -74,11 +80,14 @@ export default function Home() {
   const [drafts, setDrafts] = useState<Record<string, string>>({}),
     [done, setDone] = useState<string[]>([]),
     [penalties, setPenalties] = useState<Record<string, number>>({}),
+    [supportUsed, setSupportUsed] = useState<Record<string, Help>>({}),
     [completedAt, setCompletedAt] = useState<Record<string, string>>({}),
+    [earnedXp, setEarnedXp] = useState<Record<string, number>>({}),
+    [practiceLog, setPracticeLog] = useState<PracticeLog>({}),
     [ready, setReady] = useState(false);
   const [help, setHelp] = useState<Help | null>(null),
     [helpText, setHelpText] = useState<
-      Record<string, Partial<Record<Help, string>>>
+      Record<string, Partial<Record<Help, HelpItem>>>
     >({}),
     [helpLoading, setHelpLoading] = useState(false);
   const [verdict, setVerdict] = useState<Verdict>('idle'),
@@ -92,7 +101,7 @@ export default function Home() {
     } | null>(null);
   useEffect(() => {
     let live = true;
-    fetch(`http://${location.hostname}:8789/questions`)
+    fetch(`${JUDGE_API}/questions`)
       .then(async (r) => {
         const x = (await r.json()) as Problem[] | { error?: string };
         if (!r.ok) throw Error(!Array.isArray(x) ? x.error : undefined);
@@ -115,32 +124,67 @@ export default function Home() {
             'The question bank is unavailable. Please ask your teacher to restart the app.',
           ),
       );
-    try {
-      const s = JSON.parse(localStorage.getItem(KEY) || '{}');
-      if (Array.isArray(s.done)) setDone(s.done);
-      if (s.penalties) setPenalties(s.penalties);
-      if (s.drafts) setDrafts(s.drafts);
-      if (s.completedAt) setCompletedAt(s.completedAt);
-    } catch {}
-    setReady(true);
+    const restoreState = window.setTimeout(() => {
+      try {
+        const s = JSON.parse(localStorage.getItem(KEY) || '{}');
+        if (Array.isArray(s.done)) setDone(s.done);
+        if (s.penalties) {
+          setPenalties(s.penalties);
+          if (!s.supportUsed) {
+            setSupportUsed(
+              Object.fromEntries(
+                Object.entries(s.penalties as Record<string, number>)
+                  .filter(([, value]) => value > 0)
+                  .map(([id, value]) => [id, value >= 100 ? 'solution' : 'hint']),
+              ),
+            );
+          }
+        }
+        if (s.supportUsed) setSupportUsed(s.supportUsed);
+        if (s.drafts) setDrafts(s.drafts);
+        if (s.completedAt) setCompletedAt(s.completedAt);
+        if (s.earnedXp) setEarnedXp(s.earnedXp);
+        if (s.practiceLog) setPracticeLog(s.practiceLog);
+      } catch {}
+      setReady(true);
+    }, 0);
     return () => {
       live = false;
+      window.clearTimeout(restoreState);
     };
   }, []);
   useEffect(() => {
-    if (ready)
-      localStorage.setItem(
-        KEY,
-        JSON.stringify({ done, penalties, drafts, completedAt }),
-      );
-  }, [ready, done, penalties, drafts, completedAt]);
+    if (ready) {
+      try {
+        localStorage.setItem(
+          KEY,
+          JSON.stringify({
+            done,
+            penalties,
+            supportUsed,
+            drafts,
+            completedAt,
+            earnedXp,
+            practiceLog,
+          }),
+        );
+      } catch {}
+    }
+  }, [
+    ready,
+    done,
+    penalties,
+    supportUsed,
+    drafts,
+    completedAt,
+    earnedXp,
+    practiceLog,
+  ]);
   const p = problems[current];
-  const upcoming = useMemo(
-    () =>
-      problems
-        .map((problem, index) => ({ problem, index }))
-        .filter((x) => !done.includes(x.problem.id)),
-    [problems, done],
+  const today = dateKey(new Date());
+  const recommended = useMemo(
+    () => recommendQuestions(problems, done, completedAt, practiceLog, today),
+    [problems, done, completedAt, practiceLog, today],
   );
   const recent = useMemo(
     () =>
@@ -157,25 +201,23 @@ export default function Home() {
     () =>
       done.reduce((sum, id) => {
         const x = problems.find((q) => q.id === id);
-        return sum + (x ? Math.max(0, x.xp - (penalties[id] || 0)) : 0);
+        if (!x) return sum;
+        return (
+          sum +
+          (earnedXp[id] ?? legacyEarnedXp(penalties[id] || 0))
+        );
       }, 0),
-    [done, penalties, problems],
+    [done, earnedXp, penalties, problems],
   );
-  const today = dateKey(new Date()),
-    dailyPoints = done.reduce(
-      (sum, id) =>
-        completedAt[id] === today
-          ? sum +
-            Math.max(
-              0,
-              (problems.find((x) => x.id === id)?.xp || 0) -
-                (penalties[id] || 0),
-            )
-          : sum,
-      0,
-    );
+  const todayPractice = practiceLog[today] ||
+    Object.entries(completedAt)
+      .filter(([, day]) => day === today)
+      .map(([id]) => id);
   const streak = useMemo(() => {
-    const days = new Set(Object.values(completedAt)),
+    const days = new Set([
+        ...Object.values(completedAt),
+        ...Object.keys(practiceLog).filter((day) => practiceLog[day]?.length),
+      ]),
       cursor = new Date();
     let count = 0;
     if (!days.has(dateKey(cursor))) cursor.setDate(cursor.getDate() - 1);
@@ -184,7 +226,7 @@ export default function Home() {
       cursor.setDate(cursor.getDate() - 1);
     }
     return count;
-  }, [completedAt]);
+  }, [completedAt, practiceLog]);
   if (!p)
     return (
       <Loading
@@ -194,9 +236,12 @@ export default function Home() {
     );
   const code = drafts[p.id] || '',
     penalty = penalties[p.id] || 0,
-    reward = Math.max(0, p.xp - penalty),
-    hintOpen = penalty >= p.xp / 2,
-    solutionOpen = penalty >= p.xp;
+    independentBonus = Math.round(p.xp / 2),
+    completed = done.includes(p.id),
+    support = supportUsed[p.id] || legacySupport(penalty),
+    hintOpen = support === 'hint' || support === 'solution',
+    solutionOpen = support === 'solution',
+    reward = solutionOpen ? 0 : hintOpen ? p.xp : p.xp + independentBonus;
   const reset = () => {
     setVerdict('idle');
     setMode(null);
@@ -209,21 +254,34 @@ export default function Home() {
   };
   const choose = (index: number) => {
     setCurrent(index);
+    const question = problems[index];
+    if (question)
+      history.replaceState(null, '', `/?question=${encodeURIComponent(question.id)}`);
     setCelebrate(false);
     reset();
   };
   const isUnlocked = (kind: Help) =>
-    kind === 'hint' ? hintOpen : solutionOpen;
+    completed || (kind === 'hint' ? hintOpen : solutionOpen);
   const getHelp = async (kind: Help) => {
     if (helpText[p.id]?.[kind]) return;
     setHelpLoading(true);
     try {
       const r = await fetch(
-          `http://${location.hostname}:8789/help?question=${encodeURIComponent(p.id)}&kind=${kind}`,
+          `${JUDGE_API}/help?question=${encodeURIComponent(p.id)}&kind=${kind}`,
         ),
-        x = (await r.json()) as { error?: string; content?: string };
+        x = (await r.json()) as {
+          error?: string;
+          content?: string;
+          review?: { label: string; url: string };
+        };
       if (!r.ok) throw Error(x.error);
-      setHelpText((v) => ({ ...v, [p.id]: { ...v[p.id], [kind]: x.content } }));
+      setHelpText((v) => ({
+        ...v,
+        [p.id]: {
+          ...v[p.id],
+          [kind]: { content: x.content, review: x.review },
+        },
+      }));
     } catch {
       setError('That help item could not be loaded.');
     } finally {
@@ -236,9 +294,14 @@ export default function Home() {
   };
   const unlock = () => {
     if (!help) return;
-    setPenalties((x) => ({
-      ...x,
-      [p.id]: help === 'hint' ? Math.max(x[p.id] || 0, p.xp / 2) : p.xp,
+    if (completed) {
+      void getHelp(help);
+      return;
+    }
+    setSupportUsed((used) => ({
+      ...used,
+      [p.id]:
+        help === 'solution' || used[p.id] === 'solution' ? 'solution' : 'hint',
     }));
     void getHelp(help);
   };
@@ -257,7 +320,7 @@ export default function Home() {
     setResults([]);
     setError('');
     try {
-      const r = await fetch(`http://${location.hostname}:8789/judge`, {
+      const r = await fetch(`${JUDGE_API}/judge`, {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ problem: p.id, code, mode: next }),
@@ -273,9 +336,16 @@ export default function Home() {
         setVerdict(x.accepted ? 'examples_passed' : 'wrong');
       else {
         setVerdict(x.accepted ? 'accepted' : 'wrong');
+        if (x.accepted) {
+          setPracticeLog((log) => ({
+            ...log,
+            [today]: [...new Set([...(log[today] || []), p.id])],
+          }));
+        }
         if (x.accepted && !done.includes(p.id)) {
           setDone((v) => [...v, p.id]);
           setCompletedAt((v) => ({ ...v, [p.id]: today }));
+          setEarnedXp((v) => ({ ...v, [p.id]: reward }));
           setCelebration({ title: p.title, reward });
           setCelebrate(true);
         }
@@ -285,11 +355,12 @@ export default function Home() {
       setError(e instanceof Error ? e.message : 'The judge is unavailable');
     }
   };
+  const shownResults = collapseRepeatedRuntimeErrors(results);
   const card = (problem: Problem, index: number, complete = false) => (
     <button
       key={problem.id}
       onClick={() => choose(index)}
-      className={`flex w-full min-w-52 items-center gap-3 rounded-xl p-3 text-left transition lg:min-w-0 ${index === current ? 'bg-[#173f2b] text-white shadow-md' : 'hover:bg-white'}`}
+      className={`flex w-full items-center gap-3 rounded-xl p-3 text-left transition ${index === current ? 'bg-[#173f2b] text-white shadow-md' : 'hover:bg-white'}`}
     >
       <span
         className={`grid size-8 shrink-0 place-items-center rounded-full ${complete ? 'bg-[#dff46c] text-[#173f2b]' : index === current ? 'bg-white/15' : 'bg-[#dfeae2]'}`}
@@ -301,7 +372,7 @@ export default function Home() {
         )}
       </span>
       <span>
-        <span className="block text-[10px] font-bold uppercase tracking-wider opacity-55">
+        <span className="block text-xs font-bold uppercase tracking-wider opacity-60">
           {problem.category}
         </span>
         <span className="text-sm font-extrabold">{problem.title}</span>
@@ -329,70 +400,77 @@ export default function Home() {
           <div className="flex items-center gap-2 sm:gap-4">
             <span className="hidden items-center gap-1.5 text-sm font-bold text-[#765715] sm:flex">
               <Flame className="size-5 fill-[#ffc84b] text-[#e69a17]" />
-              {streak} day streak
+              {streak} {streak === 1 ? 'day' : 'days'}
             </span>
             <span className="flex items-center gap-1.5 rounded-full bg-[#f0f6f1] px-3 py-2 text-sm font-black">
               <Star className="size-4 fill-[#dff46c]" />
-              {points} pts
-            </span>
-            <span className="grid size-9 place-items-center rounded-full bg-[#6d49c9] font-black text-white">
-              M
+              {points} XP
             </span>
           </div>
         </div>
       </header>
       <div className="mx-auto grid max-w-[1500px] lg:grid-cols-[275px_minmax(0,1fr)]">
-        <aside className="flex border-[#d8e7dc] bg-[#f1f7f2] p-4 lg:min-h-[calc(100vh-64px)] lg:flex-col lg:border-r lg:p-5">
+        <aside className="flex min-w-0 flex-col border-[#d8e7dc] bg-[#f1f7f2] p-4 lg:min-h-[calc(100vh-64px)] lg:border-r lg:p-5">
           <div className="w-full">
             <div
-              className={`mb-5 rounded-2xl border p-4 ${dailyPoints >= GOAL ? 'border-[#b6d97e] bg-[#f1fadf]' : 'border-[#d8e7dc] bg-white'}`}
+              className={`mb-5 rounded-2xl border p-4 ${todayPractice.length >= DAILY_GOAL ? 'border-[#b6d97e] bg-[#f1fadf]' : 'border-[#d8e7dc] bg-white'}`}
             >
               <div className="mb-2 flex justify-between text-sm font-extrabold">
                 <span>
-                  {dailyPoints >= GOAL ? 'Daily goal reached!' : 'Daily goal'}
+                  {todayPractice.length >= DAILY_GOAL
+                    ? 'Daily goal reached!'
+                    : 'Daily practice'}
                 </span>
                 <span>
-                  {Math.min(dailyPoints, GOAL)}/{GOAL} XP
+                  {Math.min(todayPractice.length, DAILY_GOAL)}/{DAILY_GOAL}
                 </span>
               </div>
               <Progress
-                value={Math.min((dailyPoints / GOAL) * 100, 100)}
+                value={Math.min(
+                  (todayPractice.length / DAILY_GOAL) * 100,
+                  100,
+                )}
                 className="h-2 bg-[#e5eee7] [&>div]:bg-[#78c947]"
               />
-              <p className="mt-2 text-xs text-[#6b8172]">
-                {dailyPoints >= GOAL
-                  ? `${dailyPoints - GOAL} bonus XP earned — keep going!`
-                  : `${GOAL - dailyPoints} XP to reach today’s goal`}
+              <p className="mt-2 text-sm text-[#6b8172]">
+                {todayPractice.length >= DAILY_GOAL
+                  ? 'Nice work. Extra practice still counts.'
+                  : `${DAILY_GOAL - todayPractice.length} ${DAILY_GOAL - todayPractice.length === 1 ? 'question' : 'questions'} to reach today’s goal`}
               </p>
             </div>
-            <p className="mb-2 px-2 text-[10px] font-black uppercase tracking-[.16em] text-[#718576]">
-              Upcoming questions
+            <p className="mb-2 px-2 text-xs font-black uppercase tracking-[.14em] text-[#718576]">
+              Recommended practice
             </p>
-            <nav className="flex gap-2 overflow-x-auto pb-3 lg:flex-col">
-              {upcoming.length ? (
-                upcoming.slice(0, 5).map((x) => card(x.problem, x.index))
+            <nav className="grid gap-2 pb-3 sm:grid-cols-2 lg:grid-cols-1">
+              {recommended.length ? (
+                recommended
+                  .slice(0, 5)
+                  .map((x) =>
+                    card(x.problem, x.index, done.includes(x.problem.id)),
+                  )
               ) : (
                 <p className="rounded-xl bg-white p-4 text-sm font-bold">
-                  You completed the whole set!
+                  No recommendations right now. Browse the library for more.
                 </p>
               )}
             </nav>
-            <Button
-              asChild
-              variant="ghost"
-              className="mt-2 w-full justify-between text-xs font-extrabold text-[#6d49c9]"
+            <Link
+              href="/library"
+              className={buttonVariants({
+                variant: 'ghost',
+                className:
+                  'mt-2 w-full justify-between text-xs font-extrabold text-[#6d49c9]',
+              })}
             >
-              <Link href="/library">
-                Browse question library <ChevronRight className="size-4" />
-              </Link>
-            </Button>
+              Browse question library <ChevronRight className="size-4" />
+            </Link>
           </div>
           <div className="mt-auto w-full pt-7">
             <div className="mb-4 border-t border-[#d8e7dc]" />
-            <p className="mb-2 px-2 text-[10px] font-black uppercase tracking-[.16em] text-[#718576]">
+            <p className="mb-2 px-2 text-xs font-black uppercase tracking-[.14em] text-[#718576]">
               Recently completed
             </p>
-            <nav className="flex gap-2 overflow-x-auto pb-2 lg:flex-col">
+            <nav className="grid gap-2 pb-2 sm:grid-cols-2 lg:grid-cols-1">
               {recent.length ? (
                 recent.slice(0, 4).map((x) => card(x.problem!, x.index, true))
               ) : (
@@ -408,7 +486,13 @@ export default function Home() {
             <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="mb-2 text-xs font-black uppercase tracking-[.15em] text-[#6d49c9]">
-                  Practice problem · up to {reward} points
+                  Practice problem · {completed
+                    ? `${earnedXp[p.id] ?? legacyEarnedXp(penalty)} XP earned`
+                    : solutionOpen
+                      ? 'practice only'
+                      : hintOpen
+                        ? `${p.xp} XP available`
+                        : `${p.xp} XP + ${independentBonus} bonus`}
                 </p>
                 <h1 className="text-3xl font-black tracking-[-.045em] sm:text-4xl">
                   {p.title}
@@ -450,7 +534,7 @@ export default function Home() {
                 <div className="mt-6 space-y-3">
                   {p.examples.map((x, i) => (
                     <div key={i} className="overflow-hidden rounded-xl border">
-                      <div className="border-b bg-[#f3f7f4] px-3 py-2 text-[10px] font-black uppercase tracking-wider text-[#718576]">
+                      <div className="border-b bg-[#f3f7f4] px-3 py-2 text-xs font-black uppercase tracking-wider text-[#718576]">
                         Example {i + 1}
                       </div>
                       <div className="grid grid-cols-2">
@@ -458,7 +542,7 @@ export default function Home() {
                         <Sample title="Output" value={x.output} />
                       </div>
                       {x.explanation && (
-                        <p className="border-t bg-[#fbfdfb] px-3 py-2 text-xs text-[#6b8172]">
+                        <p className="border-t bg-[#fbfdfb] px-3 py-2 text-sm leading-5 text-[#6b8172]">
                           {x.explanation}
                         </p>
                       )}
@@ -505,10 +589,10 @@ export default function Home() {
                 </div>
                 <div className="border-t border-white/10 bg-black/15 p-4">
                   <div className="mb-3 flex justify-between">
-                    <span className="text-[10px] font-black uppercase tracking-[.15em] text-white/40">
+                    <span className="text-xs font-black uppercase tracking-[.15em] text-white/50">
                       Results
                     </span>
-                    <span className="rounded-md bg-white/5 px-2 py-1 text-[10px] font-bold text-white/45">
+                    <span className="rounded-md bg-white/5 px-2 py-1 text-xs font-bold text-white/50">
                       Python 3
                     </span>
                   </div>
@@ -532,7 +616,7 @@ export default function Home() {
                   )}
                   {results.length > 0 && (
                     <div className="mb-4 overflow-hidden rounded-xl border border-white/10">
-                      {results.map((r, i) => (
+                      {shownResults.map((r, i) => (
                         <div
                           key={i}
                           className="border-b border-white/10 px-3 py-2 last:border-0"
@@ -555,14 +639,30 @@ export default function Home() {
                             </span>
                           </div>
                           {!r.passed && (
-                            <div className="mt-2 rounded-lg bg-black/20 p-2 font-mono text-[11px] leading-5 text-[#ffb4a8]">
-                              {r.message ||
-                                'Your output did not match the expected answer.'}
-                              {r.visible && r.stdout && (
-                                <div className="mt-1 text-white/50">
-                                  Your output: {r.stdout}
+                            <div className="mt-2 rounded-lg bg-black/20 p-3 text-xs leading-5 text-[#ffb4a8]">
+                              <p className="font-bold">
+                                {r.message ||
+                                  'Your output did not match the expected answer.'}
+                              </p>
+                              {r.visible && r.verdict === 'wrong_answer' && (
+                                <div className="mt-2 grid gap-2 sm:grid-cols-3">
+                                  <ResultValue label="Input" value={r.stdin || ''} />
+                                  <ResultValue
+                                    label="Expected"
+                                    value={r.expected || ''}
+                                  />
+                                  <ResultValue
+                                    label="Your output"
+                                    value={r.stdout || '(nothing printed)'}
+                                  />
                                 </div>
                               )}
+                              {r.verdict === 'runtime_error' &&
+                                results.length > shownResults.length && (
+                                  <p className="mt-1 text-white/55">
+                                    This error stopped the other examples too.
+                                  </p>
+                                )}
                             </div>
                           )}
                         </div>
@@ -616,13 +716,15 @@ export default function Home() {
               {help === 'hint' ? 'Problem hint' : 'Complete solution'}
             </DialogTitle>
             <DialogDescription>
-              {help === 'hint'
-                ? hintOpen
-                  ? 'Here is a nudge in the right direction.'
-                  : `Unlocking this hint reduces this problem’s reward from ${p.xp} XP to ${p.xp / 2} XP.`
-                : solutionOpen
-                  ? 'Here is one way to solve the problem.'
-                  : 'Unlocking the complete solution reduces this problem’s reward to 0 XP.'}
+              {completed
+                ? 'You have already completed this problem, so help is now free to review.'
+                : help === 'hint'
+                  ? hintOpen
+                    ? 'Here is a nudge in the right direction.'
+                    : `You can still earn ${p.xp} XP after opening the hint. The ${independentBonus} XP independent bonus will no longer apply.`
+                  : solutionOpen
+                    ? 'Here is one way to solve the problem.'
+                    : 'Opening the complete solution makes this problem practice-only, with no XP. You can try a similar problem next.'}
             </DialogDescription>
           </DialogHeader>
           {help && isUnlocked(help) ? (
@@ -630,10 +732,25 @@ export default function Home() {
               {helpLoading ? (
                 <p>Opening…</p>
               ) : help === 'hint' ? (
-                <p className="text-sm leading-6">{helpText[p.id]?.hint}</p>
+                <div className="space-y-4">
+                  <p className="text-sm leading-6">
+                    {helpText[p.id]?.hint?.content}
+                  </p>
+                  {helpText[p.id]?.hint?.review && (
+                    <a
+                      href={helpText[p.id]?.hint?.review?.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center justify-between rounded-lg border bg-white px-3 py-2 text-sm font-bold text-[#5c3daf] hover:border-[#9f8ad5]"
+                    >
+                      {helpText[p.id]?.hint?.review?.label}
+                      <ExternalLink className="size-4" />
+                    </a>
+                  )}
+                </div>
               ) : (
                 <pre className="whitespace-pre-wrap rounded-lg bg-[#17261f] p-4 font-mono text-xs leading-6 text-[#e7f7ea]">
-                  {helpText[p.id]?.solution}
+                  {helpText[p.id]?.solution?.content}
                 </pre>
               )}
             </div>
@@ -685,20 +802,23 @@ export default function Home() {
               XP gained
             </p>
             <p className="text-5xl font-black">+{celebration?.reward || 0}</p>
-            {dailyPoints >= GOAL && (
+            {todayPractice.length >= DAILY_GOAL && (
               <p className="mt-2 flex items-center justify-center gap-2 font-extrabold text-[#58852e]">
                 <PartyPopper className="size-4" />
                 Daily goal reached!
               </p>
             )}
           </div>
-          {upcoming.length > 0 && (
+          {recommended.length > 0 && (
             <div>
               <p className="mb-3 text-xs font-black uppercase tracking-[.14em]">
                 Try another question
               </p>
               <div className="grid gap-2 sm:grid-cols-2">
-                {upcoming.slice(0, 2).map((x) => (
+                {recommended
+                  .filter((x) => x.problem.id !== p.id)
+                  .slice(0, 2)
+                  .map((x) => (
                   <Button
                     key={x.problem.id}
                     variant="outline"
@@ -708,7 +828,7 @@ export default function Home() {
                     {x.problem.title}
                     <ChevronRight className="size-4" />
                   </Button>
-                ))}
+                  ))}
               </div>
             </div>
           )}
@@ -735,7 +855,7 @@ const Info = ({ title, children }: { title: string; children: ReactNode }) => (
 );
 const Sample = ({ title, value }: { title: string; value: string }) => (
   <div className="border-r last:border-r-0">
-    <div className="border-b px-3 py-1.5 text-[10px] font-bold uppercase text-[#819187]">
+    <div className="border-b px-3 py-1.5 text-xs font-bold uppercase text-[#819187]">
       {title}
     </div>
     <pre className="p-3 font-mono text-sm">{value}</pre>
@@ -766,3 +886,96 @@ const Loading = ({ message, failed }: { message: string; failed: boolean }) => (
 );
 const dateKey = (date: Date) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+
+const ResultValue = ({ label, value }: { label: string; value: string }) => (
+  <div className="min-w-0 rounded-md bg-black/20 p-2">
+    <span className="block font-sans text-xs font-bold uppercase tracking-wide text-white/45">
+      {label}
+    </span>
+    <pre className="mt-1 max-h-24 overflow-auto whitespace-pre-wrap break-words font-mono text-xs text-white/75">
+      {value}
+    </pre>
+  </div>
+);
+
+const collapseRepeatedRuntimeErrors = (results: Result[]) =>
+  results.filter(
+    (result, index) =>
+      index === 0 ||
+      result.verdict !== 'runtime_error' ||
+      result.message !== results[0]?.message,
+  );
+
+function recommendQuestions(
+  problems: Problem[],
+  done: string[],
+  completedAt: Record<string, string>,
+  practiceLog: PracticeLog,
+  today: string,
+) {
+  const indexed = problems.map((problem, index) => ({ problem, index }));
+  const lastPractised = new Map<string, string>();
+  for (const [day, ids] of Object.entries(practiceLog))
+    for (const id of ids)
+      if ((lastPractised.get(id) || '') < day) lastPractised.set(id, day);
+  for (const [id, day] of Object.entries(completedAt))
+    if ((lastPractised.get(id) || '') < day) lastPractised.set(id, day);
+
+  const due = indexed
+    .filter(({ problem }) => {
+      if (!done.includes(problem.id)) return false;
+      const last = lastPractised.get(problem.id);
+      return !!last && daysBetween(last, today) >= 3;
+    })
+    .sort((a, b) =>
+      (lastPractised.get(a.problem.id) || '').localeCompare(
+        lastPractised.get(b.problem.id) || '',
+      ),
+    );
+
+  const unseen = seededShuffle(
+    indexed.filter(({ problem }) => !done.includes(problem.id)),
+    today,
+  ).sort((a, b) => a.problem.xp - b.problem.xp);
+
+  const result: typeof indexed = [];
+  const pools = [due, unseen];
+  while (result.length < 5 && pools.some((pool) => pool.length)) {
+    for (const pool of pools) {
+      const preferred = pool.findIndex(
+        ({ problem }) =>
+          !result.length ||
+          result[result.length - 1].problem.category !== problem.category,
+      );
+      const next = pool.splice(preferred >= 0 ? preferred : 0, 1)[0];
+      if (next && !result.some((item) => item.problem.id === next.problem.id))
+        result.push(next);
+      if (result.length >= 5) break;
+    }
+  }
+  return result;
+}
+
+function seededShuffle<T>(items: T[], seed: string) {
+  const copy = [...items];
+  let state = 2166136261;
+  for (let index = 0; index < seed.length; index++)
+    state = (state * 31 + seed.charCodeAt(index)) >>> 0;
+  for (let index = copy.length - 1; index > 0; index--) {
+    state = (state * 1664525 + 1013904223) >>> 0;
+    const swap = state % (index + 1);
+    [copy[index], copy[swap]] = [copy[swap], copy[index]];
+  }
+  return copy;
+}
+
+function daysBetween(earlier: string, later: string) {
+  const start = new Date(`${earlier}T12:00:00`).getTime();
+  const end = new Date(`${later}T12:00:00`).getTime();
+  return Math.floor((end - start) / 86_400_000);
+}
+
+const legacySupport = (penalty: number): Help | undefined =>
+  penalty >= 100 ? 'solution' : penalty > 0 ? 'hint' : undefined;
+
+const legacyEarnedXp = (penalty: number) => Math.max(0, 100 - penalty);

@@ -1,0 +1,51 @@
+{
+  "id": "banner-length",
+  "version": 1,
+  "order": 117,
+  "title": "Banner Length",
+  "category": "Text",
+  "story": "A printer needs the number of characters in a banner message so it can choose the paper width.",
+  "input": "One line of text.",
+  "output": "The number of characters, including spaces.",
+  "thingsToKnow": [
+    "input() reads the whole line.",
+    "len() counts characters, including spaces."
+  ],
+  "examples": [
+    {
+      "input": "GO TEAM\n",
+      "output": "7",
+      "explanation": "The space is one of the seven characters."
+    },
+    {
+      "input": "hello\n",
+      "output": "5",
+      "explanation": "There are five letters."
+    }
+  ],
+  "xp": 50,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "strings",
+    "length"
+  ],
+  "hint": "Print len(message).",
+  "solution": "message = input()\nprint(len(message))",
+  "hiddenTests": [
+    {
+      "input": "A B C\n",
+      "output": "5"
+    },
+    {
+      "input": "!\n",
+      "output": "1"
+    },
+    {
+      "input": "Python 3\n",
+      "output": "8"
+    }
+  ]
+}

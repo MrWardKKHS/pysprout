@@ -1,0 +1,52 @@
+{
+  "id": "egg-tray-leftovers",
+  "version": 1,
+  "order": 103,
+  "title": "Egg Tray Leftovers",
+  "category": "Number patterns",
+  "story": "A farm packs eggs into trays of twelve and sets aside any that do not fill a tray.",
+  "input": "The whole-number egg count.",
+  "output": "The number of eggs set aside.",
+  "thingsToKnow": [
+    "Read one value at a time with input().",
+    "Use int() for whole numbers.",
+    "% gives the amount left after making equal groups."
+  ],
+  "examples": [
+    {
+      "input": "29\n",
+      "output": "5",
+      "explanation": "Two trays use 24 eggs, leaving 5."
+    },
+    {
+      "input": "36\n",
+      "output": "0",
+      "explanation": "Three trays use every egg."
+    }
+  ],
+  "xp": 50,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "modulo",
+    "integers"
+  ],
+  "hint": "Find the remainder after division by 12.",
+  "solution": "eggs = int(input())\nprint(eggs % 12)",
+  "hiddenTests": [
+    {
+      "input": "11\n",
+      "output": "11"
+    },
+    {
+      "input": "12\n",
+      "output": "0"
+    },
+    {
+      "input": "100\n",
+      "output": "4"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "echo-letters",
+  "version": 1,
+  "order": 122,
+  "title": "Echo Letters",
+  "category": "Text",
+  "story": "A stadium display makes a short word more dramatic by showing every character twice.",
+  "input": "One line of text.",
+  "output": "The text with each character repeated twice.",
+  "thingsToKnow": [
+    "A for loop can visit characters in order.",
+    "Strings can be joined by adding them."
+  ],
+  "examples": [
+    {
+      "input": "Go!\n",
+      "output": "GGoo!!",
+      "explanation": "G, o, and ! are each doubled."
+    },
+    {
+      "input": "A\n",
+      "output": "AA",
+      "explanation": "The single letter appears twice."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "strings",
+    "for loop",
+    "building strings"
+  ],
+  "hint": "Start with an empty result and add each character two times.",
+  "solution": "text = input()\nresult = \"\"\nfor character in text:\n    result = result + character + character\nprint(result)",
+  "hiddenTests": [
+    {
+      "input": "ab c\n",
+      "output": "aabb  cc"
+    },
+    {
+      "input": "123\n",
+      "output": "112233"
+    },
+    {
+      "input": "wow\n",
+      "output": "wwooww"
+    }
+  ]
+}

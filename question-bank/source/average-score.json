@@ -1,0 +1,50 @@
+{
+  "id": "average-score",
+  "version": 1,
+  "title": "Three-Round Average",
+  "category": "Numbers",
+  "story": "A player completes three rounds of a game. The scoreboard displays the average score.",
+  "input": "The three lines give the three round scores, one score per line.",
+  "output": "Print the whole-number average score.",
+  "thingsToKnow": [
+    "The three scores always have a whole-number average."
+  ],
+  "examples": [
+    {
+      "input": "10\n20\n30",
+      "output": "20",
+      "explanation": "The scores total sixty, and sixty shared across three rounds is twenty."
+    },
+    {
+      "input": "7\n7\n10",
+      "output": "8",
+      "explanation": "Twenty-four points across three rounds gives an average of eight."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "order": 26,
+  "concepts": [
+    "addition",
+    "integer division"
+  ],
+  "hint": "Add the three scores, then divide the total by three.",
+  "solution": "first = int(input())\nsecond = int(input())\nthird = int(input())\nprint((first + second + third) // 3)",
+  "hiddenTests": [
+    {
+      "input": "0\n0\n0\n",
+      "output": "0"
+    },
+    {
+      "input": "99\n99\n99\n",
+      "output": "99"
+    },
+    {
+      "input": "2\n8\n5\n",
+      "output": "5"
+    }
+  ]
+}

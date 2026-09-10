@@ -1,0 +1,51 @@
+{
+  "id": "city-blocks",
+  "version": 1,
+  "title": "City Blocks",
+  "category": "Grids",
+  "story": "A courier travels along straight city streets and cannot cut diagonally through buildings. Find the fewest blocks between two corners.",
+  "input": "The first two lines give the first corner's street and avenue numbers. The next two lines give the destination's street and avenue numbers.",
+  "output": "Print the fewest blocks the courier must travel.",
+  "thingsToKnow": [
+    "Street and avenue numbers are whole numbers.",
+    "The courier may need to travel in either direction."
+  ],
+  "examples": [
+    {
+      "input": "2\n3\n5\n7",
+      "output": "7",
+      "explanation": "The courier travels three blocks between streets and four between avenues."
+    },
+    {
+      "input": "8\n4\n3\n4",
+      "output": "5",
+      "explanation": "Only the street number changes, by five blocks."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "order": 50,
+  "concepts": [
+    "coordinates",
+    "absolute difference"
+  ],
+  "hint": "Find the absolute change in street number and the absolute change in avenue number, then add them.",
+  "solution": "first_street = int(input())\nfirst_avenue = int(input())\nlast_street = int(input())\nlast_avenue = int(input())\nprint(abs(first_street - last_street) + abs(first_avenue - last_avenue))",
+  "hiddenTests": [
+    {
+      "input": "0\n0\n0\n0\n",
+      "output": "0"
+    },
+    {
+      "input": "10\n10\n2\n3\n",
+      "output": "15"
+    },
+    {
+      "input": "1\n9\n8\n2\n",
+      "output": "14"
+    }
+  ]
+}

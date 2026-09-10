@@ -1,0 +1,52 @@
+{
+  "id": "pages-left",
+  "version": 1,
+  "order": 82,
+  "title": "Pages Left",
+  "category": "Numbers",
+  "story": "Ari is reading a library book and wants to see how many pages are still waiting.",
+  "input": "The total pages, then the pages already read, each on its own line.",
+  "output": "The number of pages left.",
+  "thingsToKnow": [
+    "Read one value at a time with input().",
+    "Use int() for whole numbers."
+  ],
+  "examples": [
+    {
+      "input": "120\n45\n",
+      "output": "75",
+      "explanation": "There are 75 pages still to read."
+    },
+    {
+      "input": "80\n80\n",
+      "output": "0",
+      "explanation": "The whole book has been read."
+    }
+  ],
+  "xp": 50,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "integers",
+    "subtraction",
+    "input"
+  ],
+  "hint": "Subtract the pages already read from the total.",
+  "solution": "total = int(input())\nread = int(input())\nprint(total - read)",
+  "hiddenTests": [
+    {
+      "input": "300\n1\n",
+      "output": "299"
+    },
+    {
+      "input": "25\n10\n",
+      "output": "15"
+    },
+    {
+      "input": "999\n499\n",
+      "output": "500"
+    }
+  ]
+}

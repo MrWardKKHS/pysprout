@@ -1,0 +1,53 @@
+{
+  "id": "sealed-boxes",
+  "version": 1,
+  "order": 102,
+  "title": "Sealed Boxes",
+  "category": "Number patterns",
+  "story": "A warehouse can seal an order immediately only when the item count fills boxes of ten exactly.",
+  "input": "The whole-number item count.",
+  "output": "READY if no items are left over, otherwise LOOSE.",
+  "thingsToKnow": [
+    "Read one value at a time with input().",
+    "Use int() for whole numbers.",
+    "Use % to find leftovers."
+  ],
+  "examples": [
+    {
+      "input": "40\n",
+      "output": "READY",
+      "explanation": "Four boxes are filled exactly."
+    },
+    {
+      "input": "43\n",
+      "output": "LOOSE",
+      "explanation": "Three items are left loose."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "modulo",
+    "equality",
+    "conditionals"
+  ],
+  "hint": "A multiple of 10 has remainder zero.",
+  "solution": "items = int(input())\nif items % 10 == 0:\n    print(\"READY\")\nelse:\n    print(\"LOOSE\")",
+  "hiddenTests": [
+    {
+      "input": "0\n",
+      "output": "READY"
+    },
+    {
+      "input": "100\n",
+      "output": "READY"
+    },
+    {
+      "input": "9\n",
+      "output": "LOOSE"
+    }
+  ]
+}

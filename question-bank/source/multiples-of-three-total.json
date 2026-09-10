@@ -1,0 +1,52 @@
+{
+  "id": "multiples-of-three-total",
+  "version": 1,
+  "order": 109,
+  "title": "Multiples of Three Total",
+  "category": "Repetition",
+  "story": "A points game awards 3, then 6, then 9 points and so on. The scorekeeper wants the total through a given final award.",
+  "input": "A positive whole number that is a multiple of 3.",
+  "output": "The total of the multiples of 3 from 3 through that number.",
+  "thingsToKnow": [
+    "range() can increase by 3 each loop.",
+    "A running total starts at zero."
+  ],
+  "examples": [
+    {
+      "input": "9\n",
+      "output": "18",
+      "explanation": "3 + 6 + 9 is 18."
+    },
+    {
+      "input": "3\n",
+      "output": "3",
+      "explanation": "There is only one award."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "for loop",
+    "running total",
+    "range"
+  ],
+  "hint": "Loop from 3 through the final award in steps of 3.",
+  "solution": "final = int(input())\ntotal = 0\nfor points in range(3, final + 1, 3):\n    total = total + points\nprint(total)",
+  "hiddenTests": [
+    {
+      "input": "12\n",
+      "output": "30"
+    },
+    {
+      "input": "30\n",
+      "output": "165"
+    },
+    {
+      "input": "6\n",
+      "output": "9"
+    }
+  ]
+}

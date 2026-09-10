@@ -1,0 +1,53 @@
+{
+  "id": "space-counter",
+  "version": 1,
+  "order": 125,
+  "title": "Space Counter",
+  "category": "Text",
+  "story": "A subtitle editor wants to know how many spaces appear in one line of dialogue.",
+  "input": "One line of text.",
+  "output": "The number of space characters.",
+  "thingsToKnow": [
+    "A for loop can visit every character.",
+    "A space can be compared with the string ' '."
+  ],
+  "examples": [
+    {
+      "input": "one two three\n",
+      "output": "2",
+      "explanation": "Two spaces separate the three words."
+    },
+    {
+      "input": "single\n",
+      "output": "0",
+      "explanation": "There are no spaces."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "strings",
+    "for loop",
+    "equality",
+    "counter"
+  ],
+  "hint": "Count each character that is equal to a single space.",
+  "solution": "line = input()\nspaces = 0\nfor character in line:\n    if character == \" \":\n        spaces = spaces + 1\nprint(spaces)",
+  "hiddenTests": [
+    {
+      "input": "a  b\n",
+      "output": "2"
+    },
+    {
+      "input": "hello world!\n",
+      "output": "1"
+    },
+    {
+      "input": "1 2 3 4\n",
+      "output": "3"
+    }
+  ]
+}

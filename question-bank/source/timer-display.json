@@ -1,0 +1,53 @@
+{
+  "id": "timer-display",
+  "version": 1,
+  "order": 87,
+  "title": "Timer Display",
+  "category": "Numbers",
+  "story": "A game timer stores a duration as seconds but the display shows whole minutes and leftover seconds.",
+  "input": "The total number of seconds.",
+  "output": "The whole minutes on the first line and leftover seconds on the second line.",
+  "thingsToKnow": [
+    "Read one value at a time with input().",
+    "Use int() for whole numbers.",
+    "// finds full groups and % finds the remainder."
+  ],
+  "examples": [
+    {
+      "input": "125\n",
+      "output": "2\n5",
+      "explanation": "125 seconds is 2 full minutes with 5 seconds left."
+    },
+    {
+      "input": "60\n",
+      "output": "1\n0",
+      "explanation": "Exactly one minute has no seconds left over."
+    }
+  ],
+  "xp": 75,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "integer division",
+    "modulo",
+    "output"
+  ],
+  "hint": "Use 60 for both the whole-number division and the remainder.",
+  "solution": "seconds = int(input())\nprint(seconds // 60)\nprint(seconds % 60)",
+  "hiddenTests": [
+    {
+      "input": "59\n",
+      "output": "0\n59"
+    },
+    {
+      "input": "360\n",
+      "output": "6\n0"
+    },
+    {
+      "input": "3671\n",
+      "output": "61\n11"
+    }
+  ]
+}

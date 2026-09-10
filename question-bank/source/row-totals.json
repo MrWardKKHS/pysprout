@@ -1,0 +1,50 @@
+{
+  "id": "row-totals",
+  "version": 1,
+  "title": "Two Shelf Totals",
+  "category": "Grids",
+  "story": "A display has two shelves with three objects on each shelf. Find the total number of objects on each shelf.",
+  "input": "The first three lines give the counts across the top shelf. The next three lines give the counts across the bottom shelf.",
+  "output": "Print the top-shelf total on the first line and the bottom-shelf total on the second line.",
+  "thingsToKnow": [
+    "Each count is a whole number from 0 to 100."
+  ],
+  "examples": [
+    {
+      "input": "2\n3\n4\n5\n1\n2",
+      "output": "9\n8",
+      "explanation": "The top shelf totals nine and the bottom shelf totals eight."
+    },
+    {
+      "input": "0\n0\n7\n1\n1\n1",
+      "output": "7\n3",
+      "explanation": "Zero counts still contribute correctly to a shelf total."
+    }
+  ],
+  "xp": 125,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "order": 47,
+  "concepts": [
+    "2D data",
+    "row totals"
+  ],
+  "hint": "Read and add the first three values for the top shelf, then do the same with the next three.",
+  "solution": "top = []\nbottom = []\nfor repeat in range(3):\n    top.append(int(input()))\nfor repeat in range(3):\n    bottom.append(int(input()))\nprint(sum(top))\nprint(sum(bottom))",
+  "hiddenTests": [
+    {
+      "input": "1\n1\n1\n2\n2\n2\n",
+      "output": "3\n6"
+    },
+    {
+      "input": "100\n0\n50\n25\n25\n25\n",
+      "output": "150\n75"
+    },
+    {
+      "input": "0\n0\n0\n0\n0\n0\n",
+      "output": "0\n0"
+    }
+  ]
+}

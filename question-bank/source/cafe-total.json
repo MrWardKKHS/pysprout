@@ -1,0 +1,51 @@
+{
+  "id": "cafe-total",
+  "version": 1,
+  "order": 51,
+  "title": "Café Total",
+  "category": "Numbers",
+  "story": "Three friends each order one drink. Find the total cost for the table.",
+  "input": "The three lines give the three drink prices in dollars, one price per line.",
+  "output": "Print the total cost with exactly two digits after the decimal point.",
+  "thingsToKnow": [
+    "Every price has at most two decimal places."
+  ],
+  "examples": [
+    {
+      "input": "3.50\n4.25\n2.00",
+      "output": "9.75",
+      "explanation": "The three prices add to nine dollars and seventy-five cents."
+    },
+    {
+      "input": "1.20\n1.20\n1.20",
+      "output": "3.60",
+      "explanation": "Three drinks at one dollar twenty cost three dollars sixty."
+    }
+  ],
+  "xp": 50,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "decimals",
+    "addition",
+    "formatting"
+  ],
+  "hint": "Read the three prices as decimal numbers. A formatted string can display the total with two decimal places.",
+  "solution": "first = float(input())\nsecond = float(input())\nthird = float(input())\nprint(f\"{first + second + third:.2f}\")",
+  "hiddenTests": [
+    {
+      "input": "0\n0\n0",
+      "output": "0.00"
+    },
+    {
+      "input": "10.99\n2.01\n7",
+      "output": "20.00"
+    },
+    {
+      "input": "0.10\n0.20\n0.30",
+      "output": "0.60"
+    }
+  ]
+}

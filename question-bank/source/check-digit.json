@@ -1,0 +1,52 @@
+{
+  "id": "check-digit",
+  "version": 1,
+  "order": 105,
+  "title": "Check Digit",
+  "category": "Number patterns",
+  "story": "A simple label printer adds one check digit: the final digit of the sum of three printed numbers.",
+  "input": "Three whole numbers, one per line.",
+  "output": "The check digit.",
+  "thingsToKnow": [
+    "Read one value at a time with input().",
+    "Use int() for whole numbers.",
+    "The remainder after division by 10 keeps only the final digit."
+  ],
+  "examples": [
+    {
+      "input": "12\n8\n5\n",
+      "output": "5",
+      "explanation": "The sum is 25, which ends in 5."
+    },
+    {
+      "input": "1\n2\n3\n",
+      "output": "6",
+      "explanation": "The sum is 6."
+    }
+  ],
+  "xp": 50,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "concepts": [
+    "modulo",
+    "addition"
+  ],
+  "hint": "Add all three numbers before taking the remainder.",
+  "solution": "first = int(input())\nsecond = int(input())\nthird = int(input())\nprint((first + second + third) % 10)",
+  "hiddenTests": [
+    {
+      "input": "9\n9\n9\n",
+      "output": "7"
+    },
+    {
+      "input": "10\n20\n30\n",
+      "output": "0"
+    },
+    {
+      "input": "99\n1\n1\n",
+      "output": "1"
+    }
+  ]
+}

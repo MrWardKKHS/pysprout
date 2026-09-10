@@ -1,0 +1,50 @@
+{
+  "id": "triangle-frame",
+  "version": 1,
+  "title": "Triangle Frame",
+  "category": "Choices",
+  "story": "Three sticks can form a triangle only when no stick is as long as, or longer than, the other two together.",
+  "input": "Three lines give the stick lengths, one length per line.",
+  "output": "Print YES if the sticks can form a triangle. Otherwise, print NO.",
+  "thingsToKnow": [
+    "All stick lengths are positive whole numbers."
+  ],
+  "examples": [
+    {
+      "input": "4\n5\n6",
+      "output": "YES",
+      "explanation": "Every pair of sticks is longer than the remaining stick."
+    },
+    {
+      "input": "2\n3\n5",
+      "output": "NO",
+      "explanation": "The two shorter sticks only equal the longest stick."
+    }
+  ],
+  "xp": 100,
+  "limits": {
+    "timeSeconds": 2,
+    "memoryMb": 64
+  },
+  "order": 31,
+  "concepts": [
+    "conditionals",
+    "triangle inequality"
+  ],
+  "hint": "The longest stick must be shorter than the other two added together.",
+  "solution": "first = int(input())\nsecond = int(input())\nthird = int(input())\nlongest = max(first, second, third)\nif first + second + third - longest > longest:\n    print(\"YES\")\nelse:\n    print(\"NO\")",
+  "hiddenTests": [
+    {
+      "input": "1\n1\n1\n",
+      "output": "YES"
+    },
+    {
+      "input": "10\n2\n3\n",
+      "output": "NO"
+    },
+    {
+      "input": "7\n4\n4\n",
+      "output": "YES"
+    }
+  ]
+}

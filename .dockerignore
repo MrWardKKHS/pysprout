@@ -1,0 +1,12 @@
+.git
+.next
+.vinext
+.wrangler
+dist
+node_modules
+outputs
+work
+__pycache__
+*.pyc
+*.tar.gz
+.env*
