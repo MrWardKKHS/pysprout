@@ -1,0 +1,42 @@
+title: Walking Pace
+category: Numbers
+xp: 75
+order: 55
+story: A walking app knows the distance travelled and the time taken. It displays the average kilometres travelled each hour.
+input: The first line gives the distance in kilometres. The second line gives the time in hours.
+output: Print the average speed with one digit after the decimal point.
+thingsToKnow:
+  - Both inputs are positive numbers.
+examples:
+  - input: |-
+      15
+      3
+    output: 5.0
+    explanation: Fifteen kilometres over three hours averages five kilometres per hour.
+  - input: |-
+      7
+      2
+    output: 3.5
+    explanation: Seven kilometres over two hours averages three and a half kilometres per hour.
+hiddenTests:
+  - input: |-
+      1
+      4
+    output: 0.2
+  - input: |-
+      100
+      2.5
+    output: 40.0
+  - input: |-
+      12.6
+      3
+    output: 4.2
+hint: Average speed is distance divided by time. Format the result to one decimal place.
+solution: |-
+  distance = float(input())
+  hours = float(input())
+  print(f"{distance / hours:.1f}")
+concepts:
+  - division
+  - decimals
+  - formatting

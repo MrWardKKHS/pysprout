@@ -1,0 +1,72 @@
+title: Bank Account
+category: Repetition
+xp: 125
+order: 211
+story: A savings account handles deposits and withdrawals. A withdrawal larger than the balance is declined and changes nothing.
+input: "The starting balance. Then commands: DEPOSIT or WITHDRAW, each followed on the next line by an amount. END is the final line."
+output: Print DECLINED for each refused withdrawal. Finally, print the balance.
+thingsToKnow:
+  - All amounts are whole dollars.
+  - Withdrawing the entire balance is allowed.
+examples:
+  - input: |-
+      50
+      WITHDRAW
+      20
+      DEPOSIT
+      5
+      END
+    output: 35
+    explanation: 50 minus 20 plus 5.
+  - input: |-
+      10
+      WITHDRAW
+      11
+      END
+    output: |-
+      DECLINED
+      10
+    explanation: The withdrawal is too large.
+hiddenTests:
+  - input: |-
+      0
+      END
+    output: 0
+  - input: |-
+      10
+      WITHDRAW
+      10
+      END
+    output: 0
+  - input: |-
+      5
+      WITHDRAW
+      6
+      DEPOSIT
+      1
+      WITHDRAW
+      6
+      END
+    output: |-
+      DECLINED
+      0
+hint: This is a loop that reads commands, with a choice inside it, and another choice inside that.
+solution: |-
+  balance = int(input())
+  command = input()
+  while command != "END":
+      amount = int(input())
+      if command == "DEPOSIT":
+          balance += amount
+      elif amount <= balance:
+          balance -= amount
+      else:
+          print("DECLINED")
+      command = input()
+  print(balance)
+concepts:
+  - while loop
+  - sentinel
+  - if
+  - elif
+  - accumulator

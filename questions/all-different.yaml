@@ -1,0 +1,56 @@
+title: All Different
+category: Choices
+xp: 100
+order: 167
+story: A game gives a bonus when all three dice show different numbers.
+input: Three dice values, one per line.
+output: Print BONUS if no two dice match. Otherwise, print TRY AGAIN.
+thingsToKnow:
+  - Each die shows a number from 1 to 6.
+examples:
+  - input: |-
+      1
+      4
+      6
+    output: BONUS
+    explanation: All three differ.
+  - input: |-
+      2
+      5
+      2
+    output: TRY AGAIN
+    explanation: The first and last dice match.
+hiddenTests:
+  - input: |-
+      3
+      3
+      1
+    output: TRY AGAIN
+  - input: |-
+      1
+      3
+      3
+    output: TRY AGAIN
+  - input: |-
+      6
+      6
+      6
+    output: TRY AGAIN
+  - input: |-
+      6
+      1
+      2
+    output: BONUS
+hint: List every pair of dice that could match.
+solution: |-
+  first = int(input())
+  second = int(input())
+  third = int(input())
+  if first != second and second != third and first != third:
+      print("BONUS")
+  else:
+      print("TRY AGAIN")
+concepts:
+  - not equal
+  - and
+  - conditionals

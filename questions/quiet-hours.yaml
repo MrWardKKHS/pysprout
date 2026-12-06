@@ -1,0 +1,37 @@
+title: Quiet Hours
+category: Choices
+xp: 75
+order: 212
+story: A music room is open from 9 until 17, including both of those hours. Outside those hours, it must stay quiet.
+input: One line gives the hour as a whole number from 0 to 23.
+output: Print QUIET if the hour is outside the open hours. Otherwise, print PLAY.
+thingsToKnow:
+  - Hours 9 and 17 are both open.
+examples:
+  - input: 8
+    output: QUIET
+    explanation: One hour too early.
+  - input: 17
+    output: PLAY
+    explanation: The final open hour.
+hiddenTests:
+  - input: 9
+    output: PLAY
+  - input: 18
+    output: QUIET
+  - input: 0
+    output: QUIET
+  - input: 12
+    output: PLAY
+hint: You may find it easier to describe when the room is open, then ask for the opposite.
+solution: |-
+  hour = int(input())
+  if not 9 <= hour <= 17:
+      print("QUIET")
+  else:
+      print("PLAY")
+concepts:
+  - not
+  - comparison
+  - chained comparisons
+  - boundary

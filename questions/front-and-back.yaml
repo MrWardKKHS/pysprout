@@ -1,0 +1,65 @@
+title: Front and Back of the Line
+category: Collections
+xp: 50
+order: 131
+story: A bus driver checks who is first in line and who is last before opening the doors.
+input: The number of people, then each name in line order, one per line.
+output: The first name on the first line and the last name on the second.
+thingsToKnow:
+  - There will be from 1 to 20 people.
+  - One person is both first and last.
+examples:
+  - input: |-
+      3
+      Ana
+      Ben
+      Cal
+    output: |-
+      Ana
+      Cal
+    explanation: Ana is at the front and Cal is at the back.
+  - input: |-
+      1
+      Solo
+    output: |-
+      Solo
+      Solo
+    explanation: The only person is at both ends.
+hiddenTests:
+  - input: |-
+      2
+      A
+      B
+    output: |-
+      A
+      B
+  - input: |-
+      5
+      Mo
+      Jo
+      Bo
+      To
+      No
+    output: |-
+      Mo
+      No
+  - input: |-
+      4
+      x
+      y
+      z
+      w
+    output: |-
+      x
+      w
+hint: A list can be read from either end without counting through it.
+solution: |-
+  count = int(input())
+  people = []
+  for repeat in range(count):
+      people.append(input())
+  print(people[0])
+  print(people[-1])
+concepts:
+  - lists
+  - indexing

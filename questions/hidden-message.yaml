@@ -1,0 +1,57 @@
+title: Hidden Message
+category: Collections
+xp: 75
+order: 201
+story: A puzzle hides a message in the first letters of a list of words. The answer is written in capitals.
+input: The number of words, then each word, one per line.
+output: The first letter of each word, joined together in uppercase.
+thingsToKnow:
+  - There will be from 1 to 30 words.
+  - Every word has at least one letter.
+examples:
+  - input: |-
+      3
+      cat
+      arm
+      Tea
+    output: CAT
+    explanation: The first letters spell cat.
+  - input: |-
+      1
+      yes
+    output: Y
+    explanation: One word gives one letter.
+hiddenTests:
+  - input: |-
+      2
+      hi
+      it
+    output: HI
+  - input: |-
+      4
+      Go
+      On
+      At
+      Leg
+    output: GOAL
+  - input: |-
+      3
+      z
+      Z
+      z
+    output: ZZZ
+hint: Collect the letters first, then think about how to tidy the result.
+solution: |-
+  count = int(input())
+  words = []
+  for repeat in range(count):
+      words.append(input())
+  letters = []
+  for word in words:
+      letters.append(word[0])
+  print("".join(letters).upper())
+concepts:
+  - lists
+  - strings
+  - indexing
+  - joining strings

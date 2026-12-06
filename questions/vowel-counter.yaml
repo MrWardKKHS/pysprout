@@ -1,0 +1,38 @@
+title: Vowel Counter
+category: Text
+xp: 75
+order: 13
+story: A word-game score depends on how many vowels appear in a word.
+input: One line contains a lowercase word.
+output: Print how many times a, e, i, o or u appears.
+thingsToKnow:
+  - The word uses lowercase letters only.
+examples:
+  - input: banana
+    output: 3
+    explanation: Banana contains three a letters.
+  - input: sprout
+    output: 2
+    explanation: Sprout contains o and u.
+hiddenTests:
+  - input: |
+      rhythm
+    output: 0
+  - input: |
+      education
+    output: 5
+  - input: |
+      aeiou
+    output: 5
+hint: For each letter, check whether it appears in the string aeiou, then increase a counter.
+solution: |-
+  word = input()
+  count = 0
+  for letter in word:
+      if letter in "aeiou":
+          count += 1
+  print(count)
+concepts:
+  - strings
+  - membership
+  - counting

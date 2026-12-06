@@ -1,0 +1,36 @@
+title: The Even Door
+category: Choices
+xp: 75
+order: 6
+story: A puzzle door opens only when its display shows an even number.
+input: One line gives the number on the display.
+output: Print OPEN if the number is even. Otherwise, print CLOSED.
+thingsToKnow:
+  - The display always shows a whole number.
+examples:
+  - input: 18
+    output: OPEN
+    explanation: Eighteen is even, so the door opens.
+  - input: 7
+    output: CLOSED
+    explanation: Seven is odd, so the door stays closed.
+hiddenTests:
+  - input: |
+      0
+    output: OPEN
+  - input: |
+      -3
+    output: CLOSED
+  - input: |
+      100
+    output: OPEN
+hint: An even number has a remainder of 0 when divided by 2.
+solution: |-
+  number = int(input())
+  if number % 2 == 0:
+      print("OPEN")
+  else:
+      print("CLOSED")
+concepts:
+  - conditionals
+  - remainder

@@ -1,0 +1,64 @@
+title: Honour Roll
+category: Collections
+xp: 100
+order: 151
+story: Only some of the scores from a test make it onto the honour roll, and they stay in the order they were marked.
+input: The minimum honour score, then the number of scores, then each score, one per line.
+output: The scores that reach the minimum, on one line separated by spaces. If none do, print NONE.
+thingsToKnow:
+  - There will be from 1 to 30 scores.
+  - A score equal to the minimum makes it.
+examples:
+  - input: |-
+      80
+      4
+      75
+      90
+      80
+      60
+    output: 90 80
+    explanation: Two scores reach 80.
+  - input: |-
+      50
+      2
+      10
+      20
+    output: NONE
+    explanation: Nobody reached the minimum.
+hiddenTests:
+  - input: |-
+      1
+      1
+      1
+    output: 1
+  - input: |-
+      100
+      1
+      99
+    output: NONE
+  - input: |-
+      5
+      3
+      7
+      5
+      6
+    output: 7 5 6
+hint: Build a second list as you look through the first.
+solution: |-
+  minimum = int(input())
+  count = int(input())
+  scores = []
+  for repeat in range(count):
+      scores.append(int(input()))
+  honours = []
+  for score in scores:
+      if score >= minimum:
+          honours.append(score)
+  if honours:
+      print(*honours)
+  else:
+      print("NONE")
+concepts:
+  - lists
+  - filtering
+  - conditionals

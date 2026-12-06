@@ -1,0 +1,66 @@
+title: Undo Button
+category: Collections
+xp: 100
+order: 140
+story: A drawing app remembers each stroke in order. Pressing undo takes away the most recent stroke.
+input: The number of strokes, then each stroke name, one per line. The final line gives how many times undo was pressed.
+output: The strokes that remain, oldest first, one per line. If none remain, print NOTHING.
+thingsToKnow:
+  - There will be from 1 to 20 strokes.
+  - Undo is pressed from 0 times up to the number of strokes.
+examples:
+  - input: |-
+      3
+      circle
+      line
+      square
+      1
+    output: |-
+      circle
+      line
+    explanation: The newest stroke, square, is undone.
+  - input: |-
+      2
+      dot
+      line
+      2
+    output: NOTHING
+    explanation: Both strokes are gone.
+hiddenTests:
+  - input: |-
+      1
+      x
+      0
+    output: x
+  - input: |-
+      1
+      x
+      1
+    output: NOTHING
+  - input: |-
+      4
+      a
+      b
+      c
+      d
+      3
+    output: a
+hint: Undo works from the end of the list, and it might happen several times.
+solution: |-
+  count = int(input())
+  strokes = []
+  for repeat in range(count):
+      strokes.append(input())
+  undos = int(input())
+  for repeat in range(undos):
+      strokes.pop()
+  if strokes:
+      for stroke in strokes:
+          print(stroke)
+  else:
+      print("NOTHING")
+concepts:
+  - lists
+  - removal
+  - for loop
+  - conditionals

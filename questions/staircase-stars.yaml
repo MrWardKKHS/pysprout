@@ -1,0 +1,54 @@
+title: Stage Lights
+category: Repetition
+xp: 75
+order: 35
+story: A stage display adds one star on each new row, creating a staircase of lights.
+input: One line gives the number of rows.
+output: Print the staircase. The first row has one star, the second has two, and each later row has one more.
+thingsToKnow:
+  - There will be from 1 to 20 rows.
+  - Use the * character with no spaces.
+examples:
+  - input: 4
+    output: |-
+      *
+      **
+      ***
+      ****
+    explanation: Each of the four rows adds one star.
+  - input: 2
+    output: |-
+      *
+      **
+    explanation: A two-row staircase ends with two stars.
+hiddenTests:
+  - input: |
+      1
+    output: "*"
+  - input: |
+      5
+    output: |-
+      *
+      **
+      ***
+      ****
+      *****
+  - input: |
+      8
+    output: |-
+      *
+      **
+      ***
+      ****
+      *****
+      ******
+      *******
+      ********
+hint: For each row number, print that many star characters. Strings can be multiplied by an integer.
+solution: |-
+  rows = int(input())
+  for row in range(1, rows + 1):
+      print("*" * row)
+concepts:
+  - loops
+  - string repetition

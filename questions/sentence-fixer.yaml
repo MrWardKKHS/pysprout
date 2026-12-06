@@ -1,0 +1,30 @@
+title: Sentence Fixer
+category: Text
+xp: 50
+order: 186
+story: "A grammar tool fixes careless capitals: only the first letter of a sentence should be a capital."
+input: One line of text starting with a letter.
+output: The text with its first letter in uppercase and every other letter in lowercase.
+thingsToKnow:
+  - Digits, spaces and punctuation stay the same.
+examples:
+  - input: hELLO tHERE.
+    output: Hello there.
+    explanation: Only the first letter ends up a capital.
+  - input: GO NOW!
+    output: Go now!
+    explanation: All the rest become lowercase.
+hiddenTests:
+  - input: a
+    output: A
+  - input: B
+    output: B
+  - input: aB cD 2
+    output: Ab cd 2
+hint: Think of the first letter and the rest as two separate jobs. Strings may also have a tool that does both.
+solution: |-
+  sentence = input()
+  print(sentence.capitalize())
+concepts:
+  - strings
+  - case conversion

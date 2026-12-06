@@ -6,6 +6,7 @@ This repo is an attempt to see if vibecoding can meaningfully produce educationa
 
 Hours spent so far: 5.15
 Daily token use so far: 151%
+Claude Code (Opus 5.5) on the Pyodide judge, cleanup and question review: about 1.7 hours of runtime, 642k tokens written or newly read, plus 16.4M re-read from cache, not counting two review subagents.
 
 Below is all the robot's. 
 
@@ -13,192 +14,107 @@ Below is all the robot's.
 
 ## What PySprout is
 
-PySprout Arena is a local-first Python competition-practice app for beginners. A
-student reads a short problem, writes a complete Python program that accepts
-input and prints output, runs it against visible examples, and submits it to a
-judge containing additional hidden tests.
+PySprout Arena is a Python competition-practice site for beginners. A student reads
+a short problem, writes a complete Python program that reads input and prints
+output, runs it against visible examples, and submits it against hidden tests.
 
-The app currently includes 130 questions across numbers, choices, repetition,
-text, collections, grids and number patterns. The emphasis is copious practice
-of basic programming ideas rather than teaching Python syntax directly.
+There are 225 questions across numbers, choices, repetition, text, collections,
+grids and number patterns. The emphasis is copious practice of basic programming
+ideas rather than teaching Python syntax directly.
 
-The student interface includes:
+It is a static website. Student code runs in the student's own browser through
+[Pyodide](https://pyodide.org), so there is no server to run or secure.
 
-- A blank Python editor with line numbers and keyboard indentation
+Students get:
+
+- A Python editor with line numbers and keyboard indentation
 - Separate **Run examples** and **Submit** actions
-- Beginner-friendly runtime error messages
-- At least two explained visible examples for every question
-- Hidden judge tests and finite execution limits
-- A searchable question library with available, completed and all-question views
+- Beginner-friendly error messages
+- A searchable question library
 - Saved code drafts for every question
 - Hint and solution unlocks that reduce the points available
 - Daily XP, streaks, recent completions and a completion celebration
+- A small report button on each question that opens a pre-filled GitHub issue
 
-## Run on a local network
+## Run it
 
-Requirements:
+Requirements: Node.js 22.13 or newer.
 
-- Node.js 22.13 or newer
-- Python 3
-
-Install the dependencies and start all three local services:
-
-```powershell
+```sh
 npm install
-npm run dev:lan
+npm run dev
 ```
 
-Open `http://localhost:3000` on the host computer. Student devices on the same
-network can use `http://HOST-IP:3000`. If Windows Firewall asks, allow access only
-on private networks.
-
-This starts:
-
-- The PySprout web app on port `3000`
-- The Python judge on port `8789`
-- The localhost-only Question Workshop service on port `8790`
-
-Student browsers communicate with the judge through the web app at
-`/api/judge`. They do not need direct access to port `8789`.
-
-## Question Workshop
-
-Open `http://localhost:3000/workshop` on the host computer after starting
-PySprout with `npm run dev:lan`.
-
-The workshop can create, validate, edit, duplicate and delete questions. It runs
-each reference solution against all of its tests before saving and rebuilds the
-runtime question bank after a successful change. Its writing form follows the
-rules in `QUESTION_WRITING_GUIDE.md`.
-
-The authoring service listens only on the host computer. It is intentionally not
-included in the Docker deployment and cannot be used from student devices.
-
-## How questions are stored
-
-Each editable question is a separate JSON file in `question-bank/source/`. The
-source record contains the public wording and examples together with private
-concept labels, hints, the reference solution and hidden tests.
-
-The source files generate two runtime files:
-
-- `question-bank/questions.json` contains only information sent to students
-- `question-bank/private.json` contains hints, solutions and judge tests
-
-Do not edit either generated runtime file directly. After changing source files,
-run:
-
-```powershell
-npm run questions:validate
-npm run questions:build
-```
-
-`question-bank/question.schema.json` describes the complete source-question
-shape. `QUESTION_WRITING_GUIDE.md` contains the content and difficulty rules.
-
-## What the judge does
-
-This is a deliberately restricted beginner-Python runner, not an interactive
-Python REPL. For every test case, the judge starts a fresh isolated Python
-process and supplies the test input through standard input.
-
-It currently applies:
-
-- A 2-second wall-clock limit per test case
-- A 64 MB memory limit
-- A 64 KB output limit
-- A 20 KB submission limit
-- A maximum of four submissions being judged concurrently
-- A limited set of beginner-appropriate Python built-ins
-- No normal Python imports
-- Audit-hook blocking for file, process, operating-system and network operations
-- Hidden-test output and error suppression
-
-Windows monitors the child process working set. Linux additionally applies
-operating-system CPU, address-space and output-file limits. The Docker setup adds
-a non-root user, read-only filesystem, blocked outbound networking, dropped Linux
-capabilities, and container-wide process and memory limits.
-
-These are useful layers for a trusted classroom network. They are not a strong
-enough security boundary for arbitrary hostile users on the public internet.
-
-## Student progress and privacy
-
-Student state is stored only in that browser's local storage. It includes:
-
-- Completed question IDs and completion dates
-- XP penalties from unlocking help
-- The latest code draft for every opened question
-
-XP, the daily goal, streaks and recent completions are calculated from that local
-state. Clearing the browser's site data resets the student's progress. Progress
-does not follow a student between devices and there is currently no login,
-central database or teacher results dashboard.
-
-The public question feed omits internal concept labels, hints, solutions, hidden
-test inputs, expected hidden outputs and hidden-test diagnostics. However, the
-unlock and XP system is motivational rather than tamper-proof because progress
-is browser-controlled.
-
-## Checks before committing or deploying
-
-Run the complete check with:
-
-```powershell
-npm run deploy:check
-```
-
-It:
-
-1. Validates all source questions.
-2. Runs every reference solution against every visible and hidden test.
-3. Checks the application source.
-4. Regenerates the runtime question bank.
-5. Creates a production build.
-
-At the time of this update, that covers 130 questions and 658 judge tests.
-
-Useful individual commands are:
+Open `http://localhost:5173`. The dev server also listens on your network address,
+so other devices on the same network can use it.
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev:lan` | Run the app, judge and Question Workshop for development |
-| `npm run workshop` | Run only the localhost authoring service |
-| `npm run questions:validate` | Validate all source questions |
-| `npm run questions:build` | Regenerate the public and private runtime banks |
-| `npm run judge:check` | Run every reference solution against every test |
-| `npm run lint` | Check the application and project scripts |
-| `npm run build` | Regenerate the question bank and build the web app |
-| `npm start` | Run a completed production build and its local judge |
+| `npm run dev` | Run the site for development |
+| `npm run questions` | Validate the questions and rebuild the browser files |
+| `npm run check` | Run everything below, as the deployment does |
+| `npm run build` | Write the site to `dist` |
+| `npm start` | Serve `dist` on port 3000, including to a school network |
+| `npm run lint` | Check the code |
 
-## Deploy with Docker
+`npm run check` validates every question, runs every reference solution against
+every test in Pyodide (1,164 tests at the time of writing), tests the judge against
+hostile programs, then lints, type-checks and builds.
 
-The simplest repeatable deployment for a trusted local network is Docker:
+## Deploy
 
-```powershell
-docker compose up --build -d
-```
+Pushing to `master` deploys to GitHub Pages through
+`.github/workflows/deploy.yml`, once the repository's **Settings > Pages > Source**
+is set to **GitHub Actions**. Pull requests run the same checks through
+`.github/workflows/check.yml`, so problems show up before merging.
 
-This builds and runs the web app and judge together on port `3000`. Set the
-`PYSPROUT_PORT` environment variable before starting if the host must use a
-different port.
+`dist` is also a complete site that can be uploaded to any static host, in any
+folder. It works over plain HTTP, so it can be served on a school network.
 
-Stop it with:
+Students download about 13 MB on their first visit, less where the host compresses
+files. The browser then caches it.
 
-```powershell
-docker compose down
-```
+## Add or change questions
 
-More detail is in `DEPLOYMENT.md`.
+Each question is one readable YAML file in `questions/`. See
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Deployment boundary
+## How the judge works
 
-The web application can be deployed separately only when
-`PYSPROUT_JUDGE_URL` points to a reachable judge service. A normal static or
-Cloudflare web deployment cannot run the local Python judge by itself.
+Everything in a student's browser can be changed by that student, so the judge is
+built so that a forged "correct" needs the correct answers, not just a changed
+variable.
 
-Do not expose the current combined deployment directly to the public internet.
-A public version needs authentication, rate limiting, abuse monitoring and a
-dedicated sandbox such as disposable containers or microVMs for untrusted code.
-It would also need a deliberate privacy design before collecting identifiable
-student records.
+| Rule | How it is enforced |
+| --- | --- |
+| Correct answers | The browser holds salted SHA-256 digests of hidden outputs, never the outputs. The page compares digests itself, and student code runs in a separate worker that never sees them. |
+| Hidden tests | Inputs reach the worker one at a time. Output is not shown, and errors give only their type, so `raise ValueError(input())` reveals nothing. |
+| Time limit | 2 seconds per test by default. The page, not the worker, measures time and terminates the whole worker at the limit, so no Python code can catch or delay it. The first example to hit the limit ends the run. |
+| Memory limit | 64 MB by default. The worker refuses WebAssembly heap growth beyond the limit, which makes Python raise `MemoryError`. Catching that error does not avoid the verdict. |
+| Output limit | 64 KB. |
+| Sandbox | A short list of built-ins and no imports. A source check also rejects `__dunder__` attributes and routes to interpreter frames, and an audit hook blocks file, network and process operations. |
+| Saved progress | A completion counts only with a proof derived from the correct output of every test, checked against a commitment in the question feed. Editing local storage cannot produce one, and saved XP is capped at what the question can award. |
+
+Measured against a fresh interpreter, a program can always use 64 MB and is refused
+at around 76 MB at the latest. WebAssembly is 32-bit, so Python objects are about
+half their 64-bit size and the limit holds more values than it would on a server.
+Time is measured on the student's own device.
+
+### What this does not stop
+
+This is resilient enough for a learning tool, not tamper-proof. Anyone able to do
+the following is past the point where this site is useful to them:
+
+- Hidden inputs and solutions are in the browser, sealed with a key that ships with
+  the site, and in plain text in this repository.
+- Short answers such as `YES` can be guessed against their digest with a script.
+- Proofs can be copied, and XP penalties for opening help live in local storage.
+
+Treat XP and completions as motivation, not as assessment results.
+
+## Student progress and privacy
+
+Progress is stored only in that browser's local storage: completions and their
+proofs, dates, XP and the latest code draft for every question. Clearing the
+browser's site data resets it, and it does not follow a student between devices.
+There are no accounts, no central database and no teacher dashboard.

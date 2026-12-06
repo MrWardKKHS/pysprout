@@ -1,0 +1,58 @@
+title: Tallest Player
+category: Repetition
+xp: 100
+order: 37
+story: A coach measures every player and wants to know the tallest height.
+input: The first line gives how many heights follow. Each remaining line gives one height in centimetres.
+output: Print the tallest height.
+thingsToKnow:
+  - There will be from 1 to 30 heights.
+  - Every height is a positive whole number.
+examples:
+  - input: |-
+      4
+      151
+      168
+      160
+      155
+    output: 168
+    explanation: One hundred and sixty-eight centimetres is the tallest.
+  - input: |-
+      3
+      142
+      142
+      139
+    output: 142
+    explanation: The tallest height can occur more than once.
+hiddenTests:
+  - input: |
+      1
+      190
+    output: 190
+  - input: |
+      5
+      100
+      101
+      102
+      103
+      104
+    output: 104
+  - input: |
+      4
+      200
+      180
+      170
+      160
+    output: 200
+hint: As you read each height, what do you need to remember from the ones before it?
+solution: |-
+  height_count = int(input())
+  tallest = 0
+  for repeat in range(height_count):
+      height = int(input())
+      if height > tallest:
+          tallest = height
+  print(tallest)
+concepts:
+  - loops
+  - running maximum

@@ -1,0 +1,17 @@
+title: Hello, Sprout!
+category: Text
+xp: 50
+order: 0
+story: Every new programmer starts by making the computer say something. Make this one greet you.
+input: There is no input.
+output: "Print exactly: Hello, Sprout!"
+thingsToKnow:
+  - Copy the capital letters and punctuation exactly.
+examples:
+  - input:
+    output: Hello, Sprout!
+    explanation: The program reads nothing and prints the greeting.
+hint: The program only needs one line.
+solution: print("Hello, Sprout!")
+concepts:
+  - output

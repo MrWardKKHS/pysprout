@@ -1,0 +1,37 @@
+title: Mirror Word
+category: Text
+xp: 75
+order: 14
+story: A mirror word reads the same from left to right and right to left.
+input: One line contains a lowercase word.
+output: Print YES if it is a mirror word. Otherwise, print NO.
+thingsToKnow:
+  - The word contains no spaces.
+examples:
+  - input: level
+    output: YES
+    explanation: Level is unchanged when read backwards.
+  - input: python
+    output: NO
+    explanation: Python reads differently backwards.
+hiddenTests:
+  - input: |
+      a
+    output: YES
+  - input: |
+      abba
+    output: YES
+  - input: |
+      robot
+    output: NO
+hint: "A slice can make a reversed copy: word[::-1]. Compare that with the original word."
+solution: |-
+  word = input()
+  if word == word[::-1]:
+      print("YES")
+  else:
+      print("NO")
+concepts:
+  - strings
+  - slicing
+  - comparison

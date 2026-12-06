@@ -1,0 +1,69 @@
+title: Front of the Line
+category: Collections
+xp: 75
+order: 234
+story: A concert line has already formed when the guest of honour arrives and is taken straight to the front.
+input: The number of people, then each name in line order, one per line. The final line gives the guest's name.
+output: The updated order of people, one name per line.
+thingsToKnow:
+  - There will be from 1 to 20 people.
+  - Someone in the line may have the same name as the guest, but they are different people.
+examples:
+  - input: |-
+      2
+      Mia
+      Leo
+      Ari
+    output: |-
+      Ari
+      Mia
+      Leo
+    explanation: Ari goes in front of everyone.
+  - input: |-
+      1
+      Sam
+      Jo
+    output: |-
+      Jo
+      Sam
+    explanation: One person moves back.
+hiddenTests:
+  - input: |-
+      1
+      A
+      A
+    output: |-
+      A
+      A
+  - input: |-
+      3
+      X
+      Y
+      Z
+      W
+    output: |-
+      W
+      X
+      Y
+      Z
+  - input: |-
+      2
+      b
+      a
+      c
+    output: |-
+      c
+      b
+      a
+hint: Nobody leaves, so everyone already in line has to shift along.
+solution: |-
+  count = int(input())
+  line = []
+  for repeat in range(count):
+      line.append(input())
+  line.insert(0, input())
+  for person in line:
+      print(person)
+concepts:
+  - lists
+  - insertion

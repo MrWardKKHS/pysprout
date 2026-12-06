@@ -1,0 +1,50 @@
+title: Forest Survey
+category: Grids
+xp: 125
+order: 48
+story: A tiny map uses T for a tree and a dot for empty ground. Count all trees on the map.
+input: Three lines give the three rows of the map.
+output: Print the total number of T characters.
+thingsToKnow:
+  - Every row contains exactly five characters.
+examples:
+  - input: |-
+      T..T.
+      .T...
+      TT...
+    output: 5
+    explanation: The three rows contain two, one and two trees.
+  - input: |-
+      .....
+      .....
+      ....T
+    output: 1
+    explanation: Only the final map position contains a tree.
+hiddenTests:
+  - input: |
+      .....
+      .....
+      .....
+    output: 0
+  - input: |
+      TTTTT
+      TTTTT
+      TTTTT
+    output: 15
+  - input: |
+      T.T.T
+      .T.T.
+      T.T.T
+    output: 8
+hint: Read each map row and count its T characters. Add the three row counts together.
+solution: |-
+  trees = 0
+  for row_number in range(3):
+      row = input()
+      for place in row:
+          if place == "T":
+              trees += 1
+  print(trees)
+concepts:
+  - 2D data
+  - nested traversal

@@ -1,0 +1,70 @@
+title: Before and After
+category: Collections
+xp: 75
+order: 236
+story: A coach wants to see scores in the order they were recorded and in order from smallest to largest, one after the other.
+input: The number of scores, then each score, one per line.
+output: The scores as recorded on the first line, then from smallest to largest on the second, separated by spaces.
+thingsToKnow:
+  - There will be from 1 to 30 scores.
+  - Scores are whole numbers.
+examples:
+  - input: |-
+      3
+      9
+      2
+      5
+    output: |-
+      9 2 5
+      2 5 9
+    explanation: The original order is kept for the first line.
+  - input: |-
+      1
+      4
+    output: |-
+      4
+      4
+    explanation: One score is the same either way.
+hiddenTests:
+  - input: |-
+      2
+      1
+      2
+    output: |-
+      1 2
+      1 2
+  - input: |-
+      2
+      2
+      1
+    output: |-
+      2 1
+      1 2
+  - input: |-
+      4
+      3
+      3
+      1
+      2
+    output: |-
+      3 3 1 2
+      1 2 3 3
+  - input: |-
+      3
+      10
+      9
+      100
+    output: |-
+      10 9 100
+      9 10 100
+hint: Some ways of sorting change the original list and some do not.
+solution: |-
+  count = int(input())
+  scores = []
+  for repeat in range(count):
+      scores.append(int(input()))
+  print(*scores)
+  print(*sorted(scores))
+concepts:
+  - lists
+  - sorting

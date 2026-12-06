@@ -1,0 +1,81 @@
+title: Till Receipt
+category: Collections
+xp: 150
+order: 212
+story: A school fair till knows the price of everything on its menu. Each customer gives their order, and the till adds it up.
+input: "The number of menu items. Each item then uses two lines: a name, then a price. After the menu, each line gives one ordered item. END is the final line."
+output: The total price with exactly two digits after the decimal point.
+thingsToKnow:
+  - Every ordered item is on the menu.
+  - An order can be empty.
+  - The same item can be ordered more than once.
+examples:
+  - input: |-
+      2
+      tea
+      2.50
+      bun
+      1.25
+      tea
+      bun
+      tea
+      END
+    output: 6.25
+    explanation: Two teas and one bun.
+  - input: |-
+      1
+      tea
+      3
+      END
+    output: 0.00
+    explanation: Nothing was ordered.
+hiddenTests:
+  - input: |-
+      1
+      a
+      1
+      a
+      a
+      a
+      END
+    output: 3.00
+  - input: |-
+      3
+      x
+      0.10
+      y
+      0.20
+      z
+      0.30
+      z
+      END
+    output: 0.30
+  - input: |-
+      2
+      b
+      5
+      c
+      5
+      c
+      b
+      END
+    output: 10.00
+hint: Prices need to be looked up by name, and something other than a list suits that well.
+solution: |-
+  count = int(input())
+  prices = {}
+  for repeat in range(count):
+      name = input()
+      prices[name] = float(input())
+  total = 0
+  item = input()
+  while item != "END":
+      total += prices[item]
+      item = input()
+  print(f"{total:.2f}")
+concepts:
+  - dictionaries
+  - lookup
+  - while loop
+  - sentinel
+  - formatting

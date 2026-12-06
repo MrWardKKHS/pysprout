@@ -1,0 +1,43 @@
+title: Warmest Reading
+category: Choices
+xp: 75
+order: 5
+story: Two temperatures were recorded during the day. The weather station needs the warmer reading.
+input: The first line gives the morning temperature. The second line gives the afternoon temperature.
+output: Print the warmer temperature.
+thingsToKnow:
+  - Temperatures can be below zero.
+  - The two readings will be different.
+examples:
+  - input: |-
+      8
+      14
+    output: 14
+    explanation: Fourteen degrees is warmer than eight.
+  - input: |-
+      -3
+      2
+    output: 2
+    explanation: Two degrees is warmer than minus three.
+hiddenTests:
+  - input: |
+      20
+      -5
+    output: 20
+  - input: |
+      -8
+      -3
+    output: -3
+  - input: |
+      100
+      99
+    output: 100
+hint: Compare the two readings. Python's max function can also choose the larger value.
+solution: |-
+  morning = int(input())
+  afternoon = int(input())
+  print(max(morning, afternoon))
+concepts:
+  - input
+  - integers
+  - comparison

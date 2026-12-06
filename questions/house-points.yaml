@@ -1,0 +1,81 @@
+title: House Points
+category: Collections
+xp: 100
+order: 229
+story: At the end of term, a school adds up the points earned by every house and announces the winning house.
+input: "The number of houses. Each house uses two lines: a name, then its points."
+output: The total points across all houses on the first line, and the name of the winning house on the second.
+thingsToKnow:
+  - There will be from 1 to 10 houses.
+  - Every house name is different.
+  - One house always has the most points.
+examples:
+  - input: |-
+      3
+      Kauri
+      40
+      Rimu
+      65
+      Totara
+      50
+    output: |-
+      155
+      Rimu
+    explanation: The houses total 155, and Rimu has the most.
+  - input: |-
+      1
+      Nikau
+      7
+    output: |-
+      7
+      Nikau
+    explanation: With one house, it wins.
+hiddenTests:
+  - input: |-
+      2
+      a
+      0
+      b
+      1
+    output: |-
+      1
+      b
+  - input: |-
+      2
+      x
+      9
+      y
+      1
+    output: |-
+      10
+      x
+  - input: |-
+      4
+      p
+      3
+      q
+      8
+      r
+      9
+      s
+      1
+    output: |-
+      21
+      r
+hint: The total only needs the numbers. The winner needs each number and the name that goes with it.
+solution: |-
+  count = int(input())
+  points = {}
+  for repeat in range(count):
+      house = input()
+      points[house] = int(input())
+  best = max(points.values())
+  for house, score in points.items():
+      if score == best:
+          winner = house
+  print(sum(points.values()))
+  print(winner)
+concepts:
+  - dictionaries
+  - maximum
+  - accumulator

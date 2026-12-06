@@ -1,10 +1,8 @@
 # Project instructions
 
 Before adding, reviewing, generating, or editing PySprout questions, read
-`QUESTION_WRITING_GUIDE.md` in full and follow it. Edit individual files in
-`question-bank/source/`, then regenerate the public and private runtime files.
-Never edit `question-bank/questions.json` or `question-bank/private.json`
-directly.
+`QUESTION_WRITING_GUIDE.md` in full and follow it. Each question is one file in
+`questions/`. Run `npm run check` after changing them.
 
-The repository README is user-owned. Never edit, reformat, regenerate, or
-overwrite `README.md`.
+Update `README.md` with your changes, and include your current runtime and token
+use.

@@ -1,0 +1,48 @@
+title: Café Total
+category: Numbers
+xp: 50
+order: 51
+story: Three friends each order one drink. Find the total cost for the table.
+input: The three lines give the three drink prices in dollars, one price per line.
+output: Print the total cost with exactly two digits after the decimal point.
+thingsToKnow:
+  - Every price has at most two decimal places.
+examples:
+  - input: |-
+      3.50
+      4.25
+      2.00
+    output: 9.75
+    explanation: The three prices add to nine dollars and seventy-five cents.
+  - input: |-
+      1.20
+      1.20
+      1.20
+    output: 3.60
+    explanation: Three drinks at one dollar twenty cost three dollars sixty.
+hiddenTests:
+  - input: |-
+      0
+      0
+      0
+    output: 0.00
+  - input: |-
+      10.99
+      2.01
+      7
+    output: 20.00
+  - input: |-
+      0.10
+      0.20
+      0.30
+    output: 0.60
+hint: Read the three prices as decimal numbers. A formatted string can display the total with two decimal places.
+solution: |-
+  first = float(input())
+  second = float(input())
+  third = float(input())
+  print(f"{first + second + third:.2f}")
+concepts:
+  - decimals
+  - addition
+  - formatting

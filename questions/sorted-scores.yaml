@@ -1,0 +1,70 @@
+title: Scoreboard Order
+category: Collections
+xp: 75
+order: 16
+story: A scoreboard must display scores from smallest to largest.
+input: The first line gives how many scores follow. Each remaining line contains one score.
+output: Print the scores from smallest to largest on one line, separated by spaces.
+thingsToKnow:
+  - There will be from 1 to 20 scores.
+  - Scores may be repeated.
+examples:
+  - input: |-
+      5
+      8
+      3
+      9
+      3
+      6
+    output: 3 3 6 8 9
+    explanation: The five scores have been placed in increasing order.
+  - input: |-
+      3
+      10
+      2
+      7
+    output: 2 7 10
+    explanation: Two is smallest and ten is largest.
+hiddenTests:
+  - input: |
+      1
+      5
+    output: 5
+  - input: |
+      4
+      -1
+      8
+      0
+      -1
+    output: |-
+      -1
+      -1
+      0
+      8
+  - input: |
+      6
+      9
+      8
+      7
+      6
+      5
+      4
+    output: |-
+      4
+      5
+      6
+      7
+      8
+      9
+hint: Store each score in a list, sort the list, then print each score in the sorted list.
+solution: |-
+  score_count = int(input())
+  scores = []
+  for repeat in range(score_count):
+      scores.append(int(input()))
+  scores.sort()
+  print(*scores)
+concepts:
+  - lists
+  - sorting
+  - loops

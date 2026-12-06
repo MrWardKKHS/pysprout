@@ -1,0 +1,50 @@
+title: Team Initials
+category: Text
+xp: 75
+order: 70
+story: A three-person team makes its badge from the first letter of each member's name.
+input: The three lines give the three names, one name per line.
+output: Print the three first letters together in uppercase.
+thingsToKnow:
+  - Every name contains at least one letter.
+examples:
+  - input: |-
+      mia
+      Leo
+      aria
+    output: MLA
+    explanation: The first letters are changed to capitals and joined.
+  - input: |-
+      Sam
+      jo
+      KIM
+    output: SJK
+    explanation: Existing letter case does not affect the badge.
+hiddenTests:
+  - input: |-
+      a
+      b
+      c
+    output: ABC
+  - input: |-
+      Zoe
+      Yan
+      Xiu
+    output: ZYX
+  - input: |-
+      one
+      Two
+      three
+    output: OTT
+hint: Store the three names together. Visit each name, take its first character, and add the uppercase character to the badge.
+solution: |-
+  names = (input(), input(), input())
+  badge = ""
+  for name in names:
+      badge += name[0].upper()
+  print(badge)
+concepts:
+  - tuples
+  - loops
+  - indexing
+  - case conversion

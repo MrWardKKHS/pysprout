@@ -1,0 +1,53 @@
+title: Saving for Headphones
+category: Repetition
+xp: 100
+order: 38
+story: Ari starts with some savings and adds the same amount each week. Find when the savings first reach the headphone price.
+input: The first line gives the starting savings. The second line gives the amount added each week. The third line gives the headphone price.
+output: Print the number of weeks needed.
+thingsToKnow:
+  - The weekly amount is positive.
+  - The starting savings may already be enough.
+examples:
+  - input: |-
+      20
+      15
+      65
+    output: 3
+    explanation: After three weeks the savings reach sixty-five dollars.
+  - input: |-
+      80
+      10
+      70
+    output: 0
+    explanation: Ari already has enough, so no weeks are needed.
+hiddenTests:
+  - input: |
+      0
+      1
+      5
+    output: 5
+  - input: |
+      49
+      10
+      50
+    output: 1
+  - input: |
+      10
+      30
+      100
+    output: 3
+hint: While the savings are below the price, add one week's money and count that week.
+solution: |-
+  savings = int(input())
+  weekly = int(input())
+  price = int(input())
+  weeks = 0
+  while savings < price:
+      savings += weekly
+      weeks += 1
+  print(weeks)
+concepts:
+  - while loops
+  - simulation
+  - counter

@@ -1,0 +1,40 @@
+title: Sealed Boxes
+category: Number patterns
+xp: 75
+order: 102
+story: A warehouse can seal an order immediately only when the item count fills boxes of ten exactly.
+input: The whole-number item count.
+output: READY if no items are left over, otherwise LOOSE.
+thingsToKnow:
+  - The item count is a whole number from 0 to 10,000.
+  - A box must contain exactly ten items.
+examples:
+  - input: |
+      40
+    output: READY
+    explanation: Four boxes are filled exactly.
+  - input: |
+      43
+    output: LOOSE
+    explanation: Three items are left loose.
+hiddenTests:
+  - input: |
+      0
+    output: READY
+  - input: |
+      100
+    output: READY
+  - input: |
+      9
+    output: LOOSE
+hint: A multiple of 10 has remainder zero.
+solution: |-
+  items = int(input())
+  if items % 10 == 0:
+      print("READY")
+  else:
+      print("LOOSE")
+concepts:
+  - modulo
+  - equality
+  - conditionals

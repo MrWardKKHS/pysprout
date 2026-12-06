@@ -21,6 +21,16 @@ Use:
 - string indexing, slicing, traversal and simple transformations
 - lists, tuples, dictionaries and sets
 - sorting, searching, counting, min/max, frequencies and simple common patterns
+- common string methods, such as strip, split, join, find, startswith, endswith,
+  replace, count, upper, lower, title and isdigit
+- common list operations: indexing, slicing, append, insert, pop, remove, del,
+  extend, sort, sorted, reverse, index and count
+- common dictionary operations: looking up, adding, deleting, in, get, keys, values
+  and items
+- prefer what a beginner would commonly need over less common or niche methods
+- comparison and logical operators, including not, parentheses and chained
+  comparisons
+- questions that combine two or three of these ideas
 - digit arithmetic, divisibility, factors, primes and simple number reasoning
 - carefully introduced 2D data and simple coordinate or geometry problems
 - finite time and memory awareness where it arises naturally
@@ -37,8 +47,10 @@ through solving rather than having dedicated theory questions.
 1. Give every problem a small story, purpose, or situation. Keep it concrete and
    brief; do not merely instruct the student what Python to write.
 2. State input and output separately and unambiguously.
-3. Put every input value on its own line. Never require multiple values from one
-   line or require `.split()`.
+3. Put every input value on its own line. Do not make students pull several
+   values off one line when each could have had its own, as that adds load that
+   does not help beginners. A single piece of text, such as a sentence, date or
+   email address, is one value, and a solution may use `.split()` to work with it.
 4. Avoid pronumerals and abstract mathematical wording such as “from 1 to n”.
    Say “from 1 to the final locker number” or similarly concrete language.
 5. Give at least two genuinely different visible examples. Include a short,
@@ -59,7 +71,9 @@ through solving rather than having dedicated theory questions.
 - Question order is an internal authoring aid, not a visible course sequence.
 - Build several routine variations of foundational concepts before relying on
   them in mixed questions. The lower end of the bank should contain the most
-  repetition.
+  repetition. Repetition means practising a concept several times in different
+  situations. It does not mean questions about repeated text or about how many
+  times something occurs.
 - Revisit familiar concepts in different stories and combinations so practice
   can be spaced and interleaved without repeating an identical answer.
 - Use base XP bands of 50, 75, 100, 125, or 150 to reflect expected effort.
@@ -76,6 +90,11 @@ through solving rather than having dedicated theory questions.
 - Solutions should be short, readable beginner Python with descriptive names.
 - Do not use functions merely to demonstrate functions.
 - Each problem needs at least two visible tests and at least three hidden tests.
+  A program that reads no input has only one possible run, so it needs just one
+  visible test and no hidden tests.
+- Hidden tests must not all expect the same answer, and they may expect no output.
+- Output whitespace is ignored when judging, so a question cannot test exact
+  spacing.
 - Tests are anonymous. Never add revealing test names.
 - Include boundaries, zero where allowed, repeated values, ordering changes,
   and other plausible mistakes.
@@ -85,12 +104,11 @@ through solving rather than having dedicated theory questions.
 
 ## Data locations and checks
 
-- Editable source: one complete file per question in `question-bank/source/`
-- Agent-readable structure: `question-bank/question.schema.json`
-- Generated public feed: `question-bank/questions.json`
-- Generated private judging data: `question-bank/private.json`
-- Never edit either generated file directly.
-- Use the local Question Workshop for normal create, edit, duplicate, and delete
-  work. Agents may create source files directly when they follow this guide.
-- Run `npm run questions:validate`, `npm run questions:build`, every reference
-  solution against every test, and the application build after editing the bank.
+- Editable source: one YAML file per question in `questions/`, named after its ID
+- `CONTRIBUTING.md` describes the file format and how to add a question.
+- `public/bank/` is generated and not committed. Never edit it directly.
+- Changing a test's output, or adding, removing or reordering tests, makes
+  students solve that question again, because their saved completion no longer
+  matches. Rewording a question does not.
+- Run `npm run check` after editing the bank. It validates every question and runs
+  every reference solution against every test.

@@ -1,0 +1,55 @@
+title: Movie Rating
+category: Choices
+xp: 100
+order: 174
+story: A cinema admits anyone 15 or older to a film. Students aged 12 to 14 are admitted only with an adult. Younger children are not admitted.
+input: The age, then YES or NO for whether an adult is with them, one per line.
+output: Print ADMIT or REFUSE.
+thingsToKnow:
+  - The age is a whole number.
+  - The adult answer is exactly YES or NO.
+examples:
+  - input: |-
+      15
+      NO
+    output: ADMIT
+    explanation: Old enough alone.
+  - input: |-
+      13
+      NO
+    output: REFUSE
+    explanation: Needs an adult.
+hiddenTests:
+  - input: |-
+      13
+      YES
+    output: ADMIT
+  - input: |-
+      12
+      YES
+    output: ADMIT
+  - input: |-
+      11
+      YES
+    output: REFUSE
+  - input: |-
+      14
+      NO
+    output: REFUSE
+  - input: |-
+      40
+      YES
+    output: ADMIT
+hint: There are two different ways to be admitted.
+solution: |-
+  age = int(input())
+  adult = input()
+  if age >= 15 or (age >= 12 and adult == "YES"):
+      print("ADMIT")
+  else:
+      print("REFUSE")
+concepts:
+  - and
+  - or
+  - boolean logic
+  - comparison

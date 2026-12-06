@@ -1,0 +1,47 @@
+title: Three-Round Average
+category: Numbers
+xp: 75
+order: 26
+story: A player completes three rounds of a game. The scoreboard displays the average score.
+input: The three lines give the three round scores, one score per line.
+output: Print the whole-number average score.
+thingsToKnow:
+  - The three scores always have a whole-number average.
+examples:
+  - input: |-
+      10
+      20
+      30
+    output: 20
+    explanation: The scores total sixty, and sixty shared across three rounds is twenty.
+  - input: |-
+      7
+      7
+      10
+    output: 8
+    explanation: Twenty-four points across three rounds gives an average of eight.
+hiddenTests:
+  - input: |
+      0
+      0
+      0
+    output: 0
+  - input: |
+      99
+      99
+      99
+    output: 99
+  - input: |
+      2
+      8
+      5
+    output: 5
+hint: Add the three scores, then divide the total by three.
+solution: |-
+  first = int(input())
+  second = int(input())
+  third = int(input())
+  print((first + second + third) // 3)
+concepts:
+  - addition
+  - integer division

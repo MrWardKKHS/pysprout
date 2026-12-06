@@ -1,0 +1,36 @@
+title: Name Field
+category: Text
+xp: 50
+order: 188
+story: A sign-up form only accepts first names made entirely of letters.
+input: One line of text.
+output: Print VALID if every character is a letter. Otherwise, print INVALID.
+thingsToKnow:
+  - The text contains at least one character.
+  - A space is not a letter.
+examples:
+  - input: Aroha
+    output: VALID
+    explanation: All letters.
+  - input: Sam3
+    output: INVALID
+    explanation: The digit makes it invalid.
+hiddenTests:
+  - input: a
+    output: VALID
+  - input: Mary Jane
+    output: INVALID
+  - input: O-Neil
+    output: INVALID
+  - input: 7
+    output: INVALID
+hint: You could check each character, but strings can check themselves.
+solution: |-
+  name = input()
+  if name.isalpha():
+      print("VALID")
+  else:
+      print("INVALID")
+concepts:
+  - strings
+  - conditionals

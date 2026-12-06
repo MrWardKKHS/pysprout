@@ -1,0 +1,61 @@
+title: Middle Score
+category: Collections
+xp: 100
+order: 157
+story: Gymnastics judges use the middle score, which is the one exactly halfway through the scores when they are in order, so an unusually high or low score has little effect.
+input: The number of scores, then each score, one per line.
+output: The middle score.
+thingsToKnow:
+  - There is an odd number of scores, from 1 to 29.
+  - Scores may be repeated.
+examples:
+  - input: |-
+      5
+      9
+      2
+      7
+      4
+      8
+    output: 7
+    explanation: In order they are 2, 4, 7, 8, 9.
+  - input: |-
+      1
+      6
+    output: 6
+    explanation: One score is its own middle.
+hiddenTests:
+  - input: |-
+      3
+      3
+      2
+      1
+    output: 2
+  - input: |-
+      3
+      5
+      5
+      1
+    output: 5
+  - input: |-
+      7
+      10
+      70
+      20
+      60
+      30
+      50
+      40
+    output: 40
+hint: The scores need to be in order first. Then think about how to find the middle position.
+solution: |-
+  count = int(input())
+  scores = []
+  for repeat in range(count):
+      scores.append(int(input()))
+  scores.sort()
+  print(scores[len(scores) // 2])
+concepts:
+  - lists
+  - sorting
+  - indexing
+  - integer division

@@ -1,0 +1,73 @@
+title: Waiting Room
+category: Collections
+xp: 150
+order: 209
+story: A clinic screen handles patients. ARRIVE adds a patient to the back of the line. NEXT calls the person at the front. END closes the day.
+input: Commands, one per line. ARRIVE is followed on the next line by a name. END is the final line.
+output: For each NEXT, print the name called, or NOBODY if the line is empty. At the end, print how many people are still waiting.
+thingsToKnow:
+  - There will be up to 50 commands.
+examples:
+  - input: |-
+      ARRIVE
+      Mia
+      ARRIVE
+      Leo
+      NEXT
+      END
+    output: |-
+      Mia
+      1
+    explanation: Mia was first, and Leo is still waiting.
+  - input: |-
+      NEXT
+      END
+    output: |-
+      NOBODY
+      0
+    explanation: Nobody was there to call.
+hiddenTests:
+  - input: END
+    output: 0
+  - input: |-
+      ARRIVE
+      A
+      NEXT
+      NEXT
+      END
+    output: |-
+      A
+      NOBODY
+      0
+  - input: |-
+      ARRIVE
+      A
+      ARRIVE
+      B
+      ARRIVE
+      C
+      NEXT
+      NEXT
+      END
+    output: |-
+      A
+      B
+      1
+hint: The front of the line and the end of the line are at opposite ends of a list.
+solution: |-
+  line = []
+  command = input()
+  while command != "END":
+      if command == "ARRIVE":
+          line.append(input())
+      elif line:
+          print(line.pop(0))
+      else:
+          print("NOBODY")
+      command = input()
+  print(len(line))
+concepts:
+  - lists
+  - while loop
+  - sentinel
+  - removal

@@ -1,0 +1,33 @@
+title: Weekend Gate
+category: Choices
+xp: 75
+order: 56
+story: A community garden opens its visitor gate only on Saturday or Sunday.
+input: One line gives the day name with a capital first letter.
+output: Print OPEN on a weekend. Otherwise, print CLOSED.
+thingsToKnow:
+  - Use the full English day name.
+examples:
+  - input: Saturday
+    output: OPEN
+    explanation: Saturday is a weekend day.
+  - input: Tuesday
+    output: CLOSED
+    explanation: Tuesday is not part of the weekend.
+hiddenTests:
+  - input: Sunday
+    output: OPEN
+  - input: Monday
+    output: CLOSED
+  - input: Friday
+    output: CLOSED
+hint: The gate opens when the day equals either of two weekend names.
+solution: |-
+  day = input()
+  if day == "Saturday" or day == "Sunday":
+      print("OPEN")
+  else:
+      print("CLOSED")
+concepts:
+  - or
+  - string comparison

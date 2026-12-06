@@ -1,0 +1,60 @@
+title: Duplicate Stickers
+category: Collections
+xp: 75
+order: 45
+story: A collector has some repeated stickers. Count how many stickers are extra copies rather than new kinds.
+input: The first line gives how many sticker names follow. Each remaining line gives one name.
+output: Print the number of duplicate stickers.
+thingsToKnow:
+  - The first sticker of each kind is not a duplicate.
+  - There will be from 1 to 30 stickers.
+examples:
+  - input: |-
+      6
+      star
+      moon
+      star
+      sun
+      moon
+      star
+    output: 3
+    explanation: The second and third stars and the second moon are duplicates.
+  - input: |-
+      3
+      cat
+      dog
+      fish
+    output: 0
+    explanation: Every sticker is a different kind.
+hiddenTests:
+  - input: |
+      1
+      a
+    output: 0
+  - input: |
+      5
+      x
+      x
+      x
+      x
+      x
+    output: 4
+  - input: |
+      6
+      a
+      b
+      c
+      a
+      b
+      d
+    output: 2
+hint: A set keeps one copy of each name. Compare its size with the total number of stickers.
+solution: |-
+  sticker_count = int(input())
+  kinds = set()
+  for repeat in range(sticker_count):
+      kinds.add(input())
+  print(sticker_count - len(kinds))
+concepts:
+  - sets
+  - duplicate counting

@@ -1,0 +1,41 @@
+title: Market Change
+category: Numbers
+xp: 50
+order: 21
+story: Noah pays for fruit at a market stall. The seller needs to work out how much change to return.
+input: The first line gives the price in whole dollars. The second line gives the amount Noah pays.
+output: Print the amount of change.
+thingsToKnow:
+  - Noah always pays enough.
+  - Both amounts are whole dollars.
+examples:
+  - input: |-
+      13
+      20
+    output: 7
+    explanation: Twenty dollars minus thirteen dollars leaves seven dollars.
+  - input: |-
+      25
+      25
+    output: 0
+    explanation: Paying the exact price gives no change.
+hiddenTests:
+  - input: |
+      1
+      100
+    output: 99
+  - input: |
+      70
+      75
+    output: 5
+  - input: |
+      0
+      10
+    output: 10
+hint: Change is the amount paid minus the price.
+solution: |-
+  price = int(input())
+  paid = int(input())
+  print(paid - price)
+concepts:
+  - subtraction

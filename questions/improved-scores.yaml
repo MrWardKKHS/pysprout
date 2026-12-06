@@ -1,0 +1,70 @@
+title: Improved Scores
+category: Collections
+xp: 100
+order: 206
+story: Students sat the same test twice. A teacher wants to know how many improved.
+input: The number of students. Then every first-test score, followed by every second-test score in the same student order. Each value is on its own line.
+output: The number of students who scored higher the second time.
+thingsToKnow:
+  - There will be from 1 to 30 students.
+  - The same score again is not an improvement.
+examples:
+  - input: |-
+      3
+      50
+      60
+      70
+      55
+      60
+      65
+    output: 1
+    explanation: Only the first student improved.
+  - input: |-
+      2
+      1
+      2
+      3
+      4
+    output: 2
+    explanation: Both students improved.
+hiddenTests:
+  - input: |-
+      1
+      5
+      5
+    output: 0
+  - input: |-
+      1
+      5
+      6
+    output: 1
+  - input: |-
+      4
+      9
+      9
+      9
+      9
+      1
+      10
+      9
+      10
+    output: 2
+hint: The two scores for one student are at the same position in two lists.
+solution: |-
+  count = int(input())
+  first = []
+  second = []
+  for repeat in range(count):
+      first.append(int(input()))
+  for repeat in range(count):
+      second.append(int(input()))
+  improved = 0
+  for position in range(count):
+      if second[position] > first[position]:
+          improved += 1
+  print(improved)
+concepts:
+  - lists
+  - indexing
+  - comparison
+  - for loop

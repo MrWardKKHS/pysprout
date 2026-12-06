@@ -1,0 +1,41 @@
+title: Garden Border
+category: Numbers
+xp: 75
+order: 25
+story: A rectangular garden needs edging around all four sides. Work out the total length of edging.
+input: The first line gives the garden length in metres. The second line gives its width in metres.
+output: Print the total border length in metres.
+thingsToKnow:
+  - Both measurements are positive whole numbers.
+examples:
+  - input: |-
+      8
+      5
+    output: 26
+    explanation: The two long sides and two short sides total twenty-six metres.
+  - input: |-
+      3
+      3
+    output: 12
+    explanation: A three-metre square has a twelve-metre border.
+hiddenTests:
+  - input: |
+      1
+      1
+    output: 4
+  - input: |
+      20
+      7
+    output: 54
+  - input: |
+      100
+      2
+    output: 204
+hint: The border contains two lengths and two widths.
+solution: |-
+  length = int(input())
+  width = int(input())
+  print(2 * length + 2 * width)
+concepts:
+  - arithmetic
+  - perimeter

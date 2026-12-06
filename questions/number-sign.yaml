@@ -1,0 +1,39 @@
+title: Lift Direction
+category: Choices
+xp: 100
+order: 28
+story: A lift controller reads a floor change. Positive values mean up, negative values mean down, and zero means stay.
+input: One line gives the floor change.
+output: Print UP, DOWN, or STAY.
+thingsToKnow:
+  - The floor change is a whole number.
+examples:
+  - input: 4
+    output: UP
+    explanation: A positive change sends the lift up.
+  - input: 0
+    output: STAY
+    explanation: A change of zero keeps the lift where it is.
+hiddenTests:
+  - input: |
+      -1
+    output: DOWN
+  - input: |
+      100
+    output: UP
+  - input: |
+      -50
+    output: DOWN
+hint: Compare the change with zero. There are three possible cases.
+solution: |-
+  change = int(input())
+  if change > 0:
+      print("UP")
+  elif change < 0:
+      print("DOWN")
+  else:
+      print("STAY")
+concepts:
+  - if
+  - elif
+  - else

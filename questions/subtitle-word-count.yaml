@@ -1,0 +1,32 @@
+title: Subtitle Word Count
+category: Text
+xp: 75
+order: 125
+story: A subtitle editor limits how many words appear on screen. Words in the subtitle are separated by single spaces.
+input: One line of dialogue.
+output: The number of words.
+thingsToKnow:
+  - Exactly one space separates each pair of words.
+  - There is at least one word.
+examples:
+  - input: one two three
+    output: 3
+    explanation: Two spaces separate three words.
+  - input: Hello
+    output: 1
+    explanation: No spaces means one word.
+hiddenTests:
+  - input: a b
+    output: 2
+  - input: the quick brown fox jumps
+    output: 5
+  - input: Yes!
+    output: 1
+hint: Think about how the number of words relates to the number of gaps between them.
+solution: |-
+  line = input()
+  print(line.count(" ") + 1)
+concepts:
+  - strings
+  - counting
+  - arithmetic

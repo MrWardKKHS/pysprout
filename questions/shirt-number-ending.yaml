@@ -1,0 +1,36 @@
+title: Shirt Number Ending
+category: Number patterns
+xp: 50
+order: 99
+story: A team sorts shirts by the final digit printed on each number.
+input: The whole-number shirt number.
+output: Its final digit.
+thingsToKnow:
+  - The shirt number is a positive whole number.
+  - The answer is always one digit from 0 to 9.
+examples:
+  - input: |
+      47
+    output: 7
+    explanation: 47 ends in 7.
+  - input: |
+      120
+    output: 0
+    explanation: 120 ends in 0.
+hiddenTests:
+  - input: |
+      5
+    output: 5
+  - input: |
+      9999
+    output: 9
+  - input: |
+      81
+    output: 1
+hint: Use the remainder after division by 10.
+solution: |-
+  number = int(input())
+  print(number % 10)
+concepts:
+  - modulo
+  - integers

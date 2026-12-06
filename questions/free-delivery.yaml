@@ -1,0 +1,35 @@
+title: Free Delivery
+category: Choices
+xp: 75
+order: 29
+story: A bookshop offers free delivery for orders costing at least 50 dollars. Smaller orders pay 6 dollars delivery.
+input: One line gives the order cost in whole dollars.
+output: Print the final amount including any delivery charge.
+thingsToKnow:
+  - An order costing exactly 50 dollars gets free delivery.
+examples:
+  - input: 42
+    output: 48
+    explanation: The six-dollar delivery charge is added.
+  - input: 50
+    output: 50
+    explanation: This order qualifies for free delivery.
+hiddenTests:
+  - input: |
+      49
+    output: 55
+  - input: |
+      51
+    output: 51
+  - input: |
+      0
+    output: 6
+hint: Add six dollars only when the order is below 50 dollars.
+solution: |-
+  cost = int(input())
+  if cost < 50:
+      cost += 6
+  print(cost)
+concepts:
+  - conditionals
+  - boundary

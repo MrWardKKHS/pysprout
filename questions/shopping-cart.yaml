@@ -1,0 +1,78 @@
+title: Shopping Cart
+category: Collections
+xp: 100
+order: 231
+story: An online shop holds a cart of products and their quantities. A customer deletes one product altogether.
+input: "The number of products. Each product uses two lines: a name, then a quantity. The final line gives the product to delete."
+output: Each remaining product and its quantity on its own line, separated by a space, in their original order. If nothing remains, print EMPTY.
+thingsToKnow:
+  - There will be from 1 to 20 products.
+  - Every name is different.
+  - The product to delete is always in the cart.
+examples:
+  - input: |-
+      2
+      pen
+      3
+      glue
+      1
+      pen
+    output: glue 1
+    explanation: The pen is gone.
+  - input: |-
+      1
+      mug
+      2
+      mug
+    output: EMPTY
+    explanation: The only product was deleted.
+hiddenTests:
+  - input: |-
+      3
+      a
+      1
+      b
+      2
+      c
+      3
+      b
+    output: |-
+      a 1
+      c 3
+  - input: |-
+      3
+      a
+      1
+      b
+      2
+      c
+      3
+      c
+    output: |-
+      a 1
+      b 2
+  - input: |-
+      2
+      x
+      5
+      y
+      6
+      x
+    output: y 6
+hint: Something stored under a name can also be taken away by that name.
+solution: |-
+  count = int(input())
+  cart = {}
+  for repeat in range(count):
+      name = input()
+      cart[name] = int(input())
+  del cart[input()]
+  if cart:
+      for name, quantity in cart.items():
+          print(name, quantity)
+  else:
+      print("EMPTY")
+concepts:
+  - dictionaries
+  - removal
+  - conditionals

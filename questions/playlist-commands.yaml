@@ -1,0 +1,71 @@
+title: Playlist Commands
+category: Collections
+xp: 150
+order: 208
+story: A music app takes commands one at a time. ADD puts a song at the end of the playlist, REMOVE takes one out, and END finishes.
+input: Commands, one per line. ADD and REMOVE are each followed on the next line by a song. END is the final line.
+output: The final playlist in order, one song per line. If it is empty, print EMPTY.
+thingsToKnow:
+  - A song being removed is always in the playlist.
+  - If a song appears more than once, the earliest copy is removed.
+examples:
+  - input: |-
+      ADD
+      sun
+      ADD
+      moon
+      REMOVE
+      sun
+      END
+    output: moon
+    explanation: sun was added and then removed.
+  - input: END
+    output: EMPTY
+    explanation: No commands were given.
+hiddenTests:
+  - input: |-
+      ADD
+      a
+      ADD
+      b
+      ADD
+      a
+      REMOVE
+      a
+      END
+    output: |-
+      b
+      a
+  - input: |-
+      ADD
+      x
+      REMOVE
+      x
+      END
+    output: EMPTY
+  - input: |-
+      ADD
+      z
+      END
+    output: z
+hint: Read a command, act on it, and read the next one, until you see the final word.
+solution: |-
+  playlist = []
+  command = input()
+  while command != "END":
+      song = input()
+      if command == "ADD":
+          playlist.append(song)
+      else:
+          playlist.remove(song)
+      command = input()
+  if playlist:
+      for song in playlist:
+          print(song)
+  else:
+      print("EMPTY")
+concepts:
+  - lists
+  - while loop
+  - sentinel
+  - conditionals

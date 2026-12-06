@@ -1,0 +1,40 @@
+title: Multiples of Three Total
+category: Repetition
+xp: 75
+order: 109
+story: A points game awards 3, then 6, then 9 points and so on. The scorekeeper wants the total through a given final award.
+input: A positive whole number that is a multiple of 3.
+output: The total of the multiples of 3 from 3 through that number.
+thingsToKnow:
+  - The final award is a multiple of 3 from 3 to 300.
+  - Both 3 and the final award are included in the total.
+examples:
+  - input: |
+      9
+    output: 18
+    explanation: 3 + 6 + 9 is 18.
+  - input: |
+      3
+    output: 3
+    explanation: There is only one award.
+hiddenTests:
+  - input: |
+      12
+    output: 30
+  - input: |
+      30
+    output: 165
+  - input: |
+      6
+    output: 9
+hint: Loop from 3 through the final award in steps of 3.
+solution: |-
+  final = int(input())
+  total = 0
+  for points in range(3, final + 1, 3):
+      total = total + points
+  print(total)
+concepts:
+  - for loop
+  - running total
+  - range

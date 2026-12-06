@@ -1,0 +1,33 @@
+title: Freezer Display
+category: Numbers
+xp: 75
+order: 52
+story: A freezer manual gives temperatures in Celsius, but its replacement display uses Fahrenheit.
+input: One line gives the Celsius temperature.
+output: Print the Fahrenheit temperature with one digit after the decimal point.
+thingsToKnow:
+  - "Use the calculation: multiply Celsius by 9, divide by 5, then add 32."
+  - The input may be below zero.
+examples:
+  - input: 0
+    output: 32.0
+    explanation: Zero degrees Celsius is thirty-two degrees Fahrenheit.
+  - input: -10
+    output: 14.0
+    explanation: Minus ten Celsius converts to fourteen Fahrenheit.
+hiddenTests:
+  - input: 100
+    output: 212.0
+  - input: 20
+    output: 68.0
+  - input: -40
+    output: -40.0
+hint: Follow the manual's calculation in the stated order, then format the answer to one decimal place.
+solution: |-
+  celsius = float(input())
+  fahrenheit = celsius * 9 / 5 + 32
+  print(f"{fahrenheit:.1f}")
+concepts:
+  - decimals
+  - formula
+  - formatting

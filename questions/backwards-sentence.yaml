@@ -1,0 +1,34 @@
+title: Backwards Sentence
+category: Text
+xp: 100
+order: 223
+story: A puzzle page prints sentences with the words in reverse order, though each word is still spelled normally.
+input: One line of text.
+output: The words in reverse order, separated by single spaces.
+thingsToKnow:
+  - Single spaces separate the words.
+  - There is at least one word.
+examples:
+  - input: the cat sat
+    output: sat cat the
+    explanation: The words swap order, and their letters stay as they are.
+  - input: Hello
+    output: Hello
+    explanation: One word has nothing to swap with.
+hiddenTests:
+  - input: a b
+    output: b a
+  - input: one two three four
+    output: four three two one
+  - input: Go now!
+    output: now! Go
+hint: Reversing the whole string would reverse the letters too. What could you reverse instead?
+solution: |-
+  sentence = input()
+  words = sentence.split()
+  words.reverse()
+  print(" ".join(words))
+concepts:
+  - strings
+  - lists
+  - joining strings

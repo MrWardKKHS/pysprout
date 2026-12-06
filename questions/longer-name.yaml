@@ -1,0 +1,49 @@
+title: Longer Name
+category: Choices
+xp: 75
+order: 168
+story: A sign maker charges by the letter, so a customer wants to know which of two shop names will cost more.
+input: Two names, one per line.
+output: Print the name with more characters, or SAME LENGTH if they have the same number.
+thingsToKnow:
+  - Each name contains at least one character.
+examples:
+  - input: |-
+      Rimu
+      Kowhai
+    output: Kowhai
+    explanation: Kowhai has six letters and Rimu has four.
+  - input: |-
+      Mia
+      Leo
+    output: SAME LENGTH
+    explanation: Both have three letters.
+hiddenTests:
+  - input: |-
+      Abcd
+      Ab
+    output: Abcd
+  - input: |-
+      A
+      Bb
+    output: Bb
+  - input: |-
+      Zz
+      Aa
+    output: SAME LENGTH
+hint: Comparing the names directly would compare their letters, which is not what the customer wants.
+solution: |-
+  first = input()
+  second = input()
+  if len(first) > len(second):
+      print(first)
+  elif len(second) > len(first):
+      print(second)
+  else:
+      print("SAME LENGTH")
+concepts:
+  - comparison
+  - strings
+  - length
+  - if
+  - elif

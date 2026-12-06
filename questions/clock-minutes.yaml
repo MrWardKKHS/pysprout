@@ -1,0 +1,41 @@
+title: Training Time
+category: Numbers
+xp: 50
+order: 23
+story: A sports tracker stores a training session as hours and extra minutes. Convert the whole session to minutes.
+input: The first line gives the number of hours. The second line gives the extra minutes.
+output: Print the total number of minutes.
+thingsToKnow:
+  - The extra minutes are from 0 to 59.
+examples:
+  - input: |-
+      2
+      15
+    output: 135
+    explanation: Two hours is 120 minutes, then fifteen more makes 135.
+  - input: |-
+      0
+      45
+    output: 45
+    explanation: With no full hours, only the extra minutes remain.
+hiddenTests:
+  - input: |
+      1
+      0
+    output: 60
+  - input: |
+      5
+      59
+    output: 359
+  - input: |
+      24
+      30
+    output: 1470
+hint: Each full hour contributes 60 minutes. Add the extra minutes afterwards.
+solution: |-
+  hours = int(input())
+  extra_minutes = int(input())
+  print(hours * 60 + extra_minutes)
+concepts:
+  - multiplication
+  - addition

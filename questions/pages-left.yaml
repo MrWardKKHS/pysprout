@@ -1,0 +1,43 @@
+title: Pages Left
+category: Numbers
+xp: 50
+order: 82
+story: Ari is reading a library book and wants to see how many pages are still waiting.
+input: The total pages, then the pages already read, each on its own line.
+output: The number of pages left.
+thingsToKnow:
+  - The book has from 1 to 1,000 pages.
+  - The number already read will not be greater than the total.
+examples:
+  - input: |
+      120
+      45
+    output: 75
+    explanation: There are 75 pages still to read.
+  - input: |
+      80
+      80
+    output: 0
+    explanation: The whole book has been read.
+hiddenTests:
+  - input: |
+      300
+      1
+    output: 299
+  - input: |
+      25
+      10
+    output: 15
+  - input: |
+      999
+      499
+    output: 500
+hint: Subtract the pages already read from the total.
+solution: |-
+  total = int(input())
+  read = int(input())
+  print(total - read)
+concepts:
+  - integers
+  - subtraction
+  - input

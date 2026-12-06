@@ -1,0 +1,50 @@
+title: Stray Spaces
+category: Text
+xp: 75
+order: 178
+story: A quiz marks typed answers. Students often add accidental spaces before or after their answer, and those should not cost them a mark.
+input: The correct answer, then the typed answer, one per line.
+output: Print CORRECT if they match after ignoring spaces at the start and end of the typed answer. Otherwise, print WRONG.
+thingsToKnow:
+  - Capital letters still matter.
+  - The correct answer has no spaces at its start or end.
+examples:
+  - input: |-
+      Paris
+        Paris 
+    output: CORRECT
+    explanation: The extra spaces are ignored.
+  - input: |-
+      Paris
+      par is
+    output: WRONG
+    explanation: A space in the middle is not stray, and the capital is missing.
+hiddenTests:
+  - input: |-
+      Rome
+      Rome
+    output: CORRECT
+  - input: |-
+      Rome
+      rome 
+    output: WRONG
+  - input: |-
+      New York
+       New York
+    output: CORRECT
+  - input: |-
+      New York
+      NewYork
+    output: WRONG
+hint: Tidy the typed answer before you compare it. Strings can do this for you.
+solution: |-
+  correct = input()
+  typed = input()
+  if typed.strip() == correct:
+      print("CORRECT")
+  else:
+      print("WRONG")
+concepts:
+  - strings
+  - equality
+  - conditionals

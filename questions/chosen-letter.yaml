@@ -1,0 +1,46 @@
+title: Letter Search
+category: Text
+xp: 100
+order: 41
+story: A word-game judge checks how often one chosen letter appears in a message.
+input: The first line gives the chosen character. The second line gives the message.
+output: Print how many times the chosen character appears.
+thingsToKnow:
+  - Uppercase and lowercase letters count as different characters.
+examples:
+  - input: |-
+      a
+      banana
+    output: 3
+    explanation: The letter a appears three times in banana.
+  - input: |-
+      !
+      Wow! Great!
+    output: 2
+    explanation: The message contains two exclamation marks.
+hiddenTests:
+  - input: |
+      z
+      hello
+    output: 0
+  - input: |
+      A
+      Abracadabra
+    output: 1
+  - input: |2
+       
+      a b  c
+    output: 3
+hint: Visit each character in the message and count the ones equal to the chosen character.
+solution: |-
+  chosen = input()
+  message = input()
+  count = 0
+  for character in message:
+      if character == chosen:
+          count += 1
+  print(count)
+concepts:
+  - strings
+  - loops
+  - counting

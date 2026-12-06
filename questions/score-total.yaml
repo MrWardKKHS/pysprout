@@ -1,0 +1,56 @@
+title: Round Score
+category: Repetition
+xp: 75
+order: 11
+story: A player earns points several times during a round. Add all the points to find the final score.
+input: The first line gives how many scores follow. Each remaining line gives one score.
+output: Print the total score.
+thingsToKnow:
+  - There will be from 1 to 20 scores.
+  - Every score is a whole number.
+examples:
+  - input: |-
+      4
+      5
+      10
+      3
+      2
+    output: 20
+    explanation: The four scores add to twenty.
+  - input: |-
+      3
+      7
+      7
+      7
+    output: 21
+    explanation: Three scores of seven make twenty-one.
+hiddenTests:
+  - input: |
+      1
+      99
+    output: 99
+  - input: |
+      5
+      0
+      0
+      0
+      0
+      0
+    output: 0
+  - input: |
+      4
+      -2
+      5
+      -1
+      8
+    output: 10
+hint: Begin a total at 0. Repeat once for each score, adding each new score to the total.
+solution: |-
+  score_count = int(input())
+  total = 0
+  for repeat in range(score_count):
+      total += int(input())
+  print(total)
+concepts:
+  - loops
+  - accumulator

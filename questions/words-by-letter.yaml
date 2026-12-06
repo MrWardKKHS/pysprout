@@ -1,0 +1,68 @@
+title: Words by Letter
+category: Collections
+xp: 100
+order: 200
+story: A dictionary game asks for every word in a list that starts with a chosen letter.
+input: The number of words, then each lowercase word, one per line. The final line gives the letter.
+output: The matching words in their original order, one per line. If there are none, print NONE.
+thingsToKnow:
+  - There will be from 1 to 30 words.
+examples:
+  - input: |-
+      4
+      apple
+      pear
+      avocado
+      plum
+      a
+    output: |-
+      apple
+      avocado
+    explanation: Two words start with a.
+  - input: |-
+      2
+      cat
+      dog
+      z
+    output: NONE
+    explanation: No word starts with z.
+hiddenTests:
+  - input: |-
+      1
+      b
+      b
+    output: b
+  - input: |-
+      3
+      bat
+      tab
+      but
+      t
+    output: tab
+  - input: |-
+      2
+      ab
+      ba
+      a
+    output: ab
+hint: Finish reading all the input first, since the letter comes last.
+solution: |-
+  count = int(input())
+  words = []
+  for repeat in range(count):
+      words.append(input())
+  letter = input()
+  matches = []
+  for word in words:
+      if word.startswith(letter):
+          matches.append(word)
+  if matches:
+      for word in matches:
+          print(word)
+  else:
+      print("NONE")
+concepts:
+  - lists
+  - strings
+  - filtering
+  - conditionals

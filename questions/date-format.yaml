@@ -1,0 +1,33 @@
+title: Date Format
+category: Text
+xp: 100
+order: 224
+story: A school database stores dates as year-month-day, but the newsletter prints them as day/month/year.
+input: One line containing a date, such as 2026-03-15.
+output: The same date as day/month/year.
+thingsToKnow:
+  - The year, month and day are separated by hyphens.
+  - Keep any leading zeros.
+examples:
+  - input: 2026-03-15
+    output: 15/03/2026
+    explanation: The parts swap order and the separator changes.
+  - input: 1999-12-01
+    output: 01/12/1999
+    explanation: The zero in 01 stays.
+hiddenTests:
+  - input: 2000-01-02
+    output: 02/01/2000
+  - input: 2031-10-31
+    output: 31/10/2031
+  - input: 0001-02-03
+    output: 03/02/0001
+hint: Text can be broken up at any character you choose, not only at spaces.
+solution: |-
+  date = input()
+  parts = date.split("-")
+  print(parts[2] + "/" + parts[1] + "/" + parts[0])
+concepts:
+  - strings
+  - lists
+  - indexing

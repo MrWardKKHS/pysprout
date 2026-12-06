@@ -1,0 +1,43 @@
+title: Two-Day Rainfall
+category: Numbers
+xp: 75
+order: 85
+story: The weather station has rainfall readings for two days and needs their average.
+input: Two rainfall readings, one per line.
+output: The average rainfall with exactly one decimal place.
+thingsToKnow:
+  - Rainfall readings may contain a decimal part.
+  - Print exactly one digit after the decimal point.
+examples:
+  - input: |
+      4.0
+      8.0
+    output: 6.0
+    explanation: The midpoint of 4.0 and 8.0 is 6.0.
+  - input: |
+      0
+      1
+    output: 0.5
+    explanation: Half a millimetre is the average.
+hiddenTests:
+  - input: |
+      2.5
+      2.5
+    output: 2.5
+  - input: |
+      10.2
+      5.8
+    output: 8.0
+  - input: |
+      0
+      0
+    output: 0.0
+hint: Add the readings and divide the total by 2.
+solution: |-
+  first = float(input())
+  second = float(input())
+  print(f"{(first + second) / 2:.1f}")
+concepts:
+  - floats
+  - average
+  - formatting

@@ -1,0 +1,95 @@
+title: Display Columns
+category: Grids
+xp: 125
+order: 79
+story: A three-by-three display stores a number in each square. Find the total for each vertical column.
+input: Nine lines give the display values row by row, starting at the top-left square.
+output: Print the left-column total, middle-column total and right-column total, one per line.
+thingsToKnow:
+  - Every value is a whole number.
+examples:
+  - input: |-
+      1
+      2
+      3
+      4
+      5
+      6
+      7
+      8
+      9
+    output: |-
+      12
+      15
+      18
+    explanation: The vertical columns total twelve, fifteen and eighteen.
+  - input: |-
+      5
+      0
+      1
+      5
+      0
+      1
+      5
+      0
+      1
+    output: |-
+      15
+      0
+      3
+    explanation: Each column is added independently.
+hiddenTests:
+  - input: |-
+      0
+      0
+      0
+      0
+      0
+      0
+      0
+      0
+      0
+    output: |-
+      0
+      0
+      0
+  - input: |-
+      9
+      8
+      7
+      6
+      5
+      4
+      3
+      2
+      1
+    output: |-
+      18
+      15
+      12
+  - input: |-
+      -1
+      2
+      3
+      4
+      -5
+      6
+      7
+      8
+      -9
+    output: |-
+      10
+      5
+      0
+hint: Use three running totals. As each row is read, add its first, second and third values to the matching total.
+solution: |-
+  columns = [0, 0, 0]
+  for row in range(3):
+      for column in range(3):
+          columns[column] += int(input())
+  for total in columns:
+      print(total)
+concepts:
+  - 2D data
+  - column totals
+  - nested loops

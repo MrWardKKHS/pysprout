@@ -1,0 +1,38 @@
+title: Reply Sorter
+category: Text
+xp: 75
+order: 183
+story: A help desk sorts each message using its final character.
+input: One line of text.
+output: Print QUESTION if it ends in a question mark, EXCITED if it ends in an exclamation mark, or OTHER for anything else.
+thingsToKnow:
+  - The text contains at least one character.
+examples:
+  - input: Where is it?
+    output: QUESTION
+    explanation: It ends in a question mark.
+  - input: Thanks.
+    output: OTHER
+    explanation: A full stop is neither.
+hiddenTests:
+  - input: Yes!
+    output: EXCITED
+  - input: ?!
+    output: EXCITED
+  - input: "!?"
+    output: QUESTION
+  - input: Is it? No
+    output: OTHER
+hint: Only the end of the message matters, wherever else the marks appear.
+solution: |-
+  message = input()
+  if message.endswith("?"):
+      print("QUESTION")
+  elif message.endswith("!"):
+      print("EXCITED")
+  else:
+      print("OTHER")
+concepts:
+  - strings
+  - if
+  - elif

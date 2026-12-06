@@ -1,0 +1,68 @@
+title: Shop Stock
+category: Collections
+xp: 125
+order: 77
+story: A small shop records the stock count for several products. Look up the count for one requested product.
+input: "The first line gives how many products follow. Each product uses two lines: its name, then its stock count. The final line gives the product to find."
+output: Print the requested product's stock count.
+thingsToKnow:
+  - Every product name is different.
+  - The requested product is always recorded.
+examples:
+  - input: |-
+      3
+      apple
+      12
+      pear
+      7
+      plum
+      5
+      pear
+    output: 7
+    explanation: The stored count for pear is seven.
+  - input: |-
+      1
+      book
+      20
+      book
+    output: 20
+    explanation: The only product has twenty items.
+hiddenTests:
+  - input: |-
+      2
+      x
+      0
+      y
+      99
+      x
+    output: 0
+  - input: |-
+      3
+      a
+      1
+      b
+      2
+      c
+      3
+      c
+    output: 3
+  - input: |-
+      2
+      red
+      8
+      blue
+      8
+      blue
+    output: 8
+hint: Store each name as a dictionary key and the following number as its value.
+solution: |-
+  product_count = int(input())
+  stock = {}
+  for repeat in range(product_count):
+      name = input()
+      stock[name] = int(input())
+  requested = input()
+  print(stock[requested])
+concepts:
+  - dictionaries
+  - lookup

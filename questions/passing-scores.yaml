@@ -1,0 +1,61 @@
+title: Passing Scores
+category: Repetition
+xp: 100
+order: 36
+story: A teacher records several test scores. Count how many students reached the pass mark of 50.
+input: The first line gives how many scores follow. Each remaining line gives one score.
+output: Print the number of scores that are 50 or higher.
+thingsToKnow:
+  - There will be from 1 to 30 scores.
+  - A score of exactly 50 is a pass.
+examples:
+  - input: |-
+      5
+      72
+      49
+      50
+      38
+      91
+    output: 3
+    explanation: Seventy-two, fifty and ninety-one are passing scores.
+  - input: |-
+      3
+      10
+      20
+      30
+    output: 0
+    explanation: None of these scores reaches fifty.
+hiddenTests:
+  - input: |
+      1
+      50
+    output: 1
+  - input: |
+      4
+      49
+      49
+      49
+      49
+    output: 0
+  - input: |
+      6
+      100
+      50
+      75
+      1
+      0
+      99
+    output: 4
+hint: Start a counter at zero. Increase it whenever the next score is at least 50.
+solution: |-
+  score_count = int(input())
+  passes = 0
+  for repeat in range(score_count):
+      score = int(input())
+      if score >= 50:
+          passes += 1
+  print(passes)
+concepts:
+  - loops
+  - conditionals
+  - counter

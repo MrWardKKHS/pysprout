@@ -1,0 +1,71 @@
+title: Class Report
+category: Collections
+xp: 125
+order: 202
+story: A teacher's report summarises a test with its highest mark, lowest mark and average.
+input: The number of marks, then each mark, one per line.
+output: The highest mark, the lowest mark and the average with one digit after the decimal point, one per line.
+thingsToKnow:
+  - There will be from 1 to 30 marks.
+examples:
+  - input: |-
+      4
+      10
+      20
+      30
+      40
+    output: |-
+      40
+      10
+      25.0
+    explanation: The average of the four marks is 25.
+  - input: |-
+      1
+      7
+    output: |-
+      7
+      7
+      7.0
+    explanation: One mark is all three things.
+hiddenTests:
+  - input: |-
+      2
+      1
+      2
+    output: |-
+      2
+      1
+      1.5
+  - input: |-
+      3
+      50
+      50
+      51
+    output: |-
+      51
+      50
+      50.3
+  - input: |-
+      3
+      0
+      0
+      0
+    output: |-
+      0
+      0
+      0.0
+hint: One list can answer all three questions.
+solution: |-
+  count = int(input())
+  marks = []
+  for repeat in range(count):
+      marks.append(int(input()))
+  print(max(marks))
+  print(min(marks))
+  print(f"{sum(marks) / len(marks):.1f}")
+concepts:
+  - lists
+  - maximum
+  - minimum
+  - average
+  - formatting

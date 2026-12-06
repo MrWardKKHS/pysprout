@@ -1,0 +1,59 @@
+title: Different Stickers
+category: Collections
+xp: 75
+order: 17
+story: A sticker book may contain duplicate sticker names. Count how many different kinds are present.
+input: The first line gives how many sticker names follow. Each remaining line contains one lowercase name.
+output: Print the number of different sticker names.
+thingsToKnow:
+  - There will be from 1 to 30 stickers.
+examples:
+  - input: |-
+      5
+      star
+      moon
+      star
+      sun
+      moon
+    output: 3
+    explanation: The different names are star, moon and sun.
+  - input: |-
+      4
+      cat
+      cat
+      cat
+      cat
+    output: 1
+    explanation: Every sticker has the same name.
+hiddenTests:
+  - input: |
+      1
+      apple
+    output: 1
+  - input: |
+      6
+      a
+      b
+      c
+      d
+      e
+      f
+    output: 6
+  - input: |
+      5
+      x
+      y
+      x
+      z
+      z
+    output: 3
+hint: Add every sticker name to a set. A set keeps only one copy of each name.
+solution: |-
+  sticker_count = int(input())
+  stickers = set()
+  for repeat in range(sticker_count):
+      stickers.add(input())
+  print(len(stickers))
+concepts:
+  - sets
+  - uniqueness

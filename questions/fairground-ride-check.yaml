@@ -1,0 +1,46 @@
+title: Ride Entry
+category: Choices
+xp: 75
+order: 92
+story: A fairground ride requires visitors to be tall enough and to have a wristband.
+input: The visitor's height in centimetres, then YES or NO for a wristband, one per line.
+output: RIDE if both requirements are met, otherwise WAIT.
+thingsToKnow:
+  - A visitor must be at least 140 centimetres tall.
+  - The wristband answer is exactly YES or NO.
+examples:
+  - input: |
+      145
+      YES
+    output: RIDE
+    explanation: The visitor is tall enough and has a wristband.
+  - input: |
+      145
+      NO
+    output: WAIT
+    explanation: The wristband is missing.
+hiddenTests:
+  - input: |
+      139
+      YES
+    output: WAIT
+  - input: |
+      140
+      YES
+    output: RIDE
+  - input: |
+      120
+      NO
+    output: WAIT
+hint: Combine the height check and wristband check with and.
+solution: |-
+  height = int(input())
+  wristband = input()
+  if height >= 140 and wristband == "YES":
+      print("RIDE")
+  else:
+      print("WAIT")
+concepts:
+  - and
+  - conditionals
+  - integers

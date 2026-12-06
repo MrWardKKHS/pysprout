@@ -1,0 +1,69 @@
+title: Top of the Leaderboard
+category: Collections
+xp: 75
+order: 134
+story: A leaderboard is already in rank order, but the screen only has room for the top few names.
+input: The number of players, then each name in rank order, one per line. The final line gives how many names fit on the screen.
+output: The names that fit, in rank order, one per line.
+thingsToKnow:
+  - There will be from 1 to 30 players.
+  - The screen fits at least one name and no more names than there are players.
+examples:
+  - input: |-
+      4
+      Mia
+      Leo
+      Ari
+      Zoe
+      2
+    output: |-
+      Mia
+      Leo
+    explanation: Only the first two fit.
+  - input: |-
+      2
+      Sam
+      Jo
+      2
+    output: |-
+      Sam
+      Jo
+    explanation: Everyone fits.
+hiddenTests:
+  - input: |-
+      1
+      Kim
+      1
+    output: Kim
+  - input: |-
+      5
+      A
+      B
+      C
+      D
+      E
+      3
+    output: |-
+      A
+      B
+      C
+  - input: |-
+      3
+      X
+      Y
+      Z
+      1
+    output: X
+hint: A section of a list can be taken from it in one step.
+solution: |-
+  count = int(input())
+  players = []
+  for repeat in range(count):
+      players.append(input())
+  shown = int(input())
+  for player in players[:shown]:
+      print(player)
+concepts:
+  - lists
+  - slicing
+  - for loop

@@ -1,0 +1,43 @@
+title: Two Initials
+category: Text
+xp: 50
+order: 126
+story: A badge printer makes initials from a student's first and last names.
+input: The first name, then the last name, one per line.
+output: The first letter of each name joined together in uppercase.
+thingsToKnow:
+  - Both names contain at least one letter.
+  - The two-letter answer must use capital letters.
+examples:
+  - input: |
+      Mia
+      Chen
+    output: MC
+    explanation: The first letters are M and C.
+  - input: |
+      alex
+      smith
+    output: AS
+    explanation: The initials are converted to capitals.
+hiddenTests:
+  - input: |
+      Zoe
+      Ng
+    output: ZN
+  - input: |
+      peter
+      Olsen
+    output: PO
+  - input: |
+      Ihaia
+      West
+    output: IW
+hint: Take position 0 from each name, join them, then use upper().
+solution: |-
+  first = input()
+  last = input()
+  print((first[0] + last[0]).upper())
+concepts:
+  - strings
+  - indexing
+  - case conversion

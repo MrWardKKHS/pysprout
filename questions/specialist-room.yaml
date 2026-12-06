@@ -1,0 +1,40 @@
+title: Specialist Room
+category: Choices
+xp: 75
+order: 98
+story: Only art and music classes use the specialist room today.
+input: The class name as one lowercase word.
+output: SPECIALIST if the class is art or music, otherwise REGULAR.
+thingsToKnow:
+  - The class name is always supplied in lowercase.
+  - Only art and music use the specialist room.
+examples:
+  - input: |
+      art
+    output: SPECIALIST
+    explanation: Art uses the specialist room.
+  - input: |
+      maths
+    output: REGULAR
+    explanation: Maths uses a regular room.
+hiddenTests:
+  - input: |
+      music
+    output: SPECIALIST
+  - input: |
+      science
+    output: REGULAR
+  - input: |
+      english
+    output: REGULAR
+hint: Compare the class with art and with music.
+solution: |-
+  subject = input()
+  if subject == "art" or subject == "music":
+      print("SPECIALIST")
+  else:
+      print("REGULAR")
+concepts:
+  - or
+  - equality
+  - strings

@@ -1,0 +1,31 @@
+title: Alphabet Dial
+category: Text
+xp: 75
+order: 68
+story: An alphabet dial moves one step forward from the displayed lowercase letter.
+input: One line gives a lowercase letter from a through y.
+output: Print the next letter of the alphabet.
+thingsToKnow:
+  - The input is never z.
+examples:
+  - input: a
+    output: b
+    explanation: The letter after a is b.
+  - input: m
+    output: n
+    explanation: The dial moves from m to n.
+hiddenTests:
+  - input: b
+    output: c
+  - input: x
+    output: y
+  - input: y
+    output: z
+hint: Convert the letter to its character number, add one, then convert back to a character.
+solution: |-
+  letter = input()
+  print(chr(ord(letter) + 1))
+concepts:
+  - character codes
+  - ord
+  - chr

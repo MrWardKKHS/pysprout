@@ -1,0 +1,38 @@
+title: Shouting Detector
+category: Text
+xp: 75
+order: 189
+story: A forum notices posts that are all capitals, all lowercase, or a mix.
+input: One line containing at least one letter.
+output: Print SHOUTING if every letter is a capital, QUIET if every letter is lowercase, or MIXED otherwise.
+thingsToKnow:
+  - Digits, spaces and punctuation do not affect the answer.
+examples:
+  - input: STOP THAT!
+    output: SHOUTING
+    explanation: Every letter is a capital.
+  - input: Stop that
+    output: MIXED
+    explanation: The S is a capital and the rest are not.
+hiddenTests:
+  - input: oh no 1
+    output: QUIET
+  - input: a
+    output: QUIET
+  - input: A1!
+    output: SHOUTING
+  - input: aB
+    output: MIXED
+hint: Strings can answer yes or no questions about their own letters.
+solution: |-
+  post = input()
+  if post.isupper():
+      print("SHOUTING")
+  elif post.islower():
+      print("QUIET")
+  else:
+      print("MIXED")
+concepts:
+  - strings
+  - if
+  - elif
