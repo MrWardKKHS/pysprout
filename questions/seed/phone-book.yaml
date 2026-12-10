@@ -1,0 +1,62 @@
+title: Phone Book
+category: Collections
+xp: 30
+order: 227
+story: A school office phone book finds a staff member's extension from their name, and says so when a name is missing.
+input: "The number of entries. Each entry uses two lines: a name, then an extension. The final line gives the name to look up."
+output: The extension, or UNKNOWN if the name is not in the book.
+thingsToKnow:
+  - There will be from 1 to 30 entries.
+  - Every name is different.
+  - Capital letters matter.
+examples:
+  - input: |-
+      2
+      Mia
+      101
+      Leo
+      102
+      Leo
+    output: 102
+    explanation: Leo is in the book.
+  - input: |-
+      1
+      Ari
+      300
+      Zoe
+    output: UNKNOWN
+    explanation: Zoe is missing.
+hiddenTests:
+  - input: |-
+      1
+      A
+      7
+      A
+    output: 7
+  - input: |-
+      1
+      A
+      7
+      a
+    output: UNKNOWN
+  - input: |-
+      3
+      x
+      1
+      y
+      2
+      z
+      3
+      z
+    output: 3
+hint: Looking up a missing name directly causes an error. See what safer options there are.
+solution: |-
+  count = int(input())
+  book = {}
+  for repeat in range(count):
+      name = input()
+      book[name] = input()
+  print(book.get(input(), "UNKNOWN"))
+concepts:
+  - dictionaries
+  - lookup

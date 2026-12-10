@@ -1,0 +1,58 @@
+title: Guest List
+category: Collections
+xp: 30
+order: 211
+story: A door volunteer checks each arrival against the guest list and turns away anyone who is not on it.
+input: The number of guests, then each guest name, one per line. The final line gives the name of the person arriving.
+output: Print SORRY if the person is missing from the list. Otherwise, print WELCOME.
+thingsToKnow:
+  - There will be from 1 to 30 guests.
+  - Capital letters matter.
+examples:
+  - input: |-
+      2
+      Mia
+      Leo
+      Ari
+    output: SORRY
+    explanation: Ari is not on the list.
+  - input: |-
+      2
+      Mia
+      Leo
+      Leo
+    output: WELCOME
+    explanation: Leo is on the list.
+hiddenTests:
+  - input: |-
+      1
+      A
+      A
+    output: WELCOME
+  - input: |-
+      1
+      A
+      a
+    output: SORRY
+  - input: |-
+      3
+      x
+      y
+      z
+      w
+    output: SORRY
+hint: Python can ask this question almost the way you would say it.
+solution: |-
+  count = int(input())
+  guests = []
+  for repeat in range(count):
+      guests.append(input())
+  arrival = input()
+  if arrival not in guests:
+      print("SORRY")
+  else:
+      print("WELCOME")
+concepts:
+  - lists
+  - not in
+  - conditionals

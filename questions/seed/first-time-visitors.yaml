@@ -1,0 +1,67 @@
+title: First-Time Visitors
+category: Collections
+xp: 40
+order: 150
+story: A museum logs each visitor as they arrive. Some come back later in the day. The guest book should list each visitor once, in the order they first came.
+input: The number of log entries, then each name, one per line.
+output: Each visitor once, in the order they first appeared, one per line.
+thingsToKnow:
+  - There will be from 1 to 30 entries.
+examples:
+  - input: |-
+      5
+      Mia
+      Leo
+      Mia
+      Ari
+      Leo
+    output: |-
+      Mia
+      Leo
+      Ari
+    explanation: Later visits by Mia and Leo are ignored.
+  - input: |-
+      2
+      Jo
+      Jo
+    output: Jo
+    explanation: Jo is only written once.
+hiddenTests:
+  - input: |-
+      1
+      A
+    output: A
+  - input: |-
+      4
+      b
+      a
+      b
+      a
+    output: |-
+      b
+      a
+  - input: |-
+      3
+      x
+      y
+      z
+    output: |-
+      x
+      y
+      z
+hint: Before writing a name in the guest book, check what is already there.
+solution: |-
+  count = int(input())
+  entries = []
+  for repeat in range(count):
+      entries.append(input())
+  guests = []
+  for name in entries:
+      if name not in guests:
+          guests.append(name)
+  for guest in guests:
+      print(guest)
+concepts:
+  - lists
+  - not in
+  - for loop

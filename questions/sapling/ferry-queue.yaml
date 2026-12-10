@@ -1,0 +1,95 @@
+title: Ferry Queue
+category: Simulation
+xp: 60
+order: 2
+story: Vehicles wait in a single ferry boarding lane. During the morning rush, ordinary cars join the back of the lane, priority vehicles move straight to the front, the front vehicle boards when called, and occasionally the last vehicle in line gives up and leaves. Track which vehicles remain in the lane.
+input: "The first line gives the number of events. Each following line is one event: ARRIVE followed by a plate, PRIORITY followed by a plate, BOARD, or LEAVE."
+output: Print the plates still waiting in the lane from front to back, one per line. If no vehicles remain, print EMPTY.
+thingsToKnow:
+  - There are between 1 and 1000 events.
+  - Plates contain only capital letters and digits with no spaces.
+  - If BOARD or LEAVE happens when the lane is already empty, ignore it.
+examples:
+  - input: |-
+      5
+      ARRIVE KEA1
+      ARRIVE TUI2
+      PRIORITY AMB9
+      BOARD
+      LEAVE
+    output: KEA1
+    explanation: AMB9 moves ahead of KEA1 and TUI2, then AMB9 boards and TUI2 leaves from the back, leaving only KEA1.
+  - input: |-
+      4
+      ARRIVE WAKA7
+      BOARD
+      BOARD
+      LEAVE
+    output: EMPTY
+    explanation: WAKA7 boards on the second event, and the remaining BOARD and LEAVE events on an empty lane do nothing.
+hiddenTests:
+  - input: |-
+      3
+      PRIORITY A1
+      PRIORITY B2
+      ARRIVE C3
+    output: |-
+      B2
+      A1
+      C3
+  - input: |-
+      4
+      LEAVE
+      BOARD
+      ARRIVE X9
+      ARRIVE Y8
+    output: |-
+      X9
+      Y8
+  - input: |-
+      6
+      ARRIVE P1
+      ARRIVE P2
+      PRIORITY P3
+      LEAVE
+      BOARD
+      BOARD
+    output: EMPTY
+  - input: |-
+      6
+      ARRIVE CAR1
+      ARRIVE CAR2
+      ARRIVE CAR3
+      BOARD
+      PRIORITY FIRE1
+      LEAVE
+    output: |-
+      FIRE1
+      CAR2
+hint: Operations happen at both ends of the lane, so a double-ended queue lets you add and remove from either end efficiently.
+solution: |-
+  from collections import deque
+
+  count = int(input())
+  lane = deque()
+  for _ in range(count):
+      parts = input().split()
+      action = parts[0]
+      if action == "ARRIVE":
+          lane.append(parts[1])
+      elif action == "PRIORITY":
+          lane.appendleft(parts[1])
+      elif action == "BOARD" and lane:
+          lane.popleft()
+      elif action == "LEAVE" and lane:
+          lane.pop()
+  if lane:
+      for plate in lane:
+          print(plate)
+  else:
+      print("EMPTY")
+concepts:
+  - collections
+  - deque
+  - simulation
+  - conditionals

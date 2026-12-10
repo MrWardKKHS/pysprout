@@ -1,0 +1,32 @@
+title: First Name Only
+category: Text
+xp: 10
+order: 12
+story: A class list stores each full name on one line, but name tags only have room for the first name.
+input: One line containing a first name, a single space, and a last name.
+output: The first name.
+thingsToKnow:
+  - There is exactly one space in the line.
+examples:
+  - input: Mia Chen
+    output: Mia
+    explanation: Everything before the space.
+  - input: Al Smith-Jones
+    output: Al
+    explanation: The first name can be any length.
+hiddenTests:
+  - input: Bo Li
+    output: Bo
+  - input: Alexandra Ng
+    output: Alexandra
+  - input: X Y
+    output: X
+hint: If you know where the space is, you know where the first name stops.
+solution: |-
+  name = input()
+  space = name.find(" ")
+  print(name[:space])
+concepts:
+  - strings
+  - searching
+  - slicing

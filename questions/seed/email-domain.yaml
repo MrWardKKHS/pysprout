@@ -1,0 +1,32 @@
+title: Email Domain
+category: Text
+xp: 10
+order: 225
+story: A school wants to check which mail service each family uses. That is the part of an email address after the @ symbol.
+input: One line containing an email address.
+output: The part after the @.
+thingsToKnow:
+  - The address contains exactly one @.
+examples:
+  - input: mia@example.org
+    output: example.org
+    explanation: Everything after the @.
+  - input: a.b@school.nz
+    output: school.nz
+    explanation: Dots before the @ do not matter.
+hiddenTests:
+  - input: x@y
+    output: y
+  - input: first.last@mail.co.nz
+    output: mail.co.nz
+  - input: z9@q.com
+    output: q.com
+hint: The @ divides the address into exactly two pieces.
+solution: |-
+  email = input()
+  parts = email.split("@")
+  print(parts[1])
+concepts:
+  - strings
+  - lists
+  - indexing

@@ -13,7 +13,7 @@ const MIB = 1024 * 1024;
 const GROWTH_SLACK = 1.05;
 
 const HARNESS = String.raw`
-import ast, builtins, gc, io, json, sys, traceback
+import ast, bisect, builtins, collections, functools, gc, heapq, io, itertools, json, math, string, sys, traceback, types
 
 OUTPUT_LIMIT = 64 * 1024
 SAFE_NAMES = (
@@ -22,6 +22,48 @@ SAFE_NAMES = (
     'str', 'sum', 'tuple', 'zip', 'Exception', 'ValueError', 'TypeError', 'ArithmeticError',
     '__build_class__',
 )
+
+
+def _namespace(module, names=None):
+    if names is None:
+        names = [name for name in dir(module) if not name.startswith('_')]
+    return types.SimpleNamespace(
+        **{name: getattr(module, name) for name in names if hasattr(module, name)}
+    )
+
+
+SAFE_MODULES = {
+    'math': _namespace(math),
+    'collections': _namespace(
+        collections, ('Counter', 'OrderedDict', 'defaultdict', 'deque')
+    ),
+    'string': _namespace(
+        string,
+        (
+            'ascii_letters', 'ascii_lowercase', 'ascii_uppercase',
+            'digits', 'hexdigits', 'octdigits', 'punctuation', 'whitespace',
+        ),
+    ),
+    'itertools': _namespace(
+        itertools,
+        (
+            'accumulate', 'batched', 'chain', 'combinations',
+            'combinations_with_replacement', 'compress', 'count', 'cycle',
+            'dropwhile', 'filterfalse', 'groupby', 'islice', 'pairwise',
+            'permutations', 'product', 'repeat', 'starmap', 'takewhile', 'zip_longest',
+        ),
+    ),
+    'bisect': _namespace(
+        bisect, ('bisect', 'bisect_left', 'bisect_right', 'insort', 'insort_left', 'insort_right')
+    ),
+    'heapq': _namespace(
+        heapq,
+        ('heapify', 'heappop', 'heappush', 'heappushpop', 'heapreplace', 'merge', 'nlargest', 'nsmallest'),
+    ),
+    'functools': _namespace(
+        functools, ('cache', 'cmp_to_key', 'lru_cache', 'partial', 'reduce')
+    ),
+}
 # Non-dunder routes from an ordinary object to a frame, and from there to this harness.
 BLOCKED_ATTRIBUTES = {
     'gi_frame', 'gi_code', 'gi_yieldfrom', 'cr_frame', 'cr_code', 'cr_await', 'cr_origin',
@@ -111,12 +153,24 @@ def describe(error):
     return {'kind': kind, 'line': line, 'text': text}
 
 
-def run_case(code, stdin):
+def run_case(code, stdin, allowed_imports_json='[]'):
     global student_is_running
     stdout = Capture()
     verdict = 'finished'
     error = None
     allowed = {name: getattr(builtins, name) for name in SAFE_NAMES}
+    allowed_imports = json.loads(allowed_imports_json) if allowed_imports_json else []
+    if allowed_imports:
+        allowed_modules = {
+            name: SAFE_MODULES[name] for name in allowed_imports if name in SAFE_MODULES
+        }
+
+        def safe_import(name, globals=None, locals=None, fromlist=(), level=0):
+            if level != 0 or name not in allowed_modules:
+                raise ImportError(f"Module '{name}' is not available in PySprout.")
+            return allowed_modules[name]
+
+        allowed['__import__'] = safe_import
     scope = {'__builtins__': allowed, '__name__': '__main__'}
     saved = sys.stdin, sys.stdout, sys.stderr
     sys.stdin, sys.stdout, sys.stderr = io.StringIO(stdin), stdout, Capture()
@@ -187,13 +241,15 @@ export async function createSandbox(loadPyodide, options = {}) {
      * @returns {{verdict: string, stdout: string, error: object | null, discard: boolean}}
      *   `discard` means the interpreter should not be used again.
      */
-    run(code, stdin, memoryMb) {
+    run(code, stdin, memoryMb, allowedImports = []) {
       heapCap = Math.ceil((baseline + memoryMb * MIB) * GROWTH_SLACK);
       growthDenied = false;
       let result;
       let crashed = false;
       try {
-        result = JSON.parse(runCase(code, stdin));
+        result = JSON.parse(
+          runCase(code, stdin, JSON.stringify(allowedImports)),
+        );
       } catch {
         crashed = true;
         result = {

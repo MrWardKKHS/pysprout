@@ -1,0 +1,54 @@
+title: Highest First
+category: Collections
+xp: 30
+order: 144
+story: A quiz game with penalty points shows scores with the best at the top.
+input: The number of scores, then each score, one per line.
+output: The scores from largest to smallest, on one line, separated by spaces.
+thingsToKnow:
+  - There will be from 1 to 30 scores.
+  - Scores may be repeated.
+  - Scores may be below zero.
+examples:
+  - input: |-
+      4
+      8
+      3
+      9
+      3
+    output: 9 8 3 3
+    explanation: Repeated scores both appear.
+  - input: |-
+      1
+      5
+    output: 5
+    explanation: One score is already in order.
+hiddenTests:
+  - input: |-
+      2
+      1
+      2
+    output: 2 1
+  - input: |-
+      3
+      10
+      9
+      100
+    output: 100 10 9
+  - input: |-
+      3
+      -1
+      0
+      -5
+    output: 0 -1 -5
+hint: Sorting can go either way. Look at what options it accepts.
+solution: |-
+  count = int(input())
+  scores = []
+  for repeat in range(count):
+      scores.append(int(input()))
+  scores.sort(reverse=True)
+  print(*scores)
+concepts:
+  - lists
+  - sorting

@@ -1,0 +1,53 @@
+title: Reverse Number Display
+category: Repetition
+xp: 30
+order: 114
+story: A game display reveals the digits of a positive whole-number code from right to left, one digit per line.
+input: A positive whole number that does not end in zero.
+output: Its digits from right to left, one per line.
+thingsToKnow:
+  - The code is positive and contains from 1 to 12 digits.
+  - The code will not end in zero.
+examples:
+  - input: |
+      472
+    output: |-
+      2
+      7
+      4
+    explanation: The last digit is revealed first.
+  - input: |
+      8
+    output: 8
+    explanation: A one-digit code prints once.
+hiddenTests:
+  - input: |
+      12345
+    output: |-
+      5
+      4
+      3
+      2
+      1
+  - input: |
+      91
+    output: |-
+      1
+      9
+  - input: |
+      7006
+    output: |-
+      6
+      0
+      0
+      7
+hint: Print the remainder, then remove that digit with whole-number division.
+solution: |-
+  number = int(input())
+  while number > 0:
+      print(number % 10)
+      number = number // 10
+concepts:
+  - while loop
+  - modulo
+  - integer division

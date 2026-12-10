@@ -1,0 +1,54 @@
+title: City Blocks
+category: Grids
+xp: 20
+order: 50
+story: A courier travels along straight city streets and cannot cut diagonally through buildings. Find the fewest blocks between two corners.
+input: The first two lines give the first corner's street and avenue numbers. The next two lines give the destination's street and avenue numbers.
+output: Print the fewest blocks the courier must travel.
+thingsToKnow:
+  - Street and avenue numbers are whole numbers.
+  - The courier may need to travel in either direction.
+examples:
+  - input: |-
+      2
+      3
+      5
+      7
+    output: 7
+    explanation: The courier travels three blocks between streets and four between avenues.
+  - input: |-
+      8
+      4
+      3
+      4
+    output: 5
+    explanation: Only the street number changes, by five blocks.
+hiddenTests:
+  - input: |
+      0
+      0
+      0
+      0
+    output: 0
+  - input: |
+      10
+      10
+      2
+      3
+    output: 15
+  - input: |
+      1
+      9
+      8
+      2
+    output: 14
+hint: Find the absolute change in street number and the absolute change in avenue number, then add them.
+solution: |-
+  first_street = int(input())
+  first_avenue = int(input())
+  last_street = int(input())
+  last_avenue = int(input())
+  print(abs(first_street - last_street) + abs(first_avenue - last_avenue))
+concepts:
+  - coordinates
+  - absolute difference

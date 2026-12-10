@@ -6,7 +6,8 @@ This repo is an attempt to see if vibecoding can meaningfully produce educationa
 
 Hours spent so far: 5.15
 Daily token use so far: 151%
-Claude Code (Opus 5.5) on the Pyodide judge, cleanup and question review: about 1.7 hours of runtime, 642k tokens written or newly read, plus 16.4M re-read from cache, not counting two review subagents.
+Claude Code (Opus 5.5): ~1.7 hours runtime, 642k new tokens (+ 16.4M cached, excluding 2 subagents)
+Antigravity (Gemini 4 Neon): ~1.2 hours runtime, token count unavailable to agent
 
 Below is all the robot's. 
 
@@ -18,17 +19,21 @@ PySprout Arena is a Python competition-practice site for beginners. A student re
 a short problem, writes a complete Python program that reads input and prints
 output, runs it against visible examples, and submits it against hidden tests.
 
-There are 225 questions across numbers, choices, repetition, text, collections,
-grids and number patterns. The emphasis is copious practice of basic programming
-ideas rather than teaching Python syntax directly.
+There are 234 questions across three tiers: 224 in **Seed** (numbers, choices,
+repetition, text, collections, grids and number patterns), 5 in **Sapling**
+(intermediate concepts solvable with straightforward approaches), and 5 in
+**Tōtara** (senior algorithms, graphs, dynamic programming and efficiency stress
+tests). The emphasis in Seed is copious practice of basic programming ideas
+rather than teaching Python syntax directly.
 
 It is a static website. Student code runs in the student's own browser through
 [Pyodide](https://pyodide.org), so there is no server to run or secure.
 
 Students get:
 
-- A Python editor with line numbers and keyboard indentation
-- Separate **Run examples** and **Submit** actions
+- A Python editor with line numbers, keyboard indentation and full-box click focus
+- Separate **Run examples** and **Submit** actions, plus a two-step `Ctrl+Enter` (`⌘+Enter` on Mac) shortcut that runs examples first and submits once they pass unchanged
+- Difficulty tiers (**Seed**, **Sapling**, **Tōtara**) with shared XP and streak tracking
 - Beginner-friendly error messages
 - A searchable question library
 - Saved code drafts for every question
@@ -58,7 +63,7 @@ so other devices on the same network can use it.
 | `npm run lint` | Check the code |
 
 `npm run check` validates every question, runs every reference solution against
-every test in Pyodide (1,164 tests at the time of writing), tests the judge against
+every test in Pyodide (1,236 tests at the time of writing), tests the judge against
 hostile programs, then lints, type-checks and builds.
 
 ## Deploy
@@ -76,8 +81,8 @@ files. The browser then caches it.
 
 ## Add or change questions
 
-Each question is one readable YAML file in `questions/`. See
-[CONTRIBUTING.md](CONTRIBUTING.md).
+Each question is one readable YAML file in `questions/<tier>/` (`seed`, `sapling`,
+or `totara`). See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## How the judge works
 
@@ -92,7 +97,7 @@ variable.
 | Time limit | 2 seconds per test by default. The page, not the worker, measures time and terminates the whole worker at the limit, so no Python code can catch or delay it. The first example to hit the limit ends the run. |
 | Memory limit | 64 MB by default. The worker refuses WebAssembly heap growth beyond the limit, which makes Python raise `MemoryError`. Catching that error does not avoid the verdict. |
 | Output limit | 64 KB. |
-| Sandbox | A short list of built-ins and no imports. A source check also rejects `__dunder__` attributes and routes to interpreter frames, and an audit hook blocks file, network and process operations. |
+| Sandbox | A short list of built-ins and no imports in Seed (with curated read-only standard-library namespaces available in Sapling and Tōtara). A source check also rejects `__dunder__` attributes and routes to interpreter frames, and an audit hook blocks file, network and process operations. |
 | Saved progress | A completion counts only with a proof derived from the correct output of every test, checked against a commitment in the question feed. Editing local storage cannot produce one, and saved XP is capped at what the question can award. |
 
 Measured against a fresh interpreter, a program can always use 64 MB and is refused

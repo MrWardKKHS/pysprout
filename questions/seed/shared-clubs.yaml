@@ -1,0 +1,69 @@
+title: Shared Clubs
+category: Collections
+xp: 40
+order: 73
+story: Two students list the school clubs they attend. Count how many clubs appear on both lists.
+input: The first line gives how many clubs the first student lists, followed by one club per line. The next line gives the second list's size, followed by one club per line.
+output: Print the number of clubs both students attend.
+thingsToKnow:
+  - Each student lists a club at most once.
+  - Club names are lowercase words.
+examples:
+  - input: |-
+      3
+      chess
+      robotics
+      art
+      2
+      art
+      chess
+    output: 2
+    explanation: Both students attend chess and art.
+  - input: |-
+      2
+      drama
+      music
+      2
+      sport
+      chess
+    output: 0
+    explanation: The lists have no club in common.
+hiddenTests:
+  - input: |-
+      1
+      a
+      1
+      a
+    output: 1
+  - input: |-
+      3
+      a
+      b
+      c
+      3
+      a
+      b
+      c
+    output: 3
+  - input: |-
+      1
+      x
+      3
+      a
+      b
+      c
+    output: 0
+hint: Store each list as a set. A set intersection contains the names shared by both.
+solution: |-
+  first_count = int(input())
+  first = set()
+  for repeat in range(first_count):
+      first.add(input())
+  second_count = int(input())
+  second = set()
+  for repeat in range(second_count):
+      second.add(input())
+  print(len(first & second))
+concepts:
+  - sets
+  - intersection

@@ -14,6 +14,7 @@ export type JudgeableProblem = {
   revision: string;
   examples: Example[];
   limits: Limits;
+  allowedImports?: string[];
   proofCommitment: string;
 };
 export type Result = {
@@ -99,13 +100,20 @@ class PythonWorker {
   }
 
   /** Runs one test case. Calls are queued, as a worker runs one program at a time. */
-  run(code: string, stdin: string, limits: Limits) {
-    const job = this.queue.then(() => this.execute(code, stdin, limits));
+  run(code: string, stdin: string, limits: Limits, allowedImports: string[] = []) {
+    const job = this.queue.then(() =>
+      this.execute(code, stdin, limits, allowedImports),
+    );
     this.queue = job.catch(() => {});
     return job;
   }
 
-  private async execute(code: string, stdin: string, limits: Limits) {
+  private async execute(
+    code: string,
+    stdin: string,
+    limits: Limits,
+    allowedImports: string[],
+  ) {
     // A heap cannot shrink, so a lower limit needs a fresh interpreter.
     if (this.worker && limits.memoryMb < this.memoryMb) this.discard();
     this.memoryMb = Math.max(this.memoryMb, limits.memoryMb);
@@ -143,7 +151,13 @@ class PythonWorker {
           },
           discard: true,
         });
-      worker.postMessage({ id, code, stdin, memoryMb: limits.memoryMb });
+      worker.postMessage({
+        id,
+        code,
+        stdin,
+        memoryMb: limits.memoryMb,
+        allowedImports,
+      });
     });
   }
 }
@@ -205,7 +219,12 @@ export async function judgeSubmission(
   for (const test of tests) {
     if (signal?.aborted) return { accepted: false, results };
     // One test at a time, so hidden inputs reach the worker only as they are needed.
-    const raw = await python.run(code, test.input, problem.limits);
+    const raw = await python.run(
+      code,
+      test.input,
+      problem.limits,
+      problem.allowedImports ?? [],
+    );
     const output = normalizeOutput(raw.stdout);
     const passed = raw.verdict === 'finished' && test.matches(output);
     const verdict = passed

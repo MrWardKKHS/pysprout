@@ -1,0 +1,36 @@
+title: Banner Length
+category: Text
+xp: 10
+order: 117
+story: A printer needs the number of characters in a banner message so it can choose the paper width.
+input: One line of text.
+output: The number of characters, including spaces.
+thingsToKnow:
+  - The message contains from 1 to 100 characters.
+  - Every space is included in the character count.
+examples:
+  - input: |
+      GO TEAM
+    output: 7
+    explanation: The space is one of the seven characters.
+  - input: |
+      hello
+    output: 5
+    explanation: There are five letters.
+hiddenTests:
+  - input: |
+      A B C
+    output: 5
+  - input: |
+      !
+    output: 1
+  - input: |
+      Python 3
+    output: 8
+hint: Print len(message).
+solution: |-
+  message = input()
+  print(len(message))
+concepts:
+  - strings
+  - length

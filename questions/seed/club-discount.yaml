@@ -1,0 +1,58 @@
+title: Club Discount
+category: Choices
+xp: 20
+order: 173
+story: A shop gives a discount on orders of at least 20 dollars, but only to club members or customers under 18.
+input: The order total in whole dollars, then YES or NO for club membership, then the customer's age, one per line.
+output: Print DISCOUNT or FULL PRICE.
+thingsToKnow:
+  - The answer about membership is exactly YES or NO.
+  - The order must reach 20 dollars in every case.
+examples:
+  - input: |-
+      25
+      YES
+      40
+    output: DISCOUNT
+    explanation: A member with a big enough order.
+  - input: |-
+      15
+      YES
+      12
+    output: FULL PRICE
+    explanation: The order is too small, whoever is buying.
+hiddenTests:
+  - input: |-
+      20
+      NO
+      17
+    output: DISCOUNT
+  - input: |-
+      20
+      NO
+      18
+    output: FULL PRICE
+  - input: |-
+      19
+      NO
+      5
+    output: FULL PRICE
+  - input: |-
+      100
+      NO
+      50
+    output: FULL PRICE
+hint: Read your condition aloud. Does Python group the parts the same way you do?
+solution: |-
+  total = int(input())
+  member = input()
+  age = int(input())
+  if total >= 20 and (member == "YES" or age < 18):
+      print("DISCOUNT")
+  else:
+      print("FULL PRICE")
+concepts:
+  - and
+  - or
+  - boolean logic
+  - comparison

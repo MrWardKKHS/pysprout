@@ -1,0 +1,39 @@
+title: Porridge Check
+category: Choices
+xp: 20
+order: 161
+story: A porridge is just right only when it is hotter than 45 degrees and cooler than 60 degrees.
+input: One line gives the temperature in whole degrees.
+output: Print TOO COOL at 45 or below, TOO HOT at 60 or above, and JUST RIGHT otherwise.
+thingsToKnow:
+  - Exactly 45 is too cool and exactly 60 is too hot.
+examples:
+  - input: 50
+    output: JUST RIGHT
+    explanation: 50 is between the two limits.
+  - input: 45
+    output: TOO COOL
+    explanation: 45 is not hotter than 45.
+hiddenTests:
+  - input: 60
+    output: TOO HOT
+  - input: 46
+    output: JUST RIGHT
+  - input: 59
+    output: JUST RIGHT
+  - input: 0
+    output: TOO COOL
+hint: Test the values on either side of each limit by hand.
+solution: |-
+  temperature = int(input())
+  if temperature <= 45:
+      print("TOO COOL")
+  elif temperature >= 60:
+      print("TOO HOT")
+  else:
+      print("JUST RIGHT")
+concepts:
+  - comparison
+  - if
+  - elif
+  - boundary

@@ -1,0 +1,45 @@
+title: Matching Lockers
+category: Choices
+xp: 20
+order: 89
+story: Two students read the locker number from separate slips. The teacher wants to know whether the slips match.
+input: Two whole-number locker numbers, one per line.
+output: MATCH if they are equal, otherwise DIFFERENT.
+thingsToKnow:
+  - Locker numbers are whole numbers from 0 to 1,000.
+  - Print the result using capital letters.
+examples:
+  - input: |
+      42
+      42
+    output: MATCH
+    explanation: Both slips show 42.
+  - input: |
+      7
+      8
+    output: DIFFERENT
+    explanation: The numbers do not match.
+hiddenTests:
+  - input: |
+      0
+      0
+    output: MATCH
+  - input: |
+      101
+      110
+    output: DIFFERENT
+  - input: |
+      999
+      999
+    output: MATCH
+hint: Compare the two numbers with ==.
+solution: |-
+  first = int(input())
+  second = int(input())
+  if first == second:
+      print("MATCH")
+  else:
+      print("DIFFERENT")
+concepts:
+  - equality
+  - conditionals

@@ -1,0 +1,42 @@
+title: Fair Tickets
+category: Numbers
+xp: 10
+order: 3
+story: A class is visiting the fair. Every ticket costs the same amount. Find how much the class must pay altogether.
+input: The first line gives the number of tickets. The second line gives the price of one ticket.
+output: Print the total cost.
+thingsToKnow:
+  - All prices are whole-dollar amounts.
+examples:
+  - input: |-
+      4
+      6
+    output: 24
+    explanation: Four tickets at six dollars each cost twenty-four dollars.
+  - input: |-
+      7
+      3
+    output: 21
+    explanation: Seven tickets at three dollars each cost twenty-one dollars.
+hiddenTests:
+  - input: |
+      1
+      50
+    output: 50
+  - input: |
+      12
+      5
+    output: 60
+  - input: |
+      0
+      8
+    output: 0
+hint: Read the number of tickets and the price separately. The total is one multiplied by the other.
+solution: |-
+  tickets = int(input())
+  price = int(input())
+  print(tickets * price)
+concepts:
+  - input
+  - integers
+  - multiplication

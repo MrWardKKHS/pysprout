@@ -76,7 +76,10 @@ through solving rather than having dedicated theory questions.
   times something occurs.
 - Revisit familiar concepts in different stories and combinations so practice
   can be spaced and interleaved without repeating an identical answer.
-- Use base XP bands of 50, 75, 100, 125, or 150 to reflect expected effort.
+- Use base XP bands to reflect expected effort within each tier:
+  - **Seed** (`questions/seed/`): `10, 20, 30, 40, or 50`
+  - **Sapling** (`questions/sapling/`): `40, 60, 80, 100, or 120`
+  - **Tōtara** (`questions/totara/`): `80, 100, 120, 150, or 200`
   Do not inflate rewards for incidental story complexity.
 - Students receive an additional independence bonus when they solve without
   opening help. Failed runs and submissions never reduce a reward.
@@ -89,9 +92,8 @@ through solving rather than having dedicated theory questions.
   full solution. The app may separately link to a curated syntax refresher.
 - Solutions should be short, readable beginner Python with descriptive names.
 - Do not use functions merely to demonstrate functions.
-- Each problem needs at least two visible tests and at least three hidden tests.
-  A program that reads no input has only one possible run, so it needs just one
-  visible test and no hidden tests.
+- Every problem must read input and needs at least two visible tests and at
+  least three hidden tests.
 - Hidden tests must not all expect the same answer, and they may expect no output.
 - Output whitespace is ignored when judging, so a question cannot test exact
   spacing.
@@ -104,7 +106,21 @@ through solving rather than having dedicated theory questions.
 
 ## Data locations and checks
 
-- Editable source: one YAML file per question in `questions/`, named after its ID
+- Editable source: one YAML file per question in `questions/<tier>/` (`seed`,
+  `sapling`, or `totara`), named after its globally unique ID.
+- The strict beginner rules above (single input value per line, no imports, no
+  pronumerals, no functions as a topic) apply to **Seed**.
+- **Sapling** introduces conceptually harder ideas (multi-value inputs, helper
+  functions, queues, dictionaries, flood fill, sliding windows, and curated
+  `math`/`collections`/`string`/`itertools` imports), while keeping input sizes
+  modest so a straightforward or naive approach still passes comfortably.
+- **Tōtara** targets senior competition algorithms and data structures (plus
+  `bisect`/`heapq`/`functools`) and should set deliberate `limits` from the
+  standard options (`0.5`, `1`, or `2` seconds; `32`, `64`, or `128` MB) with
+  hidden tests that target common suboptimal approaches (e.g. quadratic time,
+  adjacency matrices, coordinate arrays) and edge cases. Be generous with time
+  limits since Pyodide runs on students' own devices — optimal solutions should
+  finish with wide headroom (typically under ~10–15% of the time limit).
 - `CONTRIBUTING.md` describes the file format and how to add a question.
 - `public/bank/` is generated and not committed. Never edit it directly.
 - Changing a test's output, or adding, removing or reordering tests, makes

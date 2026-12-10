@@ -1,0 +1,74 @@
+title: Pick a Card
+category: Collections
+xp: 30
+order: 141
+story: A magician fans out a hand of cards and an audience member takes the card at a chosen position.
+input: The number of cards, then each card, one per line. The final line gives the position chosen, counting from 1.
+output: The chosen card on the first line. On the second line, the cards left in the hand, separated by spaces.
+thingsToKnow:
+  - There will be from 2 to 20 cards.
+  - The position always exists.
+examples:
+  - input: |-
+      4
+      ace
+      king
+      nine
+      six
+      2
+    output: |-
+      king
+      ace nine six
+    explanation: The king is taken and the rest close up.
+  - input: |-
+      2
+      two
+      ten
+      2
+    output: |-
+      ten
+      two
+    explanation: Taking the last card leaves the first.
+hiddenTests:
+  - input: |-
+      2
+      a
+      b
+      1
+    output: |-
+      a
+      b
+  - input: |-
+      3
+      x
+      y
+      z
+      3
+    output: |-
+      z
+      x y
+  - input: |-
+      5
+      v
+      w
+      x
+      y
+      z
+      3
+    output: |-
+      x
+      v w y z
+hint: Some ways of taking an item out of a list also hand it back to you.
+solution: |-
+  count = int(input())
+  cards = []
+  for repeat in range(count):
+      cards.append(input())
+  position = int(input())
+  chosen = cards.pop(position - 1)
+  print(chosen)
+  print(*cards)
+concepts:
+  - lists
+  - removal
+  - indexing

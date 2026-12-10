@@ -1,0 +1,70 @@
+title: Clap and Stomp
+category: Repetition
+xp: 40
+order: 177
+story: A class counts aloud. On multiples of 3 they clap, on multiples of 5 they stomp, and on multiples of both they do both.
+input: One line gives the final number in the count.
+output: "One line for each number from 1 to the final number: CLAP, STOMP or BOTH when one applies, otherwise the number itself."
+thingsToKnow:
+  - The final number is from 1 to 100.
+examples:
+  - input: 5
+    output: |-
+      1
+      2
+      CLAP
+      4
+      STOMP
+    explanation: 3 is a clap and 5 is a stomp.
+  - input: 15
+    output: |-
+      1
+      2
+      CLAP
+      4
+      STOMP
+      CLAP
+      7
+      8
+      CLAP
+      STOMP
+      11
+      CLAP
+      13
+      14
+      BOTH
+    explanation: 15 is a multiple of both.
+hiddenTests:
+  - input: 1
+    output: 1
+  - input: 3
+    output: |-
+      1
+      2
+      CLAP
+  - input: 6
+    output: |-
+      1
+      2
+      CLAP
+      4
+      STOMP
+      CLAP
+hint: Which case needs to be checked first so it does not get caught by another?
+solution: |-
+  final = int(input())
+  for number in range(1, final + 1):
+      if number % 3 == 0 and number % 5 == 0:
+          print("BOTH")
+      elif number % 3 == 0:
+          print("CLAP")
+      elif number % 5 == 0:
+          print("STOMP")
+      else:
+          print(number)
+concepts:
+  - for loop
+  - remainder
+  - and
+  - if
+  - elif

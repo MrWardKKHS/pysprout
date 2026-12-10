@@ -1,0 +1,60 @@
+title: Finishing Place
+category: Collections
+xp: 30
+order: 132
+story: A results board stores every finisher in order. A parent asks who finished in a particular place.
+input: The number of finishers, then each name in finishing order, one per line. The final line gives the place to look up.
+output: The name of the runner in that place.
+thingsToKnow:
+  - There will be from 1 to 30 finishers.
+  - Places count from 1, and the place always exists.
+examples:
+  - input: |-
+      4
+      Mia
+      Leo
+      Ari
+      Zoe
+      2
+    output: Leo
+    explanation: Leo finished second.
+  - input: |-
+      2
+      Sam
+      Jo
+      1
+    output: Sam
+    explanation: Sam finished first.
+hiddenTests:
+  - input: |-
+      1
+      Kim
+      1
+    output: Kim
+  - input: |-
+      3
+      A
+      B
+      C
+      3
+    output: C
+  - input: |-
+      5
+      P
+      Q
+      R
+      S
+      T
+      4
+    output: S
+hint: People count places from 1. Does Python count the same way?
+solution: |-
+  count = int(input())
+  runners = []
+  for repeat in range(count):
+      runners.append(input())
+  place = int(input())
+  print(runners[place - 1])
+concepts:
+  - lists
+  - indexing

@@ -11,6 +11,7 @@ import {
   unsealPack,
 } from '../src/lib/judge/core.mjs';
 import { createSandbox } from '../public/judge/sandbox.mjs';
+import { TIERS_BY_ID } from '../src/lib/tiers.mjs';
 import { loadQuestion, loadQuestionText, validateQuestion } from './questions.mjs';
 
 let sandbox = await createSandbox(loadPyodide);
@@ -27,8 +28,8 @@ async function test(name, body) {
 }
 
 // A real judge replaces the interpreter after a limit is hit, so do the same here.
-async function run(code, stdin = '') {
-  const result = sandbox.run(code, stdin, 64);
+async function run(code, stdin = '', allowedImports = []) {
+  const result = sandbox.run(code, stdin, 64, allowedImports);
   if (result.discard) sandbox = await createSandbox(loadPyodide);
   return result;
 }
@@ -148,6 +149,27 @@ await test('classes and __name__ still work', async () => {
     'class Box:\n    def __init__(self, n):\n        self.n = n\nif __name__ == "__main__":\n    print(Box(3).n)';
   assert.equal((await run(code)).stdout, '3\n');
 });
+await test('seed blocks even whitelisted stdlib modules by default', async () => {
+  const result = await run('import math\nprint(math.sqrt(9))');
+  assert.equal(result.verdict, 'runtime_error');
+});
+await test('allowed imports work cleanly for higher tiers', async () => {
+  const code =
+    'import math\nfrom collections import Counter, deque\nfrom bisect import bisect_left\nfrom heapq import heappush, heappop\nq = deque([1, 2])\nq.append(3)\nh = []\nheappush(h, 4)\nheappush(h, 1)\nprint(math.isqrt(16), Counter("aba")["a"], q.popleft(), bisect_left([1, 3, 5], 3), heappop(h))';
+  const result = await run(code, '', ['math', 'collections', 'bisect', 'heapq']);
+  assert.equal(result.verdict, 'finished');
+  assert.equal(result.stdout, '4 2 1 1 1\n');
+});
+await test('unlisted imports stay blocked even when some imports are allowed', async () => {
+  const result = await run('import os\nprint(os)', '', ['math', 'collections']);
+  assert.equal(result.verdict, 'runtime_error');
+  assert.equal(result.stdout, '');
+});
+await test('allowed modules do not expose internal submodules such as collections.sys', async () => {
+  const result = await run('import collections\nprint(collections.sys)', '', ['collections']);
+  assert.equal(result.verdict, 'runtime_error');
+  assert.equal(result.stdout, '');
+});
 
 console.log('Correctness rules');
 await test('whitespace rules match the bank builder', () => {
@@ -161,10 +183,13 @@ await test('a hidden input cannot be read back through an error message', () => 
   assert.doesNotMatch(friendlyMessage('runtime_error', error, false), /SECRET-INPUT/);
 });
 
-const problems = JSON.parse(readFileSync('public/bank/questions.json', 'utf8'));
-const feed = readFileSync('public/bank/questions.json', 'utf8');
+const tiersData = JSON.parse(readFileSync('public/bank/tiers.json', 'utf8'));
+const problems = tiersData.tiers.flatMap((tier) =>
+  JSON.parse(readFileSync(`public/bank/${tier.id}/questions.json`, 'utf8')),
+);
+const feed = readFileSync('public/bank/seed/questions.json', 'utf8');
 const problem = problems.find((item) => item.id === 'alarm-code');
-const source = loadQuestion('questions/alarm-code.yaml');
+const source = loadQuestion('questions/seed/alarm-code.yaml');
 const pack = unsealPack(
   problem.id,
   JSON.parse(readFileSync('public/bank/packs/alarm-code.json', 'utf8')).sealed,
@@ -225,9 +250,12 @@ await test('an unquoted " #" is an error, not a shortened value', () => {
   assert.equal(loadQuestionText('output: Item#3').output, 'Item#3');
   assert.equal(loadQuestionText('# a note\noutput: x').output, 'x');
 });
-await test('a question that reads nothing needs one example and no hidden tests', () => {
+await test('a question that reads nothing is refused', () => {
   const noInput = { ...source, examples: [{ input: '', output: 'Hello', explanation: 'x' }], hiddenTests: undefined };
-  assert.deepEqual(validateQuestion(noInput), []);
+  const errors = validateQuestion(noInput);
+  assert.ok(errors.includes('questions must read input'));
+  assert.ok(errors.includes('at least two visible examples are required'));
+  assert.ok(errors.includes('at least three hidden tests are required'));
 });
 await test('a question that reads input still needs examples and hidden tests', () => {
   const errors = validateQuestion({ ...source, examples: [source.examples[0]], hiddenTests: [] });
@@ -246,8 +274,40 @@ await test('Windows line endings do not change a value', () => {
   assert.equal(loadQuestionText('input: |-\r\n  a\r\n  b\r\n').input, 'a\nb');
 });
 await test('every question in the bank is valid', () => {
-  for (const item of problems)
-    assert.deepEqual(validateQuestion(loadQuestion(`questions/${item.id}.yaml`)), []);
+  for (const item of problems) {
+    const tier = TIERS_BY_ID[item.tier];
+    assert.deepEqual(
+      validateQuestion(loadQuestion(`questions/${item.tier}/${item.id}.yaml`), tier),
+      [],
+    );
+  }
+});
+await test('tier validation enforces tier XP bands, categories, and imports', () => {
+  const seedInvalid = validateQuestion({ ...source, xp: '75', allowedImports: ['math'] }, TIERS_BY_ID.seed);
+  assert.ok(seedInvalid.some((error) => error.includes('Seed band')));
+  assert.ok(seedInvalid.some((error) => error.includes('cannot allow imports')));
+  const saplingValid = validateQuestion(
+    { ...source, category: 'Algorithms', xp: '60', allowedImports: ['math', 'collections'] },
+    TIERS_BY_ID.sapling,
+  );
+  assert.deepEqual(saplingValid, []);
+  const totaraValid = validateQuestion(
+    {
+      ...source,
+      category: 'Graphs',
+      xp: '120',
+      limits: { timeSeconds: '0.5', memoryMb: '32' },
+      allowedImports: ['heapq', 'bisect'],
+    },
+    TIERS_BY_ID.totara,
+  );
+  assert.deepEqual(totaraValid, []);
+  const badLimits = validateQuestion(
+    { ...source, limits: { timeSeconds: '3', memoryMb: '50' } },
+    TIERS_BY_ID.seed,
+  );
+  assert.ok(badLimits.some((error) => error.includes('time limit')));
+  assert.ok(badLimits.some((error) => error.includes('memory limit')));
 });
 await test('a misspelled field is reported', () => {
   const broken = { ...source, hiddentests: [] };

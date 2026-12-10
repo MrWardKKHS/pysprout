@@ -1,0 +1,72 @@
+title: Postage Stamps
+category: Dynamic programming
+xp: 150
+order: 4
+limits:
+  timeSeconds: 2
+  memoryMb: 32
+story: A post shop stocks stamps of several exact cent values, with an unlimited supply of each denomination. Given a target postage amount in cents, find the fewest stamps needed to make that exact total, or print -1 if the exact amount cannot be made.
+input: "The first line gives two space-separated integers: the number of stamp denominations and the target amount in cents. The second line gives the stamp values separated by spaces."
+output: "Print a single integer: the fewest stamps needed to reach the target amount, or -1 if it is impossible."
+thingsToKnow:
+  - There are between 1 and 50 stamp denominations, each between 1 and 10000 cents.
+  - The target amount is between 0 and 20000 cents.
+  - Always picking the largest stamp that fits does not always give the fewest stamps.
+examples:
+  - input: |-
+      3 11
+      1 5 6
+    output: 2
+    explanation: Using one 5-cent stamp and one 6-cent stamp makes 11 cents with 2 stamps (picking 6 + five 1s would take 6 stamps).
+  - input: |-
+      2 7
+      4 6
+    output: -1
+    explanation: Both denominations are even, so no combination can total 7 cents.
+hiddenTests:
+  - input: |-
+      3 0
+      2 5 10
+    output: 0
+  - input: |-
+      4 27
+      1 4 9 12
+    output: 3
+  - input: |-
+      3 30
+      1 10 25
+    output: 3
+  - input: |-
+      2 13
+      3 5
+    output: 3
+  - input: |-
+      2 11
+      4 6
+    output: -1
+  - input: |-
+      4 5
+      10 20 5 5
+    output: 1
+  - input: |-
+      20 19997
+      29 37 43 53 61 71 83 97 109 127 139 151 173 191 211 233 257 271 283 307
+    output: 67
+hint: "Build up the fewest stamps needed for every amount from 0 up to the target: for each amount, try adding each stamp value to an already-solved smaller amount."
+solution: |-
+  _, target = map(int, input().split())
+  stamps = list(map(int, input().split()))
+  impossible = target + 1
+  best = [impossible] * (target + 1)
+  best[0] = 0
+  for stamp in stamps:
+      for amount in range(stamp, target + 1):
+          candidate = best[amount - stamp] + 1
+          if candidate < best[amount]:
+              best[amount] = candidate
+  print(-1 if best[target] == impossible else best[target])
+concepts:
+  - dynamic programming
+  - algorithms
+  - lists
+  - loops

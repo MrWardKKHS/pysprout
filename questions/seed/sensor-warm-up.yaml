@@ -1,0 +1,59 @@
+title: Sensor Warm-Up
+category: Collections
+xp: 30
+order: 135
+story: A science sensor gives unreliable readings when it starts up and when it shuts down, so the first and last readings are thrown away.
+input: The number of readings, then each reading, one per line.
+output: The remaining readings on one line, separated by spaces.
+thingsToKnow:
+  - There will be from 3 to 30 readings.
+examples:
+  - input: |-
+      5
+      9
+      12
+      13
+      11
+      2
+    output: 12 13 11
+    explanation: The 9 and the 2 are discarded.
+  - input: |-
+      3
+      1
+      7
+      1
+    output: 7
+    explanation: Only the middle reading remains.
+hiddenTests:
+  - input: |-
+      4
+      1
+      2
+      3
+      4
+    output: 2 3
+  - input: |-
+      6
+      5
+      5
+      6
+      6
+      5
+      5
+    output: 5 6 6 5
+  - input: |-
+      3
+      0
+      0
+      9
+    output: 0
+hint: You can take a section of a list without knowing exactly how long the list is.
+solution: |-
+  count = int(input())
+  readings = []
+  for repeat in range(count):
+      readings.append(int(input()))
+  print(*readings[1:-1])
+concepts:
+  - lists
+  - slicing

@@ -1,0 +1,48 @@
+title: Timer Display
+category: Numbers
+xp: 10
+order: 87
+story: A game timer stores a duration as seconds but the display shows whole minutes and leftover seconds.
+input: The total number of seconds.
+output: The whole minutes on the first line and leftover seconds on the second line.
+thingsToKnow:
+  - The duration is from 0 to 100,000 seconds.
+  - Leftover seconds will always be from 0 to 59.
+examples:
+  - input: |
+      125
+    output: |-
+      2
+      5
+    explanation: 125 seconds is 2 full minutes with 5 seconds left.
+  - input: |
+      60
+    output: |-
+      1
+      0
+    explanation: Exactly one minute has no seconds left over.
+hiddenTests:
+  - input: |
+      59
+    output: |-
+      0
+      59
+  - input: |
+      360
+    output: |-
+      6
+      0
+  - input: |
+      3671
+    output: |-
+      61
+      11
+hint: Use 60 for both the whole-number division and the remainder.
+solution: |-
+  seconds = int(input())
+  print(seconds // 60)
+  print(seconds % 60)
+concepts:
+  - integer division
+  - modulo
+  - output

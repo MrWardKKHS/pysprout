@@ -1,0 +1,69 @@
+title: Noughts and Crosses Winner
+category: Grids
+xp: 50
+order: 213
+story: A game screen reads a noughts and crosses board and announces any winner.
+input: "Three lines give the board rows. Each row has three characters: X, O or a dot for an empty square."
+output: Print X or O if that player has three in a row across, down or diagonally. Otherwise, print NONE.
+thingsToKnow:
+  - At most one player has three in a row.
+  - The board may not be finished.
+examples:
+  - input: |-
+      XXX
+      O.O
+      ...
+    output: X
+    explanation: The top row belongs to X.
+  - input: |-
+      XO.
+      OX.
+      ..X
+    output: X
+    explanation: The diagonal belongs to X.
+hiddenTests:
+  - input: |-
+      O.X
+      O.X
+      O..
+    output: O
+  - input: |-
+      XO.
+      OX.
+      O.X
+    output: X
+  - input: |-
+      XOX
+      XOO
+      OXX
+    output: NONE
+  - input: |-
+      ..O
+      .O.
+      O..
+    output: O
+  - input: |-
+      ...
+      ...
+      ...
+    output: NONE
+hint: There are eight lines to check. Could you collect them all and check them in one go?
+solution: |-
+  rows = [input(), input(), input()]
+  lines = [rows[0], rows[1], rows[2]]
+  for column in range(3):
+      lines.append(rows[0][column] + rows[1][column] + rows[2][column])
+  lines.append(rows[0][0] + rows[1][1] + rows[2][2])
+  lines.append(rows[0][2] + rows[1][1] + rows[2][0])
+  if "XXX" in lines:
+      print("X")
+  elif "OOO" in lines:
+      print("O")
+  else:
+      print("NONE")
+concepts:
+  - 2D data
+  - strings
+  - lists
+  - indexing
+  - membership

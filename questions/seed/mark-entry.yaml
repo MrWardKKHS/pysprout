@@ -1,0 +1,41 @@
+title: Mark Entry
+category: Choices
+xp: 20
+order: 175
+story: A mark book accepts marks from 0 through 100. A valid mark of 50 or more is a pass.
+input: One line gives the mark as a whole number.
+output: Print INVALID if the mark is outside the allowed range, PASS for a valid mark of 50 or more, and FAIL for any other valid mark.
+thingsToKnow:
+  - Marks can be typed incorrectly, so they may be negative or too large.
+examples:
+  - input: 72
+    output: PASS
+    explanation: 72 is valid and at least 50.
+  - input: 101
+    output: INVALID
+    explanation: The highest allowed mark is 100.
+hiddenTests:
+  - input: 100
+    output: PASS
+  - input: 0
+    output: FAIL
+  - input: -1
+    output: INVALID
+  - input: 50
+    output: PASS
+  - input: 49
+    output: FAIL
+hint: Deal with the marks that should not exist first.
+solution: |-
+  mark = int(input())
+  if mark < 0 or mark > 100:
+      print("INVALID")
+  elif mark >= 50:
+      print("PASS")
+  else:
+      print("FAIL")
+concepts:
+  - or
+  - comparison
+  - if
+  - elif

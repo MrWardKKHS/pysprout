@@ -1,0 +1,46 @@
+title: Same Path Side
+category: Number patterns
+xp: 20
+order: 106
+story: Houses with even numbers are on one side of a path and odd numbers are on the other. Two friends want to know whether their houses share a side.
+input: Two whole-number house numbers, one per line.
+output: SAME if both are even or both are odd, otherwise OPPOSITE.
+thingsToKnow:
+  - House numbers are positive whole numbers.
+  - Two even numbers share a side, and two odd numbers share a side.
+examples:
+  - input: |
+      12
+      28
+    output: SAME
+    explanation: Both house numbers are even.
+  - input: |
+      7
+      20
+    output: OPPOSITE
+    explanation: One is odd and one is even.
+hiddenTests:
+  - input: |
+      3
+      9
+    output: SAME
+  - input: |
+      100
+      1
+    output: OPPOSITE
+  - input: |
+      44
+      46
+    output: SAME
+hint: Compare the two remainders after division by 2.
+solution: |-
+  first = int(input())
+  second = int(input())
+  if first % 2 == second % 2:
+      print("SAME")
+  else:
+      print("OPPOSITE")
+concepts:
+  - modulo
+  - equality
+  - conditionals

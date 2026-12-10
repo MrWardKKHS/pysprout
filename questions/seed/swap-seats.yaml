@@ -1,0 +1,82 @@
+title: Swap Seats
+category: Collections
+xp: 30
+order: 153
+story: Two students ask their teacher to swap seats in the row.
+input: The number of seats, then each student's name, one per line. The final two lines give the seat positions to swap, counting from 1.
+output: The row after the swap, one name per line.
+thingsToKnow:
+  - There will be from 2 to 20 seats.
+  - Both positions exist, and they may be the same seat.
+examples:
+  - input: |-
+      3
+      Mia
+      Leo
+      Ari
+      1
+      3
+    output: |-
+      Ari
+      Leo
+      Mia
+    explanation: Mia and Ari trade places.
+  - input: |-
+      2
+      Sam
+      Jo
+      2
+      2
+    output: |-
+      Sam
+      Jo
+    explanation: A student swapping with themselves changes nothing.
+hiddenTests:
+  - input: |-
+      2
+      A
+      B
+      1
+      2
+    output: |-
+      B
+      A
+  - input: |-
+      4
+      P
+      Q
+      R
+      S
+      2
+      3
+    output: |-
+      P
+      R
+      Q
+      S
+  - input: |-
+      3
+      X
+      Y
+      Z
+      3
+      1
+    output: |-
+      Z
+      Y
+      X
+hint: If you overwrite one seat straight away, what happens to the student who was there?
+solution: |-
+  count = int(input())
+  seats = []
+  for repeat in range(count):
+      seats.append(input())
+  first = int(input()) - 1
+  second = int(input()) - 1
+  seats[first], seats[second] = seats[second], seats[first]
+  for student in seats:
+      print(student)
+concepts:
+  - lists
+  - indexing
+  - assignment

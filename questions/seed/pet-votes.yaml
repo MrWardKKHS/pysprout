@@ -1,0 +1,71 @@
+title: Class Pet Vote
+category: Collections
+xp: 50
+order: 46
+story: Students vote for a class pet. The teacher needs the animal with the most votes.
+input: The first line gives how many votes follow. Each remaining line gives one animal name.
+output: Print the animal with the most votes.
+thingsToKnow:
+  - There is always one clear winner.
+  - Animal names use lowercase letters.
+examples:
+  - input: |-
+      5
+      cat
+      dog
+      cat
+      fish
+      cat
+    output: cat
+    explanation: Cat receives three of the five votes.
+  - input: |-
+      5
+      rabbit
+      fish
+      fish
+      rabbit
+      fish
+    output: fish
+    explanation: Fish receives three votes and rabbit receives two.
+hiddenTests:
+  - input: |
+      1
+      gecko
+    output: gecko
+  - input: |
+      6
+      dog
+      cat
+      dog
+      bird
+      dog
+      cat
+    output: dog
+  - input: |
+      8
+      a
+      b
+      c
+      c
+      b
+      b
+      c
+      c
+    output: c
+hint: Use a dictionary to count each animal. Then find the animal whose count is greatest.
+solution: |-
+  vote_count = int(input())
+  votes = {}
+  for repeat in range(vote_count):
+      animal = input()
+      votes[animal] = votes.get(animal, 0) + 1
+  winner = ""
+  best = 0
+  for animal in votes:
+      if votes[animal] > best:
+          best = votes[animal]
+          winner = animal
+  print(winner)
+concepts:
+  - dictionaries
+  - frequencies

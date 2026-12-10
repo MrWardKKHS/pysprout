@@ -1,0 +1,57 @@
+title: Water Tank
+category: Repetition
+xp: 40
+order: 65
+story: A tank starts with some litres of water. The same amount is used each day until less than that daily amount remains.
+input: The first line gives the starting litres. The second line gives the litres used each full day.
+output: Print the number of full days the usual amount can be used. Print the leftover litres on the next line.
+thingsToKnow:
+  - Both inputs are positive whole numbers.
+examples:
+  - input: |-
+      50
+      12
+    output: |-
+      4
+      2
+    explanation: Four full days use forty-eight litres, leaving two.
+  - input: |-
+      20
+      25
+    output: |-
+      0
+      20
+    explanation: There is not enough water for one full day.
+hiddenTests:
+  - input: |-
+      10
+      5
+    output: |-
+      2
+      0
+  - input: |-
+      1
+      1
+    output: |-
+      1
+      0
+  - input: |-
+      99
+      10
+    output: |-
+      9
+      9
+hint: Repeatedly subtract the daily use while enough water remains, counting each subtraction.
+solution: |-
+  water = int(input())
+  daily = int(input())
+  days = 0
+  while water >= daily:
+      water -= daily
+      days += 1
+  print(days)
+  print(water)
+concepts:
+  - while loop
+  - simulation
+  - remainder

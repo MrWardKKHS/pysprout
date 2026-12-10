@@ -1,0 +1,54 @@
+title: Solar Peak
+category: Algorithms
+xp: 100
+order: 4
+story: A school's rooftop solar panel logs the kilowatt-hours generated each hour. The caretaker wants to find the highest total energy generated across any consecutive block of a given number of hours.
+input: "The first line gives two space-separated integers: the number of hourly readings and the block length. The second line gives the hourly readings separated by spaces."
+output: "Print a single integer: the maximum total energy across any consecutive block of that length."
+thingsToKnow:
+  - There are between 1 and 500 readings, and the block length is between 1 and the number of readings.
+  - Each hourly reading is an integer between 0 and 10000.
+examples:
+  - input: |-
+      6 3
+      2 5 1 8 3 4
+    output: 15
+    explanation: The consecutive 3-hour blocks sum to 8, 14, 12, and 15, so the highest total is 15 (from 8, 3, 4).
+  - input: |-
+      4 4
+      3 0 2 5
+    output: 10
+    explanation: The only 4-hour block uses all four readings, totalling 10.
+hiddenTests:
+  - input: |-
+      5 1
+      4 9 2 7 5
+    output: 9
+  - input: |-
+      5 2
+      0 0 0 0 0
+    output: 0
+  - input: |-
+      7 3
+      10 1 1 1 1 1 9
+    output: 12
+  - input: |-
+      8 4
+      1 2 3 4 5 6 7 8
+    output: 26
+hint: Slide a block of the given length across the readings from left to right and keep track of the largest block total you find.
+solution: |-
+  total_hours, block = map(int, input().split())
+  readings = list(map(int, input().split()))
+  window = sum(readings[:block])
+  best = window
+  for index in range(block, total_hours):
+      window += readings[index] - readings[index - block]
+      if window > best:
+          best = window
+  print(best)
+concepts:
+  - lists
+  - loops
+  - sliding window
+  - accumulator

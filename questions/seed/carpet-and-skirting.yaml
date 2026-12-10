@@ -1,0 +1,53 @@
+title: Carpet and Skirting
+category: Numbers
+xp: 10
+order: 88
+story: A rectangular classroom is being renovated. The builder needs to know how much carpet covers the floor and how much skirting board runs around the walls.
+input: The whole-number length, then width, in metres, one per line.
+output: The floor area on the first line and the distance around the room on the second.
+thingsToKnow:
+  - The length and width are from 1 to 100 metres.
+examples:
+  - input: |-
+      5
+      3
+    output: |-
+      15
+      16
+    explanation: 5 times 3 for the floor, and two lengths plus two widths for the walls.
+  - input: |-
+      10
+      10
+    output: |-
+      100
+      40
+    explanation: A square room still has four walls.
+hiddenTests:
+  - input: |-
+      1
+      1
+    output: |-
+      1
+      4
+  - input: |-
+      100
+      2
+    output: |-
+      200
+      204
+  - input: |-
+      7
+      4
+    output: |-
+      28
+      22
+hint: These are two separate calculations using the same two measurements.
+solution: |-
+  length = int(input())
+  width = int(input())
+  print(length * width)
+  print(2 * length + 2 * width)
+concepts:
+  - integers
+  - multiplication
+  - addition

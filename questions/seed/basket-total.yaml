@@ -1,0 +1,42 @@
+title: Basket Total
+category: Numbers
+xp: 10
+order: 1
+story: Mia picked apples into two baskets. She wants to know how many apples she collected altogether.
+input: The first line is the number of apples in the first basket. The second line is the number in the second basket.
+output: Print the total number of apples.
+thingsToKnow:
+  - Each basket contains from 0 to 1,000 apples.
+examples:
+  - input: |-
+      3
+      5
+    output: 8
+    explanation: Three apples and five apples make eight altogether.
+  - input: |-
+      12
+      7
+    output: 19
+    explanation: The two baskets contain nineteen apples.
+hiddenTests:
+  - input: |
+      0
+      0
+    output: 0
+  - input: |
+      -4
+      9
+    output: 5
+  - input: |
+      123
+      456
+    output: 579
+hint: Read each basket count on its own line, turn both into integers, then add them.
+solution: |-
+  first_basket = int(input())
+  second_basket = int(input())
+  print(first_basket + second_basket)
+concepts:
+  - input
+  - integers
+  - addition

@@ -1,0 +1,76 @@
+title: Two Shelf Totals
+category: Repetition
+xp: 30
+order: 47
+story: A shop display has two shelves, and each shelf holds three boxes of marbles. The shopkeeper wants to know how many marbles are on each shelf.
+input: The first three lines give the marbles in each box on the top shelf. The next three lines give the marbles in each box on the bottom shelf.
+output: Print the top-shelf total on the first line and the bottom-shelf total on the second line.
+thingsToKnow:
+  - Each box holds from 0 to 100 marbles.
+examples:
+  - input: |-
+      2
+      3
+      4
+      5
+      1
+      2
+    output: |-
+      9
+      8
+    explanation: The top shelf holds 9 marbles and the bottom shelf holds 8.
+  - input: |-
+      0
+      0
+      7
+      1
+      1
+      1
+    output: |-
+      7
+      3
+    explanation: Empty boxes still count as boxes on the shelf.
+hiddenTests:
+  - input: |
+      1
+      1
+      1
+      2
+      2
+      2
+    output: |-
+      3
+      6
+  - input: |
+      100
+      0
+      50
+      25
+      25
+      25
+    output: |-
+      150
+      75
+  - input: |
+      0
+      0
+      0
+      0
+      0
+      0
+    output: |-
+      0
+      0
+hint: Each shelf is its own total, and the two shelves are read one after the other.
+solution: |-
+  top = 0
+  for box in range(3):
+      top += int(input())
+  bottom = 0
+  for box in range(3):
+      bottom += int(input())
+  print(top)
+  print(bottom)
+concepts:
+  - for loop
+  - accumulator

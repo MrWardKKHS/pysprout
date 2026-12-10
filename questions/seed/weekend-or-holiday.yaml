@@ -1,0 +1,46 @@
+title: Day Off
+category: Choices
+xp: 20
+order: 91
+story: The recreation centre is free to enter on weekends or public holidays.
+input: The day name, then YES or NO to say whether it is a public holiday, one per line.
+output: FREE if entry is free, otherwise PAY.
+thingsToKnow:
+  - The day uses its full English name with a capital first letter.
+  - The holiday answer is exactly YES or NO.
+examples:
+  - input: |
+      Saturday
+      NO
+    output: FREE
+    explanation: Saturday is a weekend day.
+  - input: |
+      Tuesday
+      YES
+    output: FREE
+    explanation: A public holiday is free even on Tuesday.
+hiddenTests:
+  - input: |
+      Monday
+      NO
+    output: PAY
+  - input: |
+      Sunday
+      YES
+    output: FREE
+  - input: |
+      Friday
+      NO
+    output: PAY
+hint: Check Saturday, Sunday, or a YES holiday answer.
+solution: |-
+  day = input()
+  holiday = input()
+  if day == "Saturday" or day == "Sunday" or holiday == "YES":
+      print("FREE")
+  else:
+      print("PAY")
+concepts:
+  - or
+  - equality
+  - conditionals

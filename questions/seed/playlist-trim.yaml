@@ -1,0 +1,79 @@
+title: Playlist Trim
+category: Collections
+xp: 30
+order: 142
+story: A student deletes a run of neighbouring songs from a playlist in one go.
+input: The number of songs, then each song, one per line. The next two lines give the first and last positions to delete, counting from 1.
+output: The songs that are left, one per line. If none are left, print EMPTY.
+thingsToKnow:
+  - There will be from 1 to 20 songs.
+  - The first position is not after the last position, and both exist.
+  - Both positions are deleted.
+examples:
+  - input: |-
+      5
+      a
+      b
+      c
+      d
+      e
+      2
+      4
+    output: |-
+      a
+      e
+    explanation: Songs two, three and four are deleted.
+  - input: |-
+      2
+      x
+      y
+      1
+      2
+    output: EMPTY
+    explanation: Every song is deleted.
+hiddenTests:
+  - input: |-
+      1
+      solo
+      1
+      1
+    output: EMPTY
+  - input: |-
+      3
+      p
+      q
+      r
+      1
+      1
+    output: |-
+      q
+      r
+  - input: |-
+      4
+      k
+      l
+      m
+      n
+      3
+      4
+    output: |-
+      k
+      l
+hint: Check carefully which positions Python includes when it describes a section of a list.
+solution: |-
+  count = int(input())
+  songs = []
+  for repeat in range(count):
+      songs.append(input())
+  first = int(input())
+  last = int(input())
+  del songs[first - 1:last]
+  if songs:
+      for song in songs:
+          print(song)
+  else:
+      print("EMPTY")
+concepts:
+  - lists
+  - slicing
+  - removal

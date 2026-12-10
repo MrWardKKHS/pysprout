@@ -1,0 +1,65 @@
+title: Score Search
+category: Collections
+xp: 30
+order: 44
+story: A tournament organiser wants to know whether a particular score appeared on the scoreboard.
+input: The first line gives how many scores follow. Each of those lines gives one score. The final line gives the score to find.
+output: Print FOUND if the score appears. Otherwise, print MISSING.
+thingsToKnow:
+  - There will be from 1 to 30 recorded scores.
+examples:
+  - input: |-
+      5
+      12
+      18
+      9
+      18
+      20
+      18
+    output: FOUND
+    explanation: Eighteen appears in the recorded scores.
+  - input: |-
+      3
+      4
+      7
+      10
+      6
+    output: MISSING
+    explanation: Six does not appear.
+hiddenTests:
+  - input: |
+      1
+      5
+      5
+    output: FOUND
+  - input: |
+      4
+      0
+      -1
+      2
+      9
+      3
+    output: MISSING
+  - input: |
+      5
+      8
+      8
+      8
+      8
+      8
+      8
+    output: FOUND
+hint: Store the scores, then use a membership check to see whether the final value is in the collection.
+solution: |-
+  score_count = int(input())
+  scores = []
+  for repeat in range(score_count):
+      scores.append(int(input()))
+  target = int(input())
+  if target in scores:
+      print("FOUND")
+  else:
+      print("MISSING")
+concepts:
+  - lists
+  - membership

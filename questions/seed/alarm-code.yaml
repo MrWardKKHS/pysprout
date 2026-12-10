@@ -1,0 +1,46 @@
+title: Alarm Code
+category: Choices
+xp: 20
+order: 58
+story: A shed alarm compares the entered code with the stored code and warns when they differ.
+input: The first line gives the stored code. The second line gives the entered code.
+output: Print ACCEPTED if the codes match. Otherwise, print WARNING.
+thingsToKnow:
+  - Codes may contain letters and digits.
+  - Capital letters are different from lowercase letters.
+examples:
+  - input: |-
+      A17
+      A17
+    output: ACCEPTED
+    explanation: The entered code exactly matches the stored code.
+  - input: |-
+      gate5
+      Gate5
+    output: WARNING
+    explanation: The capital letter makes the codes different.
+hiddenTests:
+  - input: |-
+      1
+      2
+    output: WARNING
+  - input: |-
+      abc
+      abc
+    output: ACCEPTED
+  - input: |-
+      007
+      7
+    output: WARNING
+hint: Compare the two complete strings. Any difference produces the warning.
+solution: |-
+  stored = input()
+  entered = input()
+  if entered != stored:
+      print("WARNING")
+  else:
+      print("ACCEPTED")
+concepts:
+  - equality
+  - not equal
+  - strings

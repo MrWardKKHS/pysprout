@@ -1,0 +1,48 @@
+title: Three Pocket Total
+category: Numbers
+xp: 10
+order: 81
+story: Mika empties three pockets after a school fair and wants to know how many tokens were collected altogether.
+input: Three whole-number token counts, one per line.
+output: The total number of tokens.
+thingsToKnow:
+  - Each pocket contains from 0 to 1,000 tokens.
+examples:
+  - input: |
+      4
+      7
+      2
+    output: 13
+    explanation: The three pockets contain 13 tokens altogether.
+  - input: |
+      0
+      5
+      5
+    output: 10
+    explanation: An empty pocket still contributes zero.
+hiddenTests:
+  - input: |
+      10
+      20
+      30
+    output: 60
+  - input: |
+      1
+      1
+      1
+    output: 3
+  - input: |
+      125
+      25
+      50
+    output: 200
+hint: Read all three counts, then add them.
+solution: |-
+  first = int(input())
+  second = int(input())
+  third = int(input())
+  print(first + second + third)
+concepts:
+  - integers
+  - addition
+  - input

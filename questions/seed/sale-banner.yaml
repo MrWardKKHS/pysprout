@@ -1,0 +1,33 @@
+title: Sale Banner
+category: Text
+xp: 10
+order: 180
+story: A shop may store banner text with decorative stars at its ends. The website wants only the words.
+input: One line of text, which may have stars at either end.
+output: The text with any stars at its ends removed.
+thingsToKnow:
+  - Stars in the middle stay.
+  - There is at least one character that is not a star.
+examples:
+  - input: "***SALE***"
+    output: SALE
+    explanation: Stars are removed from both ends.
+  - input: "**2*for*1"
+    output: 2*for*1
+    explanation: Middle stars stay.
+hiddenTests:
+  - input: "*a*"
+    output: a
+  - input: b***
+    output: b
+  - input: "***c"
+    output: c
+  - input: x
+    output: x
+hint: Check what a tidying method can do when you tell it which character to remove.
+solution: |-
+  banner = input()
+  print(banner.strip("*"))
+concepts:
+  - strings
+  - formatting

@@ -1,0 +1,70 @@
+title: Card Pair
+category: Collections
+xp: 50
+order: 78
+story: A player may choose two different cards from a hand. Check whether any pair makes the target score.
+input: The first line gives how many card values follow. Each card value is on its own line. The final line gives the target score.
+output: Print YES if two different cards can make the target. Otherwise, print NO.
+thingsToKnow:
+  - There will be from 2 to 20 cards.
+  - Cards in different positions may have the same value.
+examples:
+  - input: |-
+      4
+      2
+      7
+      4
+      9
+      11
+    output: YES
+    explanation: Two and nine make eleven.
+  - input: |-
+      3
+      1
+      2
+      3
+      10
+    output: NO
+    explanation: No two cards total ten.
+hiddenTests:
+  - input: |-
+      2
+      5
+      5
+      10
+    output: YES
+  - input: |-
+      2
+      5
+      1
+      10
+    output: NO
+  - input: |-
+      5
+      -2
+      0
+      3
+      8
+      10
+      6
+    output: YES
+hint: Try each card with every card after it. This avoids pairing a card with itself.
+solution: |-
+  count = int(input())
+  cards = []
+  for repeat in range(count):
+      cards.append(int(input()))
+  target = int(input())
+  found = False
+  for first in range(count):
+      for second in range(first + 1, count):
+          if cards[first] + cards[second] == target:
+              found = True
+  if found:
+      print("YES")
+  else:
+      print("NO")
+concepts:
+  - lists
+  - nested loops
+  - pair search

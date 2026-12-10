@@ -1,0 +1,34 @@
+title: Baggage Allowance
+category: Choices
+xp: 20
+order: 160
+story: An airline allows bags up to and including 23 kilograms. Anything heavier pays a fee.
+input: One line gives the weight of the bag in whole kilograms.
+output: Print OK if the bag is within the allowance. Otherwise, print FEE.
+thingsToKnow:
+  - A bag of exactly 23 kilograms is allowed.
+examples:
+  - input: 20
+    output: OK
+    explanation: 20 is under the allowance.
+  - input: 24
+    output: FEE
+    explanation: 24 is one kilogram too heavy.
+hiddenTests:
+  - input: 23
+    output: OK
+  - input: 1
+    output: OK
+  - input: 100
+    output: FEE
+hint: Decide carefully what should happen at exactly 23.
+solution: |-
+  weight = int(input())
+  if weight <= 23:
+      print("OK")
+  else:
+      print("FEE")
+concepts:
+  - comparison
+  - conditionals
+  - boundary

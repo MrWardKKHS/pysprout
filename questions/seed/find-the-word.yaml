@@ -1,0 +1,51 @@
+title: Find the Word
+category: Text
+xp: 20
+order: 181
+story: A reading app looks for a word in a sentence and jumps to where it starts.
+input: The sentence, then the word to find, one per line.
+output: The position of the first character of the first match, counting from 1. If there is no match, print NOT FOUND.
+thingsToKnow:
+  - Capital letters matter.
+  - Matches can be inside longer words.
+examples:
+  - input: |-
+      the cat sat
+      cat
+    output: 5
+    explanation: c is the fifth character.
+  - input: |-
+      the cat sat
+      dog
+    output: NOT FOUND
+    explanation: dog does not appear.
+hiddenTests:
+  - input: |-
+      aaa
+      a
+    output: 1
+  - input: |-
+      xyz
+      z
+    output: 3
+  - input: |-
+      Cat
+      cat
+    output: NOT FOUND
+  - input: |-
+      concatenate
+      cat
+    output: 4
+hint: Look for a string method that tells you where something is and what it reports when there is no match.
+solution: |-
+  sentence = input()
+  word = input()
+  position = sentence.find(word)
+  if position == -1:
+      print("NOT FOUND")
+  else:
+      print(position + 1)
+concepts:
+  - strings
+  - searching
+  - conditionals

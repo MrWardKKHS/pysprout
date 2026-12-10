@@ -1,0 +1,36 @@
+title: Greenhouse Check
+category: Choices
+xp: 20
+order: 57
+story: Seedlings are comfortable from 18 through 24 degrees. A sensor labels the greenhouse after each reading.
+input: One line gives the temperature in degrees Celsius.
+output: Print COMFORTABLE when the reading is from 18 through 24. Otherwise, print ADJUST.
+thingsToKnow:
+  - Both boundary temperatures are comfortable.
+examples:
+  - input: 20
+    output: COMFORTABLE
+    explanation: Twenty degrees is inside the comfortable range.
+  - input: 25
+    output: ADJUST
+    explanation: Twenty-five degrees is above the range.
+hiddenTests:
+  - input: 18
+    output: COMFORTABLE
+  - input: 24
+    output: COMFORTABLE
+  - input: 17
+    output: ADJUST
+  - input: -5
+    output: ADJUST
+hint: Check that the reading is at least 18 and at most 24.
+solution: |-
+  temperature = int(input())
+  if temperature >= 18 and temperature <= 24:
+      print("COMFORTABLE")
+  else:
+      print("ADJUST")
+concepts:
+  - and
+  - inclusive range
+  - boundaries

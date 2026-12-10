@@ -1,0 +1,39 @@
+title: Bus Timetable
+category: Numbers
+xp: 40
+order: 1
+story: Two bus routes both leave the depot at midnight. The first route departs every fixed number of minutes, and the second route departs on its own fixed interval. The dispatcher wants to know how many minutes until both routes next leave together, and how many joint departures happen during a shift (not counting minute 0).
+input: "One line containing three space-separated positive integers: the first route's interval in minutes, the second route's interval in minutes, and the length of the shift in minutes."
+output: "Print two space-separated integers: the minutes until the next joint departure, and the number of times both routes leave together from minute 1 to the end of the shift (inclusive)."
+thingsToKnow:
+  - Both route intervals are between 1 and 500.
+  - The shift length is between 1 and 10000.
+  - Minute 0 does not count toward the shift total.
+examples:
+  - input: 12 18 100
+    output: 36 2
+    explanation: Both routes leave together every 36 minutes, which happens twice by minute 100 (at minutes 36 and 72).
+  - input: 15 20 50
+    output: 60 0
+    explanation: Both routes next leave together at minute 60, which is after the 50-minute shift ends.
+hiddenTests:
+  - input: 6 6 30
+    output: 6 5
+  - input: 7 11 1000
+    output: 77 12
+  - input: 10 25 100
+    output: 50 2
+  - input: 14 21 41
+    output: 42 0
+hint: Both routes line up at every multiple of their least common multiple. Once you know that interval, integer division gives the count within the shift.
+solution: |-
+  import math
+
+  first, second, shift = map(int, input().split())
+  joint = math.lcm(first, second)
+  print(joint, shift // joint)
+concepts:
+  - integers
+  - integer division
+  - least common multiple
+  - math

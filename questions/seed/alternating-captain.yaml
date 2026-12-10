@@ -1,0 +1,39 @@
+title: Alternating Captain
+category: Number patterns
+xp: 20
+order: 101
+story: Rimu and Kauri take turns captaining practice sessions. Rimu leads odd-numbered sessions and Kauri leads even-numbered sessions.
+input: The whole-number session number.
+output: RIMU or KAURI.
+thingsToKnow:
+  - The session number is a positive whole number.
+  - Session 1 is led by Rimu.
+examples:
+  - input: |
+      1
+    output: RIMU
+    explanation: The first session is odd.
+  - input: |
+      8
+    output: KAURI
+    explanation: Eight is even.
+hiddenTests:
+  - input: |
+      19
+    output: RIMU
+  - input: |
+      100
+    output: KAURI
+  - input: |
+      43
+    output: RIMU
+hint: Check whether the session number is even.
+solution: |-
+  session = int(input())
+  if session % 2 == 0:
+      print("KAURI")
+  else:
+      print("RIMU")
+concepts:
+  - modulo
+  - conditionals

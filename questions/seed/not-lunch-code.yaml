@@ -1,0 +1,42 @@
+title: Not the Lunch Code
+category: Choices
+xp: 20
+order: 94
+story: The canteen uses the word LUNCH to open its ordering screen. Any other word should be rejected.
+input: One word.
+output: OPEN if the word is exactly LUNCH, otherwise CLOSED.
+thingsToKnow:
+  - The code is supplied as one word.
+  - Capital and lowercase letters are different.
+examples:
+  - input: |
+      LUNCH
+    output: OPEN
+    explanation: The exact code opens the screen.
+  - input: |
+      lunch
+    output: CLOSED
+    explanation: Lowercase text is different.
+hiddenTests:
+  - input: |
+      DINNER
+    output: CLOSED
+  - input: |
+      LUNCH!
+    output: CLOSED
+  - input: |
+      BREAKFAST
+    output: CLOSED
+  - input: LUNCH
+    output: OPEN
+hint: Reject the word when it is not equal to LUNCH.
+solution: |-
+  word = input()
+  if word != "LUNCH":
+      print("CLOSED")
+  else:
+      print("OPEN")
+concepts:
+  - not equal
+  - strings
+  - conditionals

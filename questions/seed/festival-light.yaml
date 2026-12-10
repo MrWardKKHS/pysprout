@@ -1,0 +1,39 @@
+title: Festival Light
+category: Choices
+xp: 20
+order: 30
+story: A festival light turns gold when its number is divisible by both 3 and 5.
+input: One line gives the light number.
+output: Print GOLD if the light turns gold. Otherwise, print BLUE.
+thingsToKnow:
+  - The light number is a positive whole number.
+examples:
+  - input: 30
+    output: GOLD
+    explanation: Thirty divides evenly by both three and five.
+  - input: 18
+    output: BLUE
+    explanation: Eighteen divides by three but not by five.
+hiddenTests:
+  - input: |
+      15
+    output: GOLD
+  - input: |
+      25
+    output: BLUE
+  - input: |
+      3
+    output: BLUE
+  - input: |
+      150
+    output: GOLD
+hint: Use the remainder from division by 3 and by 5. Both remainders must be zero.
+solution: |-
+  number = int(input())
+  if number % 3 == 0 and number % 5 == 0:
+      print("GOLD")
+  else:
+      print("BLUE")
+concepts:
+  - and
+  - divisibility

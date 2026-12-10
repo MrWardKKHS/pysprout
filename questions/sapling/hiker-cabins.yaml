@@ -1,0 +1,83 @@
+title: Hiker Cabins
+category: Grids
+xp: 120
+order: 5
+story: A national park map is drawn as a grid of dense bush (#) and open clearings (.). Two clearings belong to the same meadow if you can walk between them moving up, down, left, or right (not diagonally). Find how many separate meadows are on the map and the number of cells in the largest meadow.
+input: "The first line gives two space-separated integers: the number of rows and the number of columns. Each following line contains a row of . and # characters."
+output: "Print two space-separated integers: the number of separate meadows, and the size of the largest meadow. If there are no clearings at all, print 0 0."
+thingsToKnow:
+  - Both rows and columns are between 1 and 20.
+  - Diagonal clearings do not connect unless linked orthogonally through other clearings.
+examples:
+  - input: |-
+      4 5
+      ..#..
+      .##..
+      ###.#
+      ..#..
+    output: 3 7
+    explanation: There are 3 separate meadows with sizes 3 (top-left), 7 (right side), and 2 (bottom-left).
+  - input: |-
+      2 3
+      ###
+      ###
+    output: 0 0
+    explanation: There are no open clearings anywhere on the map.
+hiddenTests:
+  - input: |-
+      3 3
+      .#.
+      #.#
+      .#.
+    output: 5 1
+  - input: |-
+      3 4
+      ....
+      .##.
+      ....
+    output: 1 10
+  - input: |-
+      1 6
+      ..#.#.
+    output: 3 2
+  - input: |-
+      4 4
+      .#..
+      .#.#
+      ..#.
+      ###.
+    output: 3 4
+hint: Whenever you find an unvisited clearing, explore every connected clearing from it (for example with a queue) and mark them visited so each meadow is counted once.
+solution: |-
+  from collections import deque
+
+  rows, cols = map(int, input().split())
+  grid = [list(input().strip()) for _ in range(rows)]
+  meadows = 0
+  largest = 0
+
+  for start_r in range(rows):
+      for start_c in range(cols):
+          if grid[start_r][start_c] != ".":
+              continue
+          meadows += 1
+          size = 0
+          queue = deque([(start_r, start_c)])
+          grid[start_r][start_c] = "#"
+          while queue:
+              r, c = queue.popleft()
+              size += 1
+              for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                  nr, nc = r + dr, c + dc
+                  if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == ".":
+                      grid[nr][nc] = "#"
+                      queue.append((nr, nc))
+          if size > largest:
+              largest = size
+
+  print(meadows, largest)
+concepts:
+  - grids
+  - collections
+  - deque
+  - flood fill

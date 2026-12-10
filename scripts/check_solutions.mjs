@@ -15,8 +15,10 @@ if (!isMainThread) {
   const { loadPyodide } = await import('pyodide');
   const { createSandbox } = await import('../public/judge/sandbox.mjs');
   const sandbox = await createSandbox(loadPyodide);
-  parentPort.on('message', ({ code, stdin, memoryMb }) => {
-    parentPort.postMessage(sandbox.run(code, stdin, memoryMb));
+  parentPort.on('message', ({ code, stdin, memoryMb, allowedImports }) => {
+    parentPort.postMessage(
+      sandbox.run(code, stdin, memoryMb, allowedImports ?? []),
+    );
   });
   parentPort.postMessage('ready');
 } else {
@@ -38,7 +40,7 @@ function startThread() {
 function createRunner() {
   let thread = null;
   return {
-    async run(code, stdin, limits) {
+    async run(code, stdin, limits, allowedImports = []) {
       thread ??= await startThread();
       const current = thread;
       const started = performance.now();
@@ -51,7 +53,12 @@ function createRunner() {
           clearTimeout(timer);
           resolve(message);
         });
-        current.postMessage({ code, stdin, memoryMb: limits.memoryMb });
+        current.postMessage({
+          code,
+          stdin,
+          memoryMb: limits.memoryMb,
+          allowedImports,
+        });
       });
       if (raw.discard) {
         thread = null;
@@ -64,7 +71,10 @@ function createRunner() {
 }
 
 async function checkBank() {
-  const problems = JSON.parse(readFileSync('public/bank/questions.json', 'utf8'));
+  const { tiers } = JSON.parse(readFileSync('public/bank/tiers.json', 'utf8'));
+  const problems = tiers.flatMap((tier) =>
+    JSON.parse(readFileSync(`public/bank/${tier.id}/questions.json`, 'utf8')),
+  );
   const runner = createRunner();
   const failures = [];
   let tests = 0;
@@ -89,7 +99,12 @@ async function checkBank() {
     let solved = true;
     for (const [index, test] of cases.entries()) {
       tests++;
-      const raw = await runner.run(pack.solution, test.input, problem.limits);
+      const raw = await runner.run(
+        pack.solution,
+        test.input,
+        problem.limits,
+        problem.allowedImports ?? [],
+      );
       slowest = Math.max(slowest, raw.time_ms);
       const output = normalizeOutput(raw.stdout);
       outputs.push(output);

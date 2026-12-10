@@ -1,0 +1,36 @@
+title: Tidy File Name
+category: Text
+xp: 10
+order: 120
+story: A class website turns a dashed file label into a friendlier title by changing every hyphen into a space.
+input: One line of text containing zero or more hyphens.
+output: The text with every hyphen replaced by a space.
+thingsToKnow:
+  - The file name contains lowercase letters and hyphens only.
+  - Every hyphen must become a single space.
+examples:
+  - input: |
+      my-project
+    output: my project
+    explanation: The hyphen becomes a space.
+  - input: |
+      one-two-three
+    output: one two three
+    explanation: Every hyphen is replaced.
+hiddenTests:
+  - input: |
+      plain
+    output: plain
+  - input: |
+      a--b
+    output: a  b
+  - input: |
+      2026-report-final
+    output: 2026 report final
+hint: Replace '-' with ' '.
+solution: |-
+  label = input()
+  print(label.replace("-", " "))
+concepts:
+  - strings
+  - replacement

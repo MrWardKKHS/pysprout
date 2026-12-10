@@ -1,0 +1,58 @@
+title: Price Rise
+category: Collections
+xp: 30
+order: 152
+story: A tuckshop raises all of its prices by the same number of dollars.
+input: The increase, then the number of prices, then each price, one per line.
+output: The new prices on one line, in the same order, separated by spaces.
+thingsToKnow:
+  - There will be from 1 to 20 prices.
+  - All values are whole dollars.
+examples:
+  - input: |-
+      2
+      3
+      1
+      5
+      4
+    output: 3 7 6
+    explanation: Every price goes up by 2.
+  - input: |-
+      0
+      1
+      9
+    output: 9
+    explanation: An increase of 0 changes nothing.
+hiddenTests:
+  - input: |-
+      1
+      1
+      0
+    output: 1
+  - input: |-
+      5
+      2
+      5
+      5
+    output: 10 10
+  - input: |-
+      10
+      3
+      1
+      2
+      3
+    output: 11 12 13
+hint: Changing the value you are looking at in a loop is not the same as changing the list. Think about positions.
+solution: |-
+  increase = int(input())
+  count = int(input())
+  prices = []
+  for repeat in range(count):
+      prices.append(int(input()))
+  for position in range(len(prices)):
+      prices[position] += increase
+  print(*prices)
+concepts:
+  - lists
+  - indexing
+  - for loop

@@ -1,0 +1,76 @@
+title: Stock Delivery
+category: Collections
+xp: 40
+order: 228
+story: A shop records a delivery as it is unpacked. Each box lists a product and how many are inside, and the same product can appear in several boxes.
+input: "The number of boxes. Each box uses two lines: a product, then a quantity."
+output: Each product and its total quantity on its own line, separated by a space, in the order each product first appeared.
+thingsToKnow:
+  - There will be from 1 to 30 boxes.
+  - Product names are single words.
+examples:
+  - input: |-
+      3
+      pen
+      5
+      ruler
+      2
+      pen
+      1
+    output: |-
+      pen 6
+      ruler 2
+    explanation: The two pen boxes are added together.
+  - input: |-
+      1
+      glue
+      4
+    output: glue 4
+    explanation: One box means one line.
+hiddenTests:
+  - input: |-
+      2
+      a
+      1
+      a
+      1
+    output: a 2
+  - input: |-
+      3
+      b
+      2
+      a
+      3
+      c
+      1
+    output: |-
+      b 2
+      a 3
+      c 1
+  - input: |-
+      4
+      x
+      1
+      y
+      1
+      x
+      1
+      y
+      1
+    output: |-
+      x 2
+      y 2
+hint: A name can be used to find a running total. What should happen the first time a name appears?
+solution: |-
+  count = int(input())
+  stock = {}
+  for repeat in range(count):
+      product = input()
+      quantity = int(input())
+      stock[product] = stock.get(product, 0) + quantity
+  for product, total in stock.items():
+      print(product, total)
+concepts:
+  - dictionaries
+  - for loop
+  - accumulator

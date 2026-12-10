@@ -1,0 +1,44 @@
+title: Prime Display
+category: Number patterns
+xp: 40
+order: 20
+story: A museum display lights up for numbers that can only be divided exactly by 1 and themselves.
+input: One line gives a whole number.
+output: Print PRIME if the display lights up. Otherwise, print NOT PRIME.
+thingsToKnow:
+  - The number is from 2 to 1,000.
+examples:
+  - input: 11
+    output: PRIME
+    explanation: Eleven has no divisors other than one and eleven.
+  - input: 12
+    output: NOT PRIME
+    explanation: Twelve can also be divided by two, three, four and six.
+hiddenTests:
+  - input: |
+      2
+    output: PRIME
+  - input: |
+      97
+    output: PRIME
+  - input: |
+      100
+    output: NOT PRIME
+  - input: |
+      49
+    output: NOT PRIME
+hint: Begin by assuming the number is prime. Test possible divisors from 2 up to one less than the number, and change your answer if any divides evenly.
+solution: |-
+  number = int(input())
+  is_prime = True
+  for divisor in range(2, number):
+      if number % divisor == 0:
+          is_prime = False
+  if is_prime:
+      print("PRIME")
+  else:
+      print("NOT PRIME")
+concepts:
+  - prime numbers
+  - loops
+  - flags

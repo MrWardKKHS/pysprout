@@ -1,0 +1,35 @@
+title: Line-Up Orders
+category: Repetition
+xp: 20
+order: 111
+story: A class photo has a row of students. The first spot could go to any student, the next spot to any student left, and so on, so the photographer multiplies those choices to find how many different line-ups are possible.
+input: The number of students.
+output: The number of different line-ups.
+thingsToKnow:
+  - There will be from 1 to 8 students.
+  - With 3 students, the choices are 3, then 2, then 1.
+examples:
+  - input: 4
+    output: 24
+    explanation: 4 × 3 × 2 × 1 makes 24 line-ups.
+  - input: 1
+    output: 1
+    explanation: One student can only stand one way.
+hiddenTests:
+  - input: 2
+    output: 2
+  - input: 5
+    output: 120
+  - input: 8
+    output: 40320
+hint: Start with a total that will not change the first number it is multiplied by.
+solution: |-
+  students = int(input())
+  lineups = 1
+  for choice in range(1, students + 1):
+      lineups = lineups * choice
+  print(lineups)
+concepts:
+  - for loop
+  - running product
+  - integers

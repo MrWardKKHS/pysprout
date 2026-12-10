@@ -1,0 +1,64 @@
+title: Roll Call Tidy-Up
+category: Collections
+xp: 40
+order: 198
+story: Names typed into a register have stray spaces and careless capitals. The teacher wants a tidy alphabetical roll.
+input: The number of names, then each name, one per line.
+output: The tidied names in alphabetical order, one per line. Each should have no spaces at either end, a capital first letter and lowercase for the rest.
+thingsToKnow:
+  - There will be from 1 to 30 names.
+  - Each name is one word.
+examples:
+  - input: |-
+      3
+        mIA
+      LEO  
+      ari
+    output: |-
+      Ari
+      Leo
+      Mia
+    explanation: Every name is cleaned, and then they are sorted.
+  - input: |-
+      1
+       ZOE 
+    output: Zoe
+    explanation: One name still gets cleaned.
+hiddenTests:
+  - input: |-
+      2
+      b
+      a
+    output: |-
+      A
+      B
+  - input: |-
+      3
+      zoe
+      ZOE
+      Abe
+    output: |-
+      Abe
+      Zoe
+      Zoe
+  - input: |-
+      2
+       bo
+        al
+    output: |-
+      Al
+      Bo
+hint: Tidy each name as you read it, then think about when to sort.
+solution: |-
+  count = int(input())
+  names = []
+  for repeat in range(count):
+      names.append(input().strip().capitalize())
+  names.sort()
+  for name in names:
+      print(name)
+concepts:
+  - strings
+  - lists
+  - sorting
+  - for loop

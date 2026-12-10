@@ -1,0 +1,47 @@
+title: Photo Finish
+category: Choices
+xp: 20
+order: 162
+story: Two swimmers finish a race. The lower time wins, and timing is measured in hundredths of a second.
+input: The first swimmer's time, then the second swimmer's time, one per line.
+output: Print FIRST or SECOND for the winner, or TIE if the times are equal.
+thingsToKnow:
+  - Times have up to two decimal places.
+examples:
+  - input: |-
+      31.42
+      31.40
+    output: SECOND
+    explanation: The second swimmer was two hundredths faster.
+  - input: |-
+      28.5
+      28.50
+    output: TIE
+    explanation: These are the same time written differently.
+hiddenTests:
+  - input: |-
+      10
+      20
+    output: FIRST
+  - input: |-
+      9.99
+      10
+    output: FIRST
+  - input: |-
+      50.01
+      50
+    output: SECOND
+hint: Think about whether these should be compared as text or as numbers.
+solution: |-
+  first = float(input())
+  second = float(input())
+  if first < second:
+      print("FIRST")
+  elif second < first:
+      print("SECOND")
+  else:
+      print("TIE")
+concepts:
+  - comparison
+  - floats
+  - conditionals

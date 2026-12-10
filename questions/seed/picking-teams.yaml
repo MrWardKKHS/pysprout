@@ -1,0 +1,66 @@
+title: Picking Teams
+category: Collections
+xp: 30
+order: 136
+story: Players stand in a line and are counted off so that every second player, starting with the first, joins Team Kea.
+input: The number of players, then each name in line order, one per line.
+output: The names on Team Kea, one per line.
+thingsToKnow:
+  - There will be from 1 to 30 players.
+examples:
+  - input: |-
+      5
+      Mia
+      Leo
+      Ari
+      Zoe
+      Sam
+    output: |-
+      Mia
+      Ari
+      Sam
+    explanation: The first, third and fifth players join.
+  - input: |-
+      2
+      Jo
+      Bo
+    output: Jo
+    explanation: The second player is on the other team.
+hiddenTests:
+  - input: |-
+      1
+      Kim
+    output: Kim
+  - input: |-
+      4
+      A
+      B
+      C
+      D
+    output: |-
+      A
+      C
+  - input: |-
+      6
+      P
+      Q
+      R
+      S
+      T
+      U
+    output: |-
+      P
+      R
+      T
+hint: A section of a list does not have to include every item in that section.
+solution: |-
+  count = int(input())
+  players = []
+  for repeat in range(count):
+      players.append(input())
+  for player in players[::2]:
+      print(player)
+concepts:
+  - lists
+  - slicing
+  - step

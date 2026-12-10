@@ -1,0 +1,68 @@
+title: Finish-Line Replay
+category: Collections
+xp: 30
+order: 43
+story: A camera recorded runners as they crossed the finish line. The replay must show them in reverse order.
+input: The first line gives how many runner names follow. Each remaining line gives one name.
+output: Print the names in reverse finishing order, one per line.
+thingsToKnow:
+  - There will be from 1 to 20 runners.
+examples:
+  - input: |-
+      4
+      Mia
+      Leo
+      Ari
+      Zoe
+    output: |-
+      Zoe
+      Ari
+      Leo
+      Mia
+    explanation: The last finisher recorded appears first in the replay.
+  - input: |-
+      2
+      Sam
+      Jo
+    output: |-
+      Jo
+      Sam
+    explanation: The two names swap order.
+hiddenTests:
+  - input: |
+      1
+      Alex
+    output: Alex
+  - input: |
+      3
+      a
+      b
+      c
+    output: |-
+      c
+      b
+      a
+  - input: |
+      5
+      one
+      two
+      three
+      four
+      five
+    output: |-
+      five
+      four
+      three
+      two
+      one
+hint: Store the names in a list, then visit that list from its last item back to its first.
+solution: |-
+  runner_count = int(input())
+  runners = []
+  for repeat in range(runner_count):
+      runners.append(input())
+  for runner in reversed(runners):
+      print(runner)
+concepts:
+  - lists
+  - reverse traversal

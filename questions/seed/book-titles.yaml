@@ -1,0 +1,30 @@
+title: Book Titles
+category: Text
+xp: 10
+order: 185
+story: A library catalogue stores titles in lowercase. The display shows each word with a capital first letter.
+input: One line containing a lowercase title made of letters and spaces.
+output: The title with the first letter of every word in capitals.
+thingsToKnow:
+  - Words are made of letters only.
+examples:
+  - input: the hungry caterpillar
+    output: The Hungry Caterpillar
+    explanation: Each word gets a capital.
+  - input: matilda
+    output: Matilda
+    explanation: One word is fine.
+hiddenTests:
+  - input: a b c
+    output: A B C
+  - input: war and peace
+    output: War And Peace
+  - input: it
+    output: It
+hint: Strings know a lot of ways to fix capital letters.
+solution: |-
+  title = input()
+  print(title.title())
+concepts:
+  - strings
+  - case conversion

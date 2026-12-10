@@ -1,0 +1,31 @@
+title: Alternating Lights
+category: Text
+xp: 10
+order: 71
+story: A sign uses every second character of its control code, beginning with the first character.
+input: One line contains the control code.
+output: Print the characters used by the sign.
+thingsToKnow:
+  - The code contains at least one character.
+examples:
+  - input: ABCDEFG
+    output: ACEG
+    explanation: The sign uses positions one, three, five and seven.
+  - input: 1234
+    output: 13
+    explanation: Every other digit is selected.
+hiddenTests:
+  - input: x
+    output: x
+  - input: ab
+    output: a
+  - input: abcdefghij
+    output: acegi
+hint: A string slice can begin at the first character and move with a step of two.
+solution: |-
+  code = input()
+  print(code[::2])
+concepts:
+  - strings
+  - slicing
+  - step

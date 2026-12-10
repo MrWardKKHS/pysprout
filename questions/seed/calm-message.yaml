@@ -1,0 +1,30 @@
+title: Calm the Message
+category: Text
+xp: 10
+order: 179
+story: A forum removes the exclamation marks at the end of a post so that it reads more calmly. Any others are left alone.
+input: One line of text.
+output: The text without the exclamation marks at its end.
+thingsToKnow:
+  - The text contains at least one character that is not an exclamation mark.
+examples:
+  - input: Great job!!!
+    output: Great job
+    explanation: All three are at the end.
+  - input: Wow! It works!
+    output: Wow! It works
+    explanation: The first one is in the middle, so it stays.
+hiddenTests:
+  - input: Hello
+    output: Hello
+  - input: "!Hi!"
+    output: "!Hi"
+  - input: a!b!!
+    output: a!b
+hint: Removing characters from just one end of a string is a common job.
+solution: |-
+  post = input()
+  print(post.rstrip("!"))
+concepts:
+  - strings
+  - formatting

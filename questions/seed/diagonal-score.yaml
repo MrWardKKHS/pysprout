@@ -1,0 +1,81 @@
+title: Diagonal Score
+category: Grids
+xp: 40
+order: 80
+story: A three-by-three game board awards points from the top-left to bottom-right diagonal.
+input: Nine lines give the board values row by row, starting at the top-left square.
+output: Print the total of the three squares on the scoring diagonal.
+thingsToKnow:
+  - Every board value is a whole number.
+examples:
+  - input: |-
+      1
+      2
+      3
+      4
+      5
+      6
+      7
+      8
+      9
+    output: 15
+    explanation: The scoring squares contain one, five and nine.
+  - input: |-
+      4
+      0
+      0
+      0
+      6
+      0
+      0
+      0
+      8
+    output: 18
+    explanation: Four, six and eight total eighteen.
+hiddenTests:
+  - input: |-
+      0
+      1
+      2
+      3
+      0
+      4
+      5
+      6
+      0
+    output: 0
+  - input: |-
+      -1
+      0
+      0
+      0
+      -2
+      0
+      0
+      0
+      -3
+    output: -6
+  - input: |-
+      10
+      9
+      8
+      7
+      6
+      5
+      4
+      3
+      2
+    output: 18
+hint: While reading row and column positions, add a value only when the row and column positions match.
+solution: |-
+  total = 0
+  for row in range(3):
+      for column in range(3):
+          value = int(input())
+          if row == column:
+              total += value
+  print(total)
+concepts:
+  - 2D data
+  - diagonal
+  - indices

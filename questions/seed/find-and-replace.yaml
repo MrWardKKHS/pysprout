@@ -1,0 +1,49 @@
+title: Essay Fixer
+category: Text
+xp: 10
+order: 220
+story: A writer spelled a word wrongly all the way through an essay and wants every copy corrected in one go.
+input: The text, then the word to change, then the word to put in its place, one per line.
+output: The text with every match changed.
+thingsToKnow:
+  - The word to change appears at least once.
+  - Capital letters matter.
+  - A match can be part of a longer word.
+examples:
+  - input: |-
+      teh cat and teh dog
+      teh
+      the
+    output: the cat and the dog
+    explanation: Both copies are corrected.
+  - input: |-
+      one
+      one
+      two
+    output: two
+    explanation: The only match is replaced.
+hiddenTests:
+  - input: |-
+      aaa
+      a
+      b
+    output: bbb
+  - input: |-
+      x y x
+      y
+      z
+    output: x z x
+  - input: |-
+      Cat cat
+      cat
+      dog
+    output: Cat dog
+hint: The text and both words come from the input, so nothing about the change can be written into your program ahead of time.
+solution: |-
+  text = input()
+  old = input()
+  new = input()
+  print(text.replace(old, new))
+concepts:
+  - strings
+  - replacement

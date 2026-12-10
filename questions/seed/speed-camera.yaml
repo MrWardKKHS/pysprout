@@ -1,0 +1,53 @@
+title: Speed Camera
+category: Choices
+xp: 20
+order: 163
+story: A speed camera compares a car's speed with the speed limit. Drivers up to 10 km/h over the limit get a warning, and faster drivers get a fine.
+input: The speed limit, then the car's speed, one per line.
+output: Print OK if the car is at or below the limit, WARNING if it is up to 10 over, or FINE if it is more than 10 over.
+thingsToKnow:
+  - Both values are whole numbers.
+  - Exactly 10 over is a warning.
+examples:
+  - input: |-
+      50
+      45
+    output: OK
+    explanation: The car is under the limit.
+  - input: |-
+      50
+      60
+    output: WARNING
+    explanation: Exactly 10 over.
+hiddenTests:
+  - input: |-
+      50
+      61
+    output: FINE
+  - input: |-
+      100
+      100
+    output: OK
+  - input: |-
+      100
+      101
+    output: WARNING
+  - input: |-
+      30
+      90
+    output: FINE
+hint: Work out how far over the limit the car is before you compare anything.
+solution: |-
+  limit = int(input())
+  speed = int(input())
+  if speed <= limit:
+      print("OK")
+  elif speed - limit <= 10:
+      print("WARNING")
+  else:
+      print("FINE")
+concepts:
+  - comparison
+  - arithmetic
+  - if
+  - elif

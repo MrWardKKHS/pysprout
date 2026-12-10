@@ -1,0 +1,71 @@
+title: Phrase Translator
+category: Text
+xp: 40
+order: 233
+story: A language class builds a small translator. Words in its glossary are translated, and any other word is left as it is.
+input: "The number of glossary entries. Each entry uses two lines: a word, then its translation. The final line gives the phrase to translate."
+output: The translated phrase, with single spaces between the words.
+thingsToKnow:
+  - There will be from 1 to 20 entries.
+  - Single spaces separate the words in the phrase.
+  - Capital letters matter.
+examples:
+  - input: |-
+      2
+      hello
+      kia ora
+      friend
+      e hoa
+      hello my friend
+    output: kia ora my e hoa
+    explanation: The word my is not in the glossary.
+  - input: |-
+      1
+      cat
+      ngeru
+      dog
+    output: dog
+    explanation: No word in this phrase is in the glossary.
+hiddenTests:
+  - input: |-
+      1
+      a
+      b
+      a a a
+    output: b b b
+  - input: |-
+      1
+      A
+      b
+      a
+    output: a
+  - input: |-
+      2
+      x
+      1
+      y
+      2
+      y x z
+    output: 2 1 z
+  - input: |-
+      1
+      he
+      she
+      the he
+    output: the she
+hint: Translate one word at a time, and collect the results as you go.
+solution: |-
+  count = int(input())
+  glossary = {}
+  for repeat in range(count):
+      word = input()
+      glossary[word] = input()
+  result = []
+  for word in input().split():
+      result.append(glossary.get(word, word))
+  print(" ".join(result))
+concepts:
+  - dictionaries
+  - strings
+  - lists
+  - joining strings

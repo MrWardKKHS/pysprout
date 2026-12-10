@@ -1,0 +1,48 @@
+title: Winning Margin
+category: Choices
+xp: 20
+order: 128
+story: A scoreboard report shows how far the winning team finished ahead, or announces a draw.
+input: The home score, then the away score, one per line.
+output: DRAW if equal; otherwise HOME followed by the margin, or AWAY followed by the margin, on one line.
+thingsToKnow:
+  - Both scores are whole numbers from 0 to 10,000.
+  - The margin is always printed after the winning team name.
+examples:
+  - input: |
+      18
+      12
+    output: HOME 6
+    explanation: The home team leads by 6.
+  - input: |
+      7
+      7
+    output: DRAW
+    explanation: Equal scores make a draw.
+hiddenTests:
+  - input: |
+      3
+      10
+    output: AWAY 7
+  - input: |
+      0
+      1
+    output: AWAY 1
+  - input: |
+      100
+      40
+    output: HOME 60
+hint: Handle equal scores first, then subtract the smaller score from the larger.
+solution: |-
+  home = int(input())
+  away = int(input())
+  if home == away:
+      print("DRAW")
+  elif home > away:
+      print("HOME", home - away)
+  else:
+      print("AWAY", away - home)
+concepts:
+  - equality
+  - comparisons
+  - subtraction

@@ -1,0 +1,57 @@
+title: Longest Word
+category: Collections
+xp: 30
+order: 199
+story: A spelling bee rewards the longest word a student can spell. If there is a tie, the word spelled first wins.
+input: The number of words, then each word, one per line.
+output: The winning word.
+thingsToKnow:
+  - There will be from 1 to 30 words.
+examples:
+  - input: |-
+      3
+      cat
+      banana
+      kiwi
+    output: banana
+    explanation: Six letters is the longest.
+  - input: |-
+      2
+      ant
+      bee
+    output: ant
+    explanation: A tie goes to the first.
+hiddenTests:
+  - input: |-
+      1
+      solo
+    output: solo
+  - input: |-
+      3
+      a
+      bb
+      cc
+    output: bb
+  - input: |-
+      4
+      abc
+      abcd
+      abcde
+      abcd
+    output: abcde
+hint: Keep track of the best word so far. Think about what should happen when a word only equals the best.
+solution: |-
+  count = int(input())
+  words = []
+  for repeat in range(count):
+      words.append(input())
+  best = words[0]
+  for word in words:
+      if len(word) > len(best):
+          best = word
+  print(best)
+concepts:
+  - lists
+  - strings
+  - length
+  - running maximum

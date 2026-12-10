@@ -13,7 +13,7 @@ import {
   indentOnInput,
   syntaxHighlighting,
 } from '@codemirror/language';
-import { EditorState } from '@codemirror/state';
+import { EditorState, Prec } from '@codemirror/state';
 import {
   drawSelection,
   EditorView,
@@ -48,14 +48,21 @@ const theme = EditorView.theme(
     '.cm-scroller': {
       minHeight: '16rem',
       overflow: 'auto',
+      cursor: 'text',
       fontFamily:
         'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
       lineHeight: '1.75rem',
     },
-    '.cm-content': { padding: '1.25rem 0', caretColor: '#dff46c' },
+    '.cm-content': {
+      minHeight: '16rem',
+      flexGrow: 1,
+      padding: '1.25rem 0',
+      caretColor: '#dff46c',
+    },
     '.cm-line': { padding: '0 1.25rem' },
     '.cm-gutters': {
       minWidth: '2.75rem',
+      minHeight: '16rem',
       borderRight: '1px solid rgba(255,255,255,.08)',
       backgroundColor: 'rgba(0,0,0,.1)',
       color: 'rgba(255,255,255,.28)',
@@ -85,16 +92,22 @@ const theme = EditorView.theme(
 export function PythonEditor({
   value,
   onChange,
+  onRunShortcut,
 }: {
   value: string;
   onChange: (value: string) => void;
+  onRunShortcut?: () => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView | null>(null);
   const onChangeRef = useRef(onChange);
+  const onRunShortcutRef = useRef(onRunShortcut);
   useEffect(() => {
     onChangeRef.current = onChange;
   }, [onChange]);
+  useEffect(() => {
+    onRunShortcutRef.current = onRunShortcut;
+  }, [onRunShortcut]);
 
   useEffect(() => {
     if (!host.current) return;
@@ -122,6 +135,24 @@ export function PythonEditor({
             autocapitalize: 'off',
             autocorrect: 'off',
           }),
+          Prec.highest(
+            keymap.of([
+              {
+                key: 'Mod-Enter',
+                run: () => {
+                  onRunShortcutRef.current?.();
+                  return true;
+                },
+              },
+              {
+                key: 'Ctrl-Enter',
+                run: () => {
+                  onRunShortcutRef.current?.();
+                  return true;
+                },
+              },
+            ]),
+          ),
           keymap.of([
             indentWithTab,
             ...closeBracketsKeymap,
@@ -136,7 +167,26 @@ export function PythonEditor({
       }),
     });
     view.current = editor;
+    const focusFromBox = (event: MouseEvent) => {
+      if (
+        event.target instanceof Node &&
+        editor.contentDOM.contains(event.target)
+      )
+        return;
+      if (event.target === editor.scrollDOM) {
+        const rect = editor.scrollDOM.getBoundingClientRect();
+        if (
+          event.clientX - rect.left > editor.scrollDOM.clientWidth ||
+          event.clientY - rect.top > editor.scrollDOM.clientHeight
+        )
+          return;
+      }
+      event.preventDefault();
+      editor.focus();
+    };
+    editor.dom.addEventListener('mousedown', focusFromBox);
     return () => {
+      editor.dom.removeEventListener('mousedown', focusFromBox);
       editor.destroy();
       view.current = null;
     };
@@ -152,5 +202,5 @@ export function PythonEditor({
     });
   }, [value]);
 
-  return <div ref={host} className="min-h-64" />;
+  return <div ref={host} className="min-h-64 cursor-text" />;
 }

@@ -1,0 +1,72 @@
+title: Jumbled Labels
+category: Collections
+xp: 80
+order: 3
+story: A warehouse scanner scrambled the letters on several crate labels. Two labels belong to the same product batch if one can be rearranged to form the other, ignoring capital and lowercase differences. Find how many distinct batches exist and how many labels are in the largest batch.
+input: The first line gives the number of labels. Each following line gives one label made of letters.
+output: "Print two space-separated integers: the number of distinct batches, and the number of labels in the largest batch."
+thingsToKnow:
+  - There are between 1 and 1000 labels.
+  - Each label has between 1 and 20 English letters.
+  - Letter case does not matter, so Apple and papel belong to the same batch.
+examples:
+  - input: |-
+      5
+      listen
+      silent
+      Apple
+      enlist
+      papel
+    output: 2 3
+    explanation: The labels form two batches — one of size 3 (listen, silent, enlist) and one of size 2 (Apple, papel).
+  - input: |-
+      3
+      kiwi
+      fern
+      kaka
+    output: 3 1
+    explanation: No two labels can be rearranged into each other, so there are 3 batches of size 1.
+hiddenTests:
+  - input: |-
+      1
+      Tui
+    output: 1 1
+  - input: |-
+      4
+      Star
+      arts
+      RATS
+      tars
+    output: 1 4
+  - input: |-
+      6
+      tea
+      eat
+      ate
+      tan
+      nat
+      bat
+    output: 3 3
+  - input: |-
+      5
+      aab
+      aba
+      baa
+      abb
+      bab
+    output: 2 3
+hint: Turn each label into a canonical key — such as its lowercase letters in alphabetical order — and count how often each key appears.
+solution: |-
+  from collections import Counter
+
+  count = int(input())
+  batches = Counter()
+  for _ in range(count):
+      key = "".join(sorted(input().strip().lower()))
+      batches[key] += 1
+  print(len(batches), max(batches.values()))
+concepts:
+  - dictionaries
+  - collections
+  - sorting
+  - strings

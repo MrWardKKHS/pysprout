@@ -1,0 +1,44 @@
+title: Squeeze the Message
+category: Text
+xp: 50
+order: 210
+story: A radio link saves space by sending each run of the same character as that character followed by the length of the run.
+input: One line containing a word.
+output: The squeezed version of the word.
+thingsToKnow:
+  - The word has at least one letter.
+  - Runs are only of neighbouring letters.
+examples:
+  - input: aaabb
+    output: a3b2
+    explanation: Three a characters, then two b characters.
+  - input: abca
+    output: a1b1c1a1
+    explanation: The two a characters are not neighbours.
+hiddenTests:
+  - input: z
+    output: z1
+  - input: zzzzzzzzzzzz
+    output: z12
+  - input: aabbaa
+    output: a2b2a2
+hint: Keep track of the current letter and its length, and think about what must happen when the word ends.
+solution: |-
+  word = input()
+  result = ""
+  current = word[0]
+  length = 0
+  for letter in word:
+      if letter == current:
+          length += 1
+      else:
+          result += current + str(length)
+          current = letter
+          length = 1
+  result += current + str(length)
+  print(result)
+concepts:
+  - strings
+  - for loop
+  - adjacent comparison
+  - accumulator

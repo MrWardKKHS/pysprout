@@ -1,0 +1,36 @@
+title: First Three
+category: Text
+xp: 10
+order: 118
+story: A sorting machine groups parcel codes using their first three characters.
+input: A parcel code containing at least three characters.
+output: The first three characters.
+thingsToKnow:
+  - The code contains from 3 to 100 characters.
+  - Spaces, digits, and punctuation count as characters.
+examples:
+  - input: |
+      NZL482
+    output: NZL
+    explanation: The first three characters are NZL.
+  - input: |
+      ABC
+    output: ABC
+    explanation: A three-character code is unchanged.
+hiddenTests:
+  - input: |
+      python
+    output: pyt
+  - input: |
+      12-45
+    output: 12-
+  - input: |
+      HELLO WORLD
+    output: HEL
+hint: Use a slice that starts at the beginning and stops before position 3.
+solution: |-
+  code = input()
+  print(code[:3])
+concepts:
+  - strings
+  - slicing

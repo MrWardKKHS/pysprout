@@ -1,0 +1,43 @@
+title: Odd Lockers
+category: Repetition
+xp: 20
+order: 61
+story: A caretaker checks every odd-numbered locker from locker 1 through the final locker.
+input: One line gives the final locker number.
+output: Print the locker numbers checked, one per line.
+thingsToKnow:
+  - The final locker number is from 1 to 100.
+examples:
+  - input: 7
+    output: |-
+      1
+      3
+      5
+      7
+    explanation: The odd lockers through seven are checked.
+  - input: 4
+    output: |-
+      1
+      3
+    explanation: Four is even, so locker three is the final checked locker.
+hiddenTests:
+  - input: 1
+    output: 1
+  - input: 2
+    output: 1
+  - input: 10
+    output: |-
+      1
+      3
+      5
+      7
+      9
+hint: Begin at 1 and move forward by 2 until the final locker has been considered.
+solution: |-
+  final_locker = int(input())
+  for locker in range(1, final_locker + 1, 2):
+      print(locker)
+concepts:
+  - for loops
+  - range step
+  - odd numbers
