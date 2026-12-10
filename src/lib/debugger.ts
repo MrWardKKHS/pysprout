@@ -75,6 +75,9 @@ export type CodeNode = {
   ec: number;
   name?: string;
   fn?: string;
+  /** For a call: the node of each positional argument, and of each keyword argument. */
+  args?: (number | null)[];
+  kwargs?: Record<string, number | null>;
   attr?: string;
   op?: string;
   /** For conditions: which statement decides on this value. */
@@ -108,7 +111,8 @@ export type Statement = {
   iter?: string;
   test?: string;
   elif?: boolean;
-  else?: boolean;
+  /** What follows the block when the test is False. */
+  else?: 'elif' | 'else' | false;
   name?: string;
   args?: string;
   names?: string;
@@ -617,7 +621,7 @@ export function explainStatement(statement: Statement | undefined, line: number)
       return words`Check ${s.test}. If it is True, run the loop body. If it is False, the loop ends.`;
     case 'If':
       return s.else
-        ? words`Check ${s.test}. If it is True, run the block under it. If not, go to the ${'else'} part.`
+        ? words`Check ${s.test}. If it is True, run the block under it. If not, go to the ${s.else} part.`
         : words`Check ${s.test}. If it is True, run the block under it. If not, skip the block.`;
     case 'FunctionDef':
     case 'AsyncFunctionDef':
@@ -731,7 +735,7 @@ export function explainAfter(node: CodeNode, value: Value, step: Step): Words {
     else result = words`${node.t} gave back ${shown}.`;
   } else if (node.k === 'BoolOp') {
     result = words`So the whole ${node.op} is ${shown}.`;
-  } else if (node.k === 'Compare') {
+  } else if (node.k === 'Compare' || (node.k === 'UnaryOp' && node.t.startsWith('not '))) {
     result = words`${node.t} is ${shown}.`;
   } else {
     result = words`${node.t} works out to ${shown}.`;

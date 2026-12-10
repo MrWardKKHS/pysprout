@@ -46,11 +46,11 @@ export type Marks = {
   /** A line picked out from the call stack. */
   selected: number | null;
   /** Expressions already worked out, shown as their values. */
-  evals: { from: number; to: number; text: string; fresh: boolean }[];
+  evals: { from: number; to: number; text: string; fresh: boolean; anchor?: string }[];
   /** The expression being worked out. */
-  focus: { from: number; to: number; failed: boolean } | null;
+  focus: { from: number; to: number; failed: boolean; anchor?: string } | null;
   /** Values shown just after a position, such as a parameter's value after its name. */
-  badges: { pos: number; text: string; fresh: boolean }[];
+  badges: { pos: number; text: string; fresh: boolean; anchor?: string }[];
 };
 
 export const NO_MARKS: Marks = {
@@ -132,16 +132,19 @@ class TextWidget extends WidgetType {
   constructor(
     readonly text: string,
     readonly className: string,
+    /** A name the page uses to animate values to and from this widget. */
+    readonly anchor?: string,
   ) {
     super();
   }
   eq(other: TextWidget) {
-    return other.text === this.text && other.className === this.className;
+    return other.text === this.text && other.className === this.className && other.anchor === this.anchor;
   }
   toDOM() {
     const span = document.createElement('span');
     span.className = this.className;
     span.textContent = this.text;
+    if (this.anchor) span.dataset.anchor = this.anchor;
     return span;
   }
 }
@@ -178,7 +181,10 @@ function buildDecorations(state: EditorState, marks: Marks) {
     lineClass(current.line, `cm-step-current cm-step-${current.kind}`);
   if (focus && validRange(focus.from, focus.to) && focus.from < focus.to)
     ranges.push(
-      Decoration.mark({ class: focus.failed ? 'cm-eval-focus cm-eval-failed' : 'cm-eval-focus' }).range(
+      Decoration.mark({
+        class: focus.failed ? 'cm-eval-focus cm-eval-failed' : 'cm-eval-focus',
+        attributes: focus.anchor ? { 'data-anchor': focus.anchor } : undefined,
+      }).range(
         focus.from,
         focus.to,
       ),
@@ -187,7 +193,11 @@ function buildDecorations(state: EditorState, marks: Marks) {
     if (validRange(evaluated.from, evaluated.to) && evaluated.from < evaluated.to)
       ranges.push(
         Decoration.replace({
-          widget: new TextWidget(evaluated.text, evaluated.fresh ? 'cm-eval cm-eval-fresh' : 'cm-eval'),
+          widget: new TextWidget(
+            evaluated.text,
+            evaluated.fresh ? 'cm-eval cm-eval-fresh' : 'cm-eval',
+            evaluated.anchor,
+          ),
         }).range(evaluated.from, evaluated.to),
       );
   if (previous && validLine(previous.line) && previous.note && previous.line !== current?.line)
@@ -200,7 +210,7 @@ function buildDecorations(state: EditorState, marks: Marks) {
     if (badge.pos >= 0 && badge.pos <= doc.length)
       ranges.push(
         Decoration.widget({
-          widget: new TextWidget(badge.text, badge.fresh ? 'cm-badge cm-badge-fresh' : 'cm-badge'),
+          widget: new TextWidget(badge.text, badge.fresh ? 'cm-badge cm-badge-fresh' : 'cm-badge', badge.anchor),
           side: 1,
         }).range(badge.pos),
       );
@@ -311,6 +321,9 @@ const miniTheme = EditorView.theme({
   '.cm-content': { padding: '.5rem 0 !important' },
 });
 
+// Clicking a line number sets a breakpoint, so it gets a pointer like the breakpoint gutter.
+const lineNumberPointer = EditorView.theme({ '.cm-lineNumbers .cm-gutterElement': { cursor: 'pointer' } });
+
 const readOnlyExtension = (on: boolean): Extension => [
   EditorState.readOnly.of(on),
   EditorView.editorAttributes.of({ class: on ? 'cm-readonly' : '' }),
@@ -382,7 +395,7 @@ export function DebugEditor({
           syntaxHighlighting(pythonColours),
           editorTheme,
           debugTheme,
-          mini ? miniTheme : [],
+          mini ? miniTheme : lineNumberPointer,
           mini ? [] : placeholder('# Write some Python, then press Run or Debug'),
           editable.current.of(readOnlyExtension(readOnly)),
           EditorView.contentAttributes.of({

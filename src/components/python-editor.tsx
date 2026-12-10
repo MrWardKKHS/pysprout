@@ -66,6 +66,8 @@ export const editorTheme = EditorView.theme(
       borderRight: '1px solid rgba(255,255,255,.08)',
       backgroundColor: 'rgba(0,0,0,.1)',
       color: 'rgba(255,255,255,.28)',
+      // The gutter is not text, so it should not show the text cursor.
+      cursor: 'default',
     },
     '.cm-lineNumbers .cm-gutterElement': {
       minWidth: '2.75rem',
@@ -76,7 +78,15 @@ export const editorTheme = EditorView.theme(
       color: 'rgba(255,255,255,.6)',
     },
     '.cm-activeLine': { backgroundColor: 'rgba(255,255,255,.025)' },
-    '.cm-cursor, .cm-dropCursor': { borderLeftColor: '#dff46c' },
+    // Drawn as a fixed-height bar in the middle of the cursor's box. Some browsers
+    // give an empty line's cursor the full line height, so a plain border would be
+    // taller there than on a line with text.
+    '.cm-cursor, .cm-dropCursor': {
+      borderLeft: 'none !important',
+      width: '2px',
+      marginLeft: '-1px',
+      background: 'linear-gradient(#dff46c, #dff46c) center / 2px 1.2em no-repeat',
+    },
     '&.cm-focused .cm-selectionBackground, .cm-selectionBackground, ::selection': {
       backgroundColor: 'rgba(109,73,201,.55) !important',
     },

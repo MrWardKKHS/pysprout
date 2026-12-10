@@ -61,6 +61,15 @@ import {
   type Words,
 } from '@/lib/debugger';
 import { beginnerNote, friendlyMessage } from '@/lib/judge/core.mjs';
+import {
+  clearMotion,
+  fly,
+  ghost,
+  readMotionSetting,
+  saveMotionSetting,
+  snapshot,
+  type Snapshot,
+} from '@/lib/motion';
 import { ALLOWED_SANDBOX_IMPORTS } from '@/lib/tiers';
 
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
@@ -105,6 +114,33 @@ print("Area:", room)
 print(factorial(4))
 `,
     stdin: '',
+  },
+  {
+    title: 'Recursive Fibonacci',
+    code: `def recurse(a):
+  if a <= 1:
+    return 1
+  else:
+    return recurse(a-1) + recurse(a-2)
+
+n = int(input())
+print(recurse(n))
+`,
+    stdin: '4',
+  },
+  {
+    title: 'A tricky condition',
+    code: `age = int(input())
+member = input() == "yes"
+
+if age >= 13 and age <= 19 and not member:
+    print("Teen ticket")
+elif age < 13 or age >= 65 or member:
+    print("Free entry")
+else:
+    print("Standard ticket")
+`,
+    stdin: '15\nno',
   },
   {
     title: 'Two names, one list',
@@ -265,7 +301,7 @@ function VariableRows({
           return (
             <tr
               key={name}
-              className={`border-t border-[#eef3ef] align-top transition-colors first:border-0 ${
+              className={`border-t border-[#eef3ef] align-top transition-colors first:border-0 ${isNew ? 'anim-row' : ''} ${
                 lookedUp
                   ? 'bg-[#e3f3fd] shadow-[inset_3px_0_0_#3b9ad9]'
                   : isNew
@@ -286,8 +322,13 @@ function VariableRows({
                   </span>
                 )}
               </td>
-              <td className="px-2 py-1.5 pr-3">
-                <ValueView value={value} before={previous} />
+              <td
+                key={changed ? valueKey(value) : 'same'}
+                className={`px-2 py-1.5 pr-3 ${changed ? 'anim-pulse' : ''}`}
+              >
+                <span data-anchor={`var:${frame.id}:${name}`} className="inline-block max-w-full">
+                  <ValueView value={value} before={previous} />
+                </span>
                 {passedIn && <span className="ml-2 text-xs font-bold text-[#3f7a1f]">← passed in</span>}
                 {changed && previous && previous.id !== value.id && (
                   <span className="ml-2 text-xs text-[#8a6d12]">
@@ -464,7 +505,7 @@ function finishedLineNote(recording: Recording, at: number, frameId: number) {
     const parts = changes.slice(0, 3).map((change) => `${change.name} = ${shortText(change.value, 18)}`);
     const printed = recording.stdout.slice(earlier.o, step.o).replace(/\n$/, '');
     if (printed) parts.push(`printed ${JSON.stringify(printed.length > 24 ? `${printed.slice(0, 23)}…` : printed)}`);
-    return { line: earlier.l, note: parts.length ? `← ${parts.join(' · ')}` : '' };
+    return { line: earlier.l, note: parts.join(' · ') };
   }
   return null;
 }
@@ -482,7 +523,13 @@ function frameMarks(recording: Recording, at: number, atEnd: boolean, frame: Fra
   const evals: Marks['evals'] = [];
   for (const [node, value] of evaluation.values) {
     const range = relRange(recording.spans[node]);
-    if (range) evals.push({ ...range, text: shortText(value, 28), fresh: node === evaluation.fresh });
+    if (range)
+      evals.push({
+        ...range,
+        text: shortText(value, 28),
+        fresh: node === evaluation.fresh,
+        anchor: `node:${frame.id}:${node}`,
+      });
   }
   const focusRange = evaluation.focus !== null ? relRange(recording.spans[evaluation.focus]) : null;
   const failed = evaluation.failed || (atEnd && isTop);
@@ -496,36 +543,41 @@ function frameMarks(recording: Recording, at: number, atEnd: boolean, frame: Fra
       const value = values.get(parameter.name);
       const pos = (starts[parameter.l] ?? 0) + parameter.c + parameter.name.length - place.from;
       if (value && pos >= 0 && pos <= place.to - place.from)
-        badges.push({ pos, text: `= ${shortText(value, 16)}`, fresh: isTop && step?.e === 'call' });
+        badges.push({
+          pos,
+          text: `= ${shortText(value, 16)}`,
+          fresh: isTop && step?.e === 'call',
+          anchor: `param:${frame.id}:${parameter.name}`,
+        });
     }
   }
   // A loop taking an item, or a value being stored: outline where, and show the value.
   let stepFocus = focusRange;
+  let stepAnchor: string | undefined;
   if (isTop && step?.n !== undefined && (step.e === 'next' || step.e === 'loop_end' || step.e === 'store')) {
-    const node = recording.nodes[step.n];
     const range = relRange(recording.spans[step.n]);
     if (range) {
       stepFocus = range;
-      const name = node.names?.[0];
-      const value =
-        step.e === 'next'
-          ? step.v
-          : step.e === 'store'
-            ? (step.v ??
-              (node.simple && (node.names?.length ?? 0) === 1
-                ? frame.vars.find(([other]) => other === name)?.[1]
-                : undefined))
-            : undefined;
-      if (step.e === 'loop_end') badges.push({ pos: range.to, text: 'no more items', fresh: true });
-      else if (value && node.stmt !== 'FunctionDef' && node.stmt !== 'ClassDef')
-        badges.push({ pos: range.to, text: `${step.e === 'next' ? '→' : '←'} ${shortText(value, 24)}`, fresh: true });
+      const value = step.e === 'next' ? step.v : undefined;
+      // A store has no badge: the outlined variable is where its value flies from.
+      if (step.e === 'store') stepAnchor = `store:${frame.id}`;
+      else if (step.e === 'loop_end') badges.push({ pos: range.to, text: 'no more items', fresh: true });
+      else if (value)
+        badges.push({ pos: range.to, text: `→ ${shortText(value, 24)}`, fresh: true, anchor: `next:${frame.id}` });
     }
+  }
+  // A function returning: show the value leaving, at the end of the line.
+  if (isTop && step?.e === 'return' && step.v) {
+    const lines = recording.code.split('\n');
+    const pos = lineStarts(recording.code)[step.l] + (lines[step.l - 1]?.length ?? 0) - place.from;
+    if (pos >= 0 && pos <= place.to - place.from)
+      badges.push({ pos, text: `→ ${shortText(step.v, 24)}`, fresh: true, anchor: `ret:${frame.id}` });
   }
   const marks: Marks = {
     ...NO_MARKS,
     evals,
     badges,
-    focus: stepFocus ? { ...stepFocus, failed } : null,
+    focus: stepFocus ? { ...stepFocus, failed, anchor: stepAnchor } : null,
     selected: selected && !isTop ? relLine(frame.line) : null,
   };
   if (!isTop) {
@@ -542,6 +594,83 @@ function frameMarks(recording: Recording, at: number, atEnd: boolean, frame: Fra
     current: current ? { line: current, kind } : null,
     previous: previous && relLine(previous.line) ? { line: relLine(previous.line)!, note: previous.note } : null,
   };
+}
+
+// ---- Values moving around ----
+
+type Flight = { from: string; to: string; text: string; fromPrevious?: boolean; delay?: number };
+
+/** Where values move on this step: from a variable, into a variable, or back from a call. */
+function flightsFor(recording: Recording, at: number): Flight[] {
+  const step = recording.steps[at];
+  const previous = recording.steps[at - 1];
+  const frame = topFrame(step);
+  if (!step || !frame || step.n === undefined) {
+    if (step?.e !== 'call' || !frame) return [];
+  }
+  const node = step.n !== undefined ? recording.nodes[step.n] : undefined;
+  // Looking up a variable: its value comes out of the variable table.
+  if (step.e === 'after' && node?.k === 'Name' && node.name && step.v) {
+    const found = lookupOf(step, node.name);
+    return found
+      ? [{ from: `var:${found.frameId}:${node.name}`, to: `node:${frame.id}:${step.n}`, text: shortText(step.v, 24), fromPrevious: true }]
+      : [];
+  }
+  // input(): the line it read comes out of the Input box.
+  if (step.e === 'after' && node?.k === 'Call' && node.fn === 'input' && step.v && previous) {
+    const line = recording.stdin.slice(0, previous.i).split('\n').length - 1;
+    return [{ from: `input:${line}`, to: `node:${frame.id}:${step.n}`, text: shortText(step.v, 24), fromPrevious: true }];
+  }
+  // print(): the text goes into the Output box.
+  if (step.e === 'after' && node?.k === 'Call' && node.fn === 'print' && previous) {
+    const printed = recording.stdout.slice(previous.o, step.o).replace(/\n$/, '');
+    return printed
+      ? [{ from: `node:${frame.id}:${step.n}`, to: 'output:new', text: printed.length > 24 ? `${printed.slice(0, 23)}…` : printed }]
+      : [];
+  }
+  // Back from a call: the return value travels to where the call was.
+  if (step.e === 'after' && node?.k === 'Call' && previous?.e === 'return' && step.v) {
+    const callee = topFrame(previous);
+    return callee
+      ? [{ from: `ret:${callee.id}`, to: `node:${frame.id}:${step.n}`, text: shortText(step.v, 24), fromPrevious: true }]
+      : [];
+  }
+  // Storing: the value goes into the variable table.
+  if (step.e === 'store' && node) {
+    const name = node.names?.[0];
+    if (!name) return [];
+    const owner = frame.vars.some(([other]) => other === name) ? frame : step.f[0];
+    const value = step.v ?? owner?.vars.find(([other]) => other === name)?.[1];
+    return [
+      {
+        from: `store:${frame.id}`,
+        to: `var:${owner?.id ?? frame.id}:${name}`,
+        text: value ? shortText(value, 24) : name,
+      },
+    ];
+  }
+  // A call: each argument becomes the value of a parameter.
+  if (step.e === 'call') {
+    const caller = step.f[step.f.length - 2];
+    const definition = recording.definitions.find((item) => item.s === frame.def);
+    if (!caller || !definition) return [];
+    const callNode = evaluationAt(recording, at, caller.id).focus;
+    const call = callNode !== null ? recording.nodes[callNode] : undefined;
+    const flights: Flight[] = [];
+    definition.params.forEach((parameter, index) => {
+      const value = frame.vars.find(([other]) => other === parameter.name)?.[1];
+      if (!value) return;
+      const argument = call?.k === 'Call' ? (call.args?.[index] ?? call.kwargs?.[parameter.name]) : undefined;
+      flights.push({
+        from: argument != null ? `node:${caller.id}:${argument}` : `param:${frame.id}:${parameter.name}`,
+        to: `var:${frame.id}:${parameter.name}`,
+        text: shortText(value, 24),
+        delay: index * 90,
+      });
+    });
+    return flights;
+  }
+  return [];
 }
 
 // ---- Function windows ----
@@ -584,7 +713,8 @@ function FrameWindow({
   return (
     <section
       style={style}
-      className="pointer-events-auto absolute overflow-hidden rounded-2xl border-2 border-[#a07dff] bg-[#16251e] shadow-[0_18px_50px_rgba(10,25,18,.45)]"
+      data-exit={`window:${frame.id}`}
+      className="anim-window pointer-events-auto absolute overflow-hidden rounded-2xl border-2 border-[#a07dff] bg-[#16251e] shadow-[0_18px_50px_rgba(10,25,18,.45)]"
     >
       <header className="flex items-center justify-between gap-2 bg-[#2a2446] px-3 py-2">
         <span className="truncate font-mono text-sm font-bold text-[#e4dbff]">{callText(frame)}</span>
@@ -683,7 +813,10 @@ function HelpDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
             As Python works through a line, each part is replaced by its value, so you can watch{' '}
             <span className="font-mono">total + number</span> become{' '}
             <span className="font-mono">4 + 10</span> and then <span className="font-mono">14</span>.
-            A function call opens in its own window, with its own variables.
+            A function call opens in its own window, with its own variables. With{' '}
+            <b>Animations</b> on, values fly between the code and the tables: out of Variables
+            when looked up, into Variables when stored, from a call into its parameters, and
+            back again when a function returns.
           </p>
           <ul className="space-y-1">
             {colours.map(([colour, label]) => (
@@ -733,7 +866,9 @@ function InputView({ stdin, read, readBefore }: { stdin: string; read: number; r
           <span className="w-3 shrink-0 text-center text-xs leading-6">
             {line.done ? '✓' : index === next ? '▸' : ''}
           </span>
-          <span className="min-w-0 flex-1 whitespace-pre-wrap break-all">{line.text || ' '}</span>
+          <span data-anchor={`input:${index}`} className="min-w-0 flex-1 whitespace-pre-wrap break-all">
+            {line.text || ' '}
+          </span>
         </div>
       ))}
     </div>
@@ -751,7 +886,9 @@ function OutputView({ text, newFrom }: { text: string; newFrom: number }) {
     <pre className="whitespace-pre-wrap break-words font-mono text-sm leading-6 text-[#e7f7ea]">
       {text.slice(0, newFrom)}
       {newFrom < text.length && (
-        <mark className="rounded bg-[#dff46c]/25 text-[#f4ffc2]">{text.slice(newFrom)}</mark>
+        <mark data-anchor="output:new" className="rounded bg-[#dff46c]/25 text-[#f4ffc2]">
+          {text.slice(newFrom)}
+        </mark>
       )}
       <span ref={end} />
     </pre>
@@ -843,6 +980,9 @@ export default function Sandbox() {
   const [windowAnchors, setWindowAnchors] = useState<Record<number, number>>({});
   // Counts attempts to type while debugging, to draw attention to Stop.
   const [nudge, setNudge] = useState(0);
+  const [motion, setMotion] = useState(readMotionSetting);
+  const page = useRef<HTMLElement>(null);
+  const lastDrawn = useRef<{ snapshot: Snapshot; at: number; recording: Recording } | null>(null);
   const runId = useRef(0);
 
   useEffect(() => {
@@ -910,6 +1050,27 @@ export default function Sandbox() {
     : ran?.verdict === 'runtime_error' && ran.error
       ? { tone: 'error', words: errorWords(ran.error) }
       : null;
+
+  // After each step is drawn: fade out what disappeared, and fly values between places.
+  useEffect(() => {
+    const root = page.current;
+    if (!root) return;
+    const frame = requestAnimationFrame(() => {
+      const now = snapshot(root, motion);
+      const last = lastDrawn.current;
+      lastDrawn.current = recording ? { snapshot: now, at, recording } : null;
+      if (!motion || !recording || !last || last.recording !== recording) return;
+      for (const [key, item] of last.snapshot.exits) if (!now.exits.has(key)) ghost(item.clone, item.rect);
+      if (at !== last.at + 1) return;
+      for (const flight of flightsFor(recording, at)) {
+        const from = (flight.fromPrevious ? last.snapshot : now).anchors.get(flight.from) ?? last.snapshot.anchors.get(flight.from);
+        const to = now.anchors.get(flight.to);
+        if (!from || !to) continue;
+        fly(from, to, flight.text, root.querySelector(`[data-anchor="${CSS.escape(flight.to)}"]`), flight.delay);
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  });
 
   const goTo = (index: number) => {
     setSelectedFrame(null);
@@ -1082,7 +1243,7 @@ export default function Sandbox() {
     'ml-1 hidden rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white/75 sm:inline';
 
   return (
-    <main className="min-h-screen bg-[#f7faf7] text-[#193d2a]">
+    <main ref={page} className={`min-h-screen bg-[#f7faf7] text-[#193d2a] ${motion ? '' : 'motion-off'}`}>
       <header className="border-b border-[#d8e7dc] bg-white">
         <div className="mx-auto flex h-16 max-w-[1500px] items-center justify-between gap-3 px-4 sm:px-7">
           <div className="flex items-center gap-3">
@@ -1148,6 +1309,27 @@ export default function Sandbox() {
                 {copied ? <Check className="size-4" /> : <Link className="size-4" />}
                 {copied ? 'Link copied' : 'Share'}
               </Button>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={motion}
+                onClick={() => {
+                  setMotion(!motion);
+                  saveMotionSetting(!motion);
+                  if (motion) clearMotion();
+                }}
+                title="Turn animations on or off"
+                className="flex h-9 items-center gap-2 rounded-lg border border-[#d8e7dc] bg-white px-3 text-xs font-extrabold text-[#355c45]"
+              >
+                <span
+                  className={`relative h-4 w-7 rounded-full transition-colors ${motion ? 'bg-[#78c947]' : 'bg-[#cfdcd2]'}`}
+                >
+                  <span
+                    className={`absolute top-0.5 size-3 rounded-full bg-white shadow transition-[left] ${motion ? 'left-3.5' : 'left-0.5'}`}
+                  />
+                </span>
+                Animations
+              </button>
               <Button
                 variant="ghost"
                 size="icon"
@@ -1175,7 +1357,7 @@ export default function Sandbox() {
                   )}
                   {/* Every function call's own variables, oldest first, so the newest is last. */}
                   {functionFrames.map((frame) => (
-                    <div key={frame.id}>
+                    <div key={frame.id} data-exit={`scope:${frame.id}`} className="anim-enter">
                       <div
                         className={`border-t px-3 py-1 font-mono text-[11px] font-bold ${
                           selectedFrame === frame.id
@@ -1202,7 +1384,12 @@ export default function Sandbox() {
                     const isTop = frame.id === topId;
                     const picked = selectedFrame === frame.id || (isTop && selectedFrame === null);
                     return (
-                      <li key={frame.id} style={{ paddingLeft: Math.min(index, 8) * 10 }}>
+                      <li
+                        key={frame.id}
+                        data-exit={`stack:${frame.id}`}
+                        className="anim-enter"
+                        style={{ paddingLeft: Math.min(index, 8) * 10 }}
+                      >
                         <button
                           type="button"
                           onClick={() => setSelectedFrame(frame.id)}

@@ -7,7 +7,7 @@ This repo is an attempt to see if vibecoding can meaningfully produce educationa
 Hours spent so far: 5.15 (before the sandbox session below)
 Daily token use so far: 151%
 Claude Code (Opus 5.5): ~1.7 hours runtime, 642k new tokens (+ 16.4M cached, excluding 2 subagents)
-Claude Code (Opus 5.5), sandbox/debugger session: ~4.75 hours runtime, roughly 440k new tokens (+ ~22M cached), no subagents. These are the agent's own estimates; it cannot read exact usage.
+Claude Code (Opus 5.5), sandbox/debugger session: ~6 hours runtime, roughly 550k new tokens (+ ~32M cached), no subagents. These are the agent's own estimates; it cannot read exact usage.
 Antigravity (Gemini 4 Neon): ~1.2 hours runtime, token count unavailable to agent
 
 Below is all the robot's. 
@@ -77,13 +77,31 @@ examples as input.
   labelled. Lists are drawn as indexed boxes and dicts and objects as tables.
 - Typing in the code while debugging does nothing, and gives the **Stop** button a
   small shake to show how to get back to editing.
+- **Animations** (a switch next to Share, remembered per browser, and off by default
+  when the device asks for reduced motion). On a single step forward:
+  - **Lookups** fly out of the Variables table to the code.
+  - **Stores** fly from the outlined variable in the code into the table.
+  - **Arguments** fly from the call into the new function's parameters.
+  - **Return values** fly from the `return` line back to the call.
+  - **Input and output:** `input()` takes its line out of the Input box, and `print`
+    sends its text into Output.
+  - **Opening and closing:** new values pop into place in the code. Function windows,
+    call-stack entries, scope sections and new variable rows animate in, and fade out
+    when they finish.
+
+  This lives in `src/lib/motion.ts`. Elements name themselves with `data-anchor` (a
+  place values fly from or to) and `data-exit` (fades out when removed). After each
+  step is drawn, the page compares where those were before and after, so the rest of
+  the code only has to name the places.
 - **Step into** (`F7`), **Step over** (`F6`, finishes the outlined expression or the
   line), **Step out** (`F8`), **Resume** to the next breakpoint (`F5`), **Back**
   (`F9`) and **Stop** (`Shift+F5`) sit on the code card's header, which stays on
   screen when the page scrolls, with a timeline and play button below the code.
   Click a line number to set a breakpoint.
 - **Input** marks which lines `input()` has read, and **Output** highlights what was
-  just printed. **Examples** loads starter programs, and **Share** copies a link that
+  just printed. **Examples** loads starter programs (loops, functions, recursion,
+  recursive Fibonacci, a tricky `and`/`or`/`not` condition, aliasing, dictionaries and
+  a bug hunt), and **Share** copies a link that
   opens the same code and input. The **?** button explains the controls and colours.
 
 ### Share links

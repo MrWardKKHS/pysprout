@@ -212,7 +212,7 @@ test('describes statements for the explanations', () => {
   assert.equal(kinds.Assign.simple, true);
   assert.equal(kinds.For.iter, 'range(3)');
   assert.equal(kinds.AugAssign.op, '+');
-  assert.equal(kinds.If.else, true);
+  assert.equal(kinds.If.else, 'else');
 });
 test('reports where each function is defined', () => {
   const run = record('def f(a, b=2):\n    return a\n\nx = f(1)');

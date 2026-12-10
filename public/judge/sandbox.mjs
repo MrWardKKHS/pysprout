@@ -422,7 +422,11 @@ def describe_statements(tree, source_map):
             if isinstance(node, ast.If):
                 line = source_map.source.split('\n')[node.lineno - 1].lstrip()
                 item['elif'] = line.startswith('elif')
-                item['else'] = bool(node.orelse)
+                item['else'] = False
+                if node.orelse:
+                    first = node.orelse[0]
+                    next_line = source_map.source.split('\n')[first.lineno - 1].lstrip()
+                    item['else'] = 'elif' if isinstance(first, ast.If) and next_line.startswith('elif') else 'else'
         elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             item['name'] = node.name
             item['args'] = ', '.join(arg.arg for arg in node.args.args)
@@ -527,6 +531,14 @@ class Instrument(ast.NodeTransformer):
             info['name'] = node.id
         elif isinstance(node, ast.Call):
             info['fn'] = self.source_map.text(node.func, 30)
+            # Which expression is passed for each argument, so the page can show it arriving.
+            info['args'] = [
+                None if isinstance(argument, ast.Starred) else self.wrapped_id(argument)
+                for argument in node.args
+            ]
+            info['kwargs'] = {
+                keyword.arg: self.wrapped_id(keyword.value) for keyword in node.keywords if keyword.arg
+            }
         elif isinstance(node, ast.Attribute):
             info['attr'] = node.attr
         elif isinstance(node, ast.BinOp):
