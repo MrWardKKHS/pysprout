@@ -25,7 +25,7 @@ import {
 } from '@codemirror/view';
 import { tags } from '@lezer/highlight';
 
-const pythonColours = HighlightStyle.define([
+export const pythonColours = HighlightStyle.define([
   { tag: tags.keyword, color: '#cdb7ff', fontWeight: '600' },
   { tag: [tags.string, tags.special(tags.string)], color: '#a9e6a4' },
   { tag: [tags.number, tags.bool, tags.null], color: '#ffd486' },
@@ -36,7 +36,7 @@ const pythonColours = HighlightStyle.define([
   { tag: tags.invalid, color: '#ff9b8d', textDecoration: 'underline' },
 ]);
 
-const theme = EditorView.theme(
+export const editorTheme = EditorView.theme(
   {
     '&': {
       minHeight: '16rem',
@@ -127,7 +127,7 @@ export function PythonEditor({
           EditorView.lineWrapping,
           python(),
           syntaxHighlighting(pythonColours),
-          theme,
+          editorTheme,
           placeholder('# Write your Python here'),
           EditorView.contentAttributes.of({
             'aria-label': 'Python solution',

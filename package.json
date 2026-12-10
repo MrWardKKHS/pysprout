@@ -14,7 +14,7 @@
     "build": "vite build",
     "start": "vite preview",
     "questions": "node scripts/questions.mjs",
-    "check": "npm run site && node scripts/check_solutions.mjs && node scripts/test_judge.mjs && npm run lint && tsc --noEmit && vite build",
+    "check": "npm run site && node scripts/check_solutions.mjs && node scripts/test_judge.mjs && node scripts/test_debugger.mjs && npm run lint && tsc --noEmit && vite build",
     "lint": "oxlint src scripts",
     "format": "oxfmt"
   },

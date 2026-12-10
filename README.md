@@ -4,9 +4,10 @@
 
 This repo is an attempt to see if vibecoding can meaningfully produce educational resources for the classroom. 
 
-Hours spent so far: 5.15
+Hours spent so far: 5.15 (before the sandbox session below)
 Daily token use so far: 151%
 Claude Code (Opus 5.5): ~1.7 hours runtime, 642k new tokens (+ 16.4M cached, excluding 2 subagents)
+Claude Code (Opus 5.5), sandbox/debugger session: ~4.75 hours runtime, roughly 440k new tokens (+ ~22M cached), no subagents. These are the agent's own estimates; it cannot read exact usage.
 Antigravity (Gemini 4 Neon): ~1.2 hours runtime, token count unavailable to agent
 
 Below is all the robot's. 
@@ -40,6 +41,84 @@ Students get:
 - Hint and solution unlocks that reduce the points available
 - Daily XP, streaks, recent completions and a completion celebration
 - A small report button on each question that opens a pre-filled GitHub issue
+- A **Sandbox** with a step-by-step debugger (see below)
+
+## Sandbox
+
+The **Arena | Sandbox** switch in the header moves between practising questions and
+the Sandbox, a place to run any program and watch it work, in the spirit of Thonny's
+debugger. It uses the same layout as an Arena question. The **Debug** button above a
+question's editor opens that code in the Sandbox, already paused, with the question's
+examples as input.
+
+- **Run** (`Ctrl+Enter`) runs the program normally and shows its output, or the line
+  of an error with an explanation. **Debug** (`F5`) runs it one step at a time.
+- Steps are **expression by expression**. As Python works through a line, each part
+  is replaced in the code by its value (`total + number` → `4 + 10` → `14`), with an
+  outline around the part being worked out. Conditions show every part in turn,
+  including when `and`/`or` stop early, and say which way an `if` or `while` goes.
+- **Storing a value is its own step**: "Make a new variable called `word` and store
+  'the' in it", "Store 1 in `counts[word]`", "Store the new function in the variable
+  `area`". A `for` loop follows Python's real order. Its list is looked up once, then
+  each turn asks for the next item ("Is there another item in `words`? Yes: the next
+  one is 'cat'"), stores it in the loop variable, and finally finds there are none left.
+- A **plain-language explanation** of each step sits just above the timeline, so the
+  code never moves. For example: "Work out `total + number`, then store the result in
+  `total`", "Look up `n`: it is 3", or "`factorial()` is finished and sends back 6".
+- Each **function call opens its own window** over the code, under the line that
+  called it. Recursive calls open windows inside one another, so the caller's
+  half-worked-out line stays visible. The `def` line shows what each parameter was
+  given (`def area(width = 3, height = 5)`).
+- **Variables** shows every global name, including functions. Below them, behind a
+  thin divider each ("inside factorial(n=3)"), come the variables of every function
+  call in progress, oldest first, so the newest is last. Parameters are labelled and,
+  on the call itself, marked as "passed in". Looking up a variable
+  highlights its row, new and changed values are highlighted, and shared objects are
+  labelled. Lists are drawn as indexed boxes and dicts and objects as tables.
+- Typing in the code while debugging does nothing, and gives the **Stop** button a
+  small shake to show how to get back to editing.
+- **Step into** (`F7`), **Step over** (`F6`, finishes the outlined expression or the
+  line), **Step out** (`F8`), **Resume** to the next breakpoint (`F5`), **Back**
+  (`F9`) and **Stop** (`Shift+F5`) sit on the code card's header, which stays on
+  screen when the page scrolls, with a timeline and play button below the code.
+  Click a line number to set a breakpoint.
+- **Input** marks which lines `input()` has read, and **Output** highlights what was
+  just printed. **Examples** loads starter programs, and **Share** copies a link that
+  opens the same code and input. The **?** button explains the controls and colours.
+
+### Share links
+
+Nothing is uploaded: the code and input travel inside the link, after `#z=`,
+compressed with the browser's built-in deflate. The part after `#` is never sent to
+the server. When a friend opens the link, the Sandbox unpacks it, then removes it from
+the address bar, so refreshing keeps their edits. If they already have code of their
+own in the Sandbox, they are asked before it is replaced. Links are snapshots, and very
+long programs make long links that some chat apps may cut short.
+
+### How it works
+
+Stepping a live Python program needs the page to block on the worker, which needs
+cross-origin isolation headers that GitHub Pages cannot send. Instead,
+`public/judge/debugger-worker.mjs` records the whole run, and the page moves through
+the recording, which is also why stepping backwards works. The tracer is in
+`public/judge/sandbox.mjs`, so a program gets exactly the judge's built-ins, imports
+and blocked attributes.
+
+- `sys.settrace` records lines, calls, returns and errors in `main.py`, never library
+  code.
+- Before running, the program's syntax tree is rewritten so that each expression `E`
+  becomes `__ps_after__(__ps_before__(n), E)`, a `for` loop's items come through
+  `__ps_loop__`, and each assignment, `def` and `class` is followed by
+  `__ps_stored__(n)`. These report each step without changing what the program does.
+- The tracer also sends where each expression and statement is, so the page can draw
+  values in place and write the explanations.
+
+A recording stops after 20,000 steps or 10 seconds, and uses up to 128 MB. Steps are
+streamed to the page as they happen, so a program that never ends can still be
+stepped through up to the point where it was stopped. Values are shown through
+Python's built-in `repr`, never one the program defines. Input has to be typed in
+before running, since the page cannot pause Python to wait for it.
+`scripts/test_debugger.mjs` tests the recorder and runs as part of `npm run check`.
 
 ## Run it
 
@@ -64,7 +143,7 @@ so other devices on the same network can use it.
 
 `npm run check` validates every question, runs every reference solution against
 every test in Pyodide (1,236 tests at the time of writing), tests the judge against
-hostile programs, then lints, type-checks and builds.
+hostile programs, tests the Sandbox's recorder, then lints, type-checks and builds.
 
 ## Deploy
 

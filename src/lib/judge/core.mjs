@@ -114,6 +114,9 @@ const BEGINNER_NOTES = {
  * @param {{ kind: string, line: number | null, text: string } | null | undefined} error
  * @param {boolean} visible
  */
+/** A short beginner's explanation of an error type, if there is one. */
+export const beginnerNote = (kind) => BEGINNER_NOTES[kind] ?? null;
+
 export function friendlyMessage(verdict, error, visible) {
   if (verdict === 'time_limit')
     return 'Your program kept running for too long. Check for a loop that never ends.';

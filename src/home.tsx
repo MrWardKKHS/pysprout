@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from 'react';
 import {
+  Bug,
   Check,
   ChevronRight,
   CircleAlert,
@@ -29,6 +30,8 @@ import {
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { PythonEditor } from '@/components/python-editor';
+import { openInDebugger } from '@/lib/debugger';
+import { ModeSwitch } from '@/components/mode-switch';
 import { TierIcon, TierSwitcher } from '@/components/tier-switcher';
 import {
   Dialog,
@@ -550,14 +553,15 @@ export default function Home() {
             <span className="grid size-9 place-items-center rounded-xl bg-[#dff46c]">
               <Sprout className="size-5" />
             </span>
-            <div>
+            <div className="hidden md:block">
               <div className="text-lg font-black tracking-[-.04em]">
-                PySprout Arena
+                PySprout
               </div>
               <div className="text-[10px] font-bold uppercase tracking-[.14em] text-[#728778]">
                 {activeTierInfo?.subtitle || 'Competition practice'}
               </div>
             </div>
+            <ModeSwitch active="arena" />
             <div className="ml-1 border-l border-[#e3ece5] pl-2">
               <TierSwitcher
                 tiers={tiers}
@@ -790,15 +794,35 @@ export default function Home() {
                       <Terminal className="size-4" />
                       main.py
                     </span>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={clearCode}
-                      className="text-white/55 hover:bg-white/10 hover:text-white"
-                    >
-                      <RotateCcw className="size-3.5" />
-                      Clear
-                    </Button>
+                    <span className="flex items-center gap-1">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        disabled={!code.trim()}
+                        title="Step through this code in the Sandbox, using the first example as input"
+                        onClick={() =>
+                          openInDebugger(code, {
+                            title: p.title,
+                            returnTo: `./?tier=${encodeURIComponent(p.tier)}&question=${encodeURIComponent(p.id)}`,
+                            examples: p.examples.map((example) => example.input),
+                            allowedImports: p.allowedImports ?? [],
+                          })
+                        }
+                        className="text-white/55 hover:bg-white/10 hover:text-white"
+                      >
+                        <Bug className="size-3.5" />
+                        Debug
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={clearCode}
+                        className="text-white/55 hover:bg-white/10 hover:text-white"
+                      >
+                        <RotateCcw className="size-3.5" />
+                        Clear
+                      </Button>
+                    </span>
                   </div>
                   <PythonEditor
                     value={code}

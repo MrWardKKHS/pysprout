@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Check, Search, Sprout, Star } from 'lucide-react';
 import { Button, buttonVariants } from '@/components/ui/button';
+import { ModeSwitch } from '@/components/mode-switch';
 import { TierIcon, TierSwitcher } from '@/components/tier-switcher';
 import {
   loadTierQuestions,
@@ -168,15 +169,16 @@ export default function Library() {
               <span className="grid size-9 place-items-center rounded-xl bg-[#dff46c]">
                 <Sprout className="size-5" />
               </span>
-              <div>
+              <div className="hidden md:block">
                 <div className="text-lg font-black tracking-[-.04em]">
-                  PySprout Arena
+                  PySprout
                 </div>
                 <div className="text-xs font-bold uppercase tracking-[.14em] text-[#728778]">
                   Question library
                 </div>
               </div>
             </a>
+            <ModeSwitch active="arena" />
             <div className="ml-1 border-l border-[#e3ece5] pl-2">
               <TierSwitcher
                 tiers={tiers}
@@ -187,13 +189,14 @@ export default function Library() {
           </div>
           <a
             href={`./?tier=${encodeURIComponent(activeTier)}`}
+            aria-label="Back to practice"
             className={buttonVariants({
               variant: 'outline',
               className: 'font-extrabold',
             })}
           >
             <ArrowLeft className="size-4" />
-            Back to practice
+            <span className="hidden sm:inline">Back to practice</span>
           </a>
         </div>
       </header>
